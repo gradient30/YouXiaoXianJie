@@ -144,10 +144,111 @@ a.btn-save[href="#"],a.btn-print[href="#"]{opacity:.75}
 .cert h2{font-size:clamp(30px,6vw,38px);margin:8px 0}
 .sig{display:flex;justify-content:space-around;flex-wrap:wrap;gap:18px;margin-top:28px;font-size:15px;color:var(--muted)}
 .sig b{display:inline-block;min-width:140px;border-bottom:2px solid #9db3a4}
+/* ===== 进度面板：自动保存 · 刷新不丢 ===== */
+.progress-panel{max-width:920px;margin:18px auto 0;padding:0 12px}
+.progress-inner{background:#fff;border:3px solid var(--teal);border-radius:24px;padding:20px 22px;box-shadow:0 6px 22px rgba(10,90,75,.12)}
+.progress-inner h3{margin:0 0 6px;font-size:23px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.progress-bar{height:22px;background:#e8f3ee;border:2.5px solid #bcd8c9;border-radius:999px;overflow:hidden;margin:12px 0 8px}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:999px;transition:width .35s ease}
+.progress-meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:15.5px;line-height:1.6}
+.progress-meta b{font-size:17px}
+.save-status{color:var(--teal-dark);font-weight:900}
+.save-status.warn{color:var(--coral-dark)}
+.progress-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-continue{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:13px 22px;font-weight:900;font-size:16px;cursor:pointer;min-height:54px}
+.btn-clear{background:#fff;color:#7a3b2e;border:2.5px solid #e8b4a6;border-radius:999px;padding:13px 18px;font-weight:900;font-size:15px;cursor:pointer;min-height:54px}
+.btn-clear.armed{background:var(--coral);border-color:var(--coral-dark);color:#fff}
+.progress-note{font-size:14.5px;color:var(--muted);line-height:1.75;margin:10px 0 0}
+/* ===== 可点、可写的格子（点一下打勾，自动保存） ===== */
+.tap-check{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.sq{position:relative}
+.sq.is-done{background:var(--teal)!important;border-color:var(--teal-dark)!important}
+.sq.is-done::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:19px;line-height:1}
+.check-list li .sq{flex:none}
+.check-list li.is-done > span:not(.sq):not(.level),.check-list li.is-done{color:var(--ink)}
+.circle-opt span.is-done{background:var(--sun-bg);border-color:var(--sun-dark);font-weight:900;box-shadow:inset 0 0 0 2px #ffe1a8}
+.kv span.is-done{background:var(--teal-bg);border-color:var(--teal);font-weight:900}
+td.tap-cell{cursor:pointer;touch-action:manipulation;min-width:34px}
+td.tap-cell.is-done{background:var(--teal-bg);text-align:center;font-weight:900;color:var(--teal-dark);font-size:18px}
+[data-editable]{cursor:text;touch-action:manipulation;border-radius:6px;padding:0 4px}
+[data-editable]:focus{outline:3px solid var(--sky);outline-offset:1px;background:#fffbe9}
+.name-line b[data-editable]:empty::before{content:"点这里写";color:#a9b8ad;font-size:12.5px;font-weight:400}
+.wl[data-editable]{display:flex;align-items:flex-end;padding:4px 8px;font-size:17px;line-height:1.5;overflow:hidden;white-space:nowrap}
+span[data-editable]{display:inline-block;min-width:56px;text-align:center;vertical-align:bottom}
+span[data-editable]:empty::before{content:"点这里写";color:#a9b8ad;font-size:12px}
+/* 每页“做完了”大按钮 */
+.page-done{display:flex;justify-content:center;margin:22px 0 4px}
+.page-done button{background:#fff;border:3px solid var(--teal);color:var(--teal-dark);border-radius:999px;padding:14px 28px;font-size:17px;font-weight:900;cursor:pointer;min-height:58px;touch-action:manipulation}
+.page-done button.is-done{background:var(--teal);color:#fff;border-color:var(--teal-dark)}
+.page-done button.is-done::before{content:"✓ "}
+@media (prefers-reduced-motion: reduce){.progress-fill{transition:none}}
+/* ===== 平板与 Surface 适配：iPad mini 6 / Air 3 / Surface Pro 7 ===== */
+html,body{overflow-x:hidden}
+img,svg,table{max-width:100%}
+p,li,.small,.sub,.box,.task{overflow-wrap:anywhere}
+.grid2>*,.grid3>*,.cover-meta>*,.task-head>div{min-width:0}
+@media screen{.sheet{overflow:hidden}}
+button,a,.tap-check,[data-editable]{touch-action:manipulation}
+/* 平板竖屏：mini 6 约 744px、Air 3 约 834px */
+@media (min-width:701px) and (max-width:1024px){
+  .sheet{width:calc(100% - 36px);margin:20px auto;padding:36px 38px}
+  .toolbar-inner,.progress-panel{max-width:1000px}
+  .progress-panel{padding:0 18px}
+  .savebar,.tip{max-width:1000px;padding-left:18px;padding-right:18px}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .grid3 > *:last-child:nth-child(odd){grid-column:span 2}
+  .cover-meta{grid-template-columns:1fr}
+  .tian{grid-template-columns:repeat(6,1fr)}
+  th,td{padding:11px 10px}
+}
+/* 平板横屏与 Surface Pro 7（约 1112–1368px）：用满宽度，内容卡稍宽 */
+@media (min-width:1025px) and (max-width:1440px){
+  .sheet{width:min(1000px,calc(100% - 48px))}
+  .toolbar-inner{max-width:1000px}
+  .progress-panel,.savebar{max-width:1000px}
+  .tip{max-width:940px}
+}
+/* 大屏 PC：保持舒适阅读宽度，不无限拉宽 */
+@media (min-width:1441px){
+  .sheet{width:1000px}
+  .toolbar-inner{max-width:1000px}
+}
+/* 有鼠标/触控笔时才用悬停效果（Surface 触控笔、PC 鼠标） */
+@media (hover:hover) and (pointer:fine){
+  .toolbar a:hover{filter:brightness(.97);transform:translateY(-1px)}
+  .circle-opt span:hover,.kv span.tap-check:hover{border-color:var(--teal)}
+  .page-done button:hover,.btn-continue:hover{filter:brightness(1.05)}
+  .sq.tap-check:hover{border-color:var(--teal-dark)}
+}
+/* 纯触屏（iPad 手指操作）：格子和按钮再大一点 */
+@media (pointer:coarse){
+  .sq{width:32px;height:32px;border-radius:9px}
+  .check-list li{min-height:58px;padding-top:14px;padding-bottom:14px}
+  .circle-opt span{min-height:56px;padding:13px 20px}
+  td.tap-cell{min-height:48px}
+}
+/* 手机与小尺寸竖屏：紧凑但不横向滚动 */
+@media (max-width:700px){
+  .sheet{width:calc(100% - 20px)}
+  .progress-panel{padding:0 10px;margin-top:14px}
+  .progress-inner{padding:18px 16px}
+  .progress-actions .btn-continue{flex:1 1 100%}
+  .progress-actions .btn-clear{flex:1 1 100%}
+  #life table{font-size:12.5px}
+  #life th,#life td{padding:7px 3px;text-align:center}
+  #life td:first-child,#life th:first-child{text-align:left;padding-left:6px}
+  #plan table{font-size:13px}
+  #plan th,#plan td{padding:8px 6px}
+}
 @media print{
   @page{size:A4;margin:0}
   body{background:#fff;background-image:none;font-size:14px;line-height:1.65}
-  .toolbar,.tip,.savebar,.sheet-tools{display:none!important}
+  .toolbar,.tip,.savebar,.sheet-tools,.progress-panel,.page-done{display:none!important}
+  .sq.is-done{background:#fff!important}
+  .sq.is-done::after{content:"";display:none}
+  .circle-opt span.is-done,.kv span.is-done{background:#fff;box-shadow:none}
+  td.tap-cell.is-done{background:#fff;color:transparent}
+  [data-editable]:focus{outline:none;background:transparent}
   .sheet{box-shadow:none;border-radius:0;border:0;margin:0;width:210mm;min-height:296mm;padding:11mm 13mm;page-break-after:always;break-after:page}
   .sheet:last-child{page-break-after:auto}
   h2.title{font-size:30px}
@@ -195,6 +296,22 @@ a.btn-save[href="#"],a.btn-print[href="#"]{opacity:.75}
       <a href="#science">🔍 科学探究</a><a href="#focus">⏰ 专注习惯</a><a href="#life">🎒 生活自理</a>
       <a href="#social">💬 社会情绪</a><a href="#write">✏️ 书写准备</a><a href="#answers">🔑 答案页</a><a href="#plan">🗓️ 36周计划</a><a href="#cert">🎓 毕业证书</a>
     </div>
+  </div>
+</div>
+
+<div class="progress-panel" id="progressPanel">
+  <div class="progress-inner">
+    <h3>⭐ 我的学习进度 <span class="save-status" id="saveStatus">正在读取上次进度…</span></h3>
+    <div class="progress-bar" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-meta">
+      <span>已完成 <b id="progressCount">0</b> 项 · 一共 <b id="progressTotal">0</b> 项</span>
+      <span id="progressLast">上次学到：还没开始</span>
+    </div>
+    <div class="progress-actions">
+      <button type="button" class="btn-continue" id="btnContinue">▶ 继续上次学习</button>
+      <button type="button" class="btn-clear" id="btnClearProgress">重新开始（清空进度）</button>
+    </div>
+    <p class="progress-note">怎么用：点清单里的小方框、圆圆的选项和打卡格子，就会打勾；名字和横线处点一下就能写字。<b>每做一步都会自动保存</b>——进度就存放在这台设备（这台 iPad / 电脑）的浏览器里，<b>刷新页面、关掉再打开都不会丢</b>，下次打开接着做就行。注意：换一台设备打开，进度不会跟着过去，请尽量一直在同一台设备上学；也不要用浏览器的“无痕 / 隐私模式”打开，无痕模式关掉窗口后进度会被清掉。</p>
   </div>
 </div>
 
@@ -1012,6 +1129,220 @@ window.addEventListener('load',function(){
       s.insertBefore(bar, s.firstChild);
     })(sheets[i], i);
   }
+})();
+</script>
+<script>
+/* ===== 学习进度自动保存：存放在本机浏览器，刷新/重开不丢失 ===== */
+(function(){
+  var KEY='youxiao-xianjie-progress-v1';
+  var state={checks:{},texts:{},lastSection:'',lastSectionName:'',updatedAt:0};
+  var storageOK=true;
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){ var p=JSON.parse(raw); if(p&&typeof p==='object'){ state.checks=p.checks||{}; state.texts=p.texts||{}; state.lastSection=p.lastSection||''; state.lastSectionName=p.lastSectionName||''; state.updatedAt=p.updatedAt||0; } }
+    localStorage.setItem(KEY+'-test','1'); localStorage.removeItem(KEY+'-test');
+  }catch(e){ storageOK=false; }
+
+  var statusEl=document.getElementById('saveStatus');
+  var countEl=document.getElementById('progressCount');
+  var totalEl=document.getElementById('progressTotal');
+  var fillEl=document.getElementById('progressFill');
+  var barEl=document.getElementById('progressBar');
+  var lastEl=document.getElementById('progressLast');
+  var total=0, saveTimer=null;
+
+  function fmtTime(ts){
+    if(!ts){ return ''; }
+    var d=new Date(ts);
+    function pad(n){ return (n<10?'0':'')+n; }
+    return (d.getMonth()+1)+'月'+d.getDate()+'日 '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  function updateUI(){
+    var done=0;
+    for(var k in state.checks){ if(state.checks[k]){ done++; } }
+    if(countEl){ countEl.textContent=done; }
+    if(totalEl){ totalEl.textContent=total; }
+    var pct=total?Math.round(done/total*100):0;
+    if(fillEl){ fillEl.style.width=pct+'%'; }
+    if(barEl){ barEl.setAttribute('aria-valuenow',pct); }
+    if(lastEl){ lastEl.textContent=state.lastSectionName?('上次学到：'+state.lastSectionName):'上次学到：还没开始'; }
+    if(statusEl){
+      if(!storageOK){ statusEl.textContent='⚠ 当前浏览器存不了进度（可能是无痕模式），关掉窗口后会丢失，请用普通模式打开'; statusEl.classList.add('warn'); }
+      else if(state.updatedAt){ statusEl.textContent='✓ 已自动保存 · '+fmtTime(state.updatedAt); statusEl.classList.remove('warn'); }
+      else { statusEl.textContent='做完一步就会自动保存'; statusEl.classList.remove('warn'); }
+    }
+  }
+  function save(immediate){
+    state.updatedAt=Date.now();
+    function write(){
+      if(!storageOK){ updateUI(); return; }
+      try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ storageOK=false; }
+      updateUI();
+    }
+    if(immediate){ write(); return; }
+    if(statusEl&&storageOK){ statusEl.textContent='正在保存…'; }
+    clearTimeout(saveTimer); saveTimer=setTimeout(write,250);
+  }
+
+  /* ---- 可打勾的格子：按页面出现顺序编号，顺序不变编号就不变 ---- */
+  var checkables=[];
+  function registerCheck(el,id){
+    el.classList.add('tap-check');
+    el.setAttribute('role','checkbox');
+    el.setAttribute('tabindex','0');
+    el.dataset.progressId=id;
+    checkables.push(el);
+    if(state.checks[id]){ el.classList.add('is-done'); el.setAttribute('aria-checked','true'); }
+    else { el.setAttribute('aria-checked','false'); }
+  }
+  function toggleCheck(el){
+    var id=el.dataset.progressId; if(!id){ return; }
+    var on=!el.classList.contains('is-done');
+    el.classList.toggle('is-done',on);
+    el.setAttribute('aria-checked',on?'true':'false');
+    if(el.tagName==='TD'){ el.textContent=on?'✓':(el.dataset.origText||''); }
+    state.checks[id]=on;
+    if(!on){ delete state.checks[id]; }
+    save(false);
+  }
+  function bindCheck(el){
+    el.addEventListener('click',function(){ toggleCheck(el); });
+    el.addEventListener('keydown',function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggleCheck(el); } });
+  }
+
+  /* 1) 清单方框（含科学任务卡） */
+  var sqs=document.querySelectorAll('.check-list li .sq');
+  for(var i=0;i<sqs.length;i++){ registerCheck(sqs[i],'sq'+i); bindCheck(sqs[i]); }
+  /* 清单整行也可点（孩子手指好瞄准），但点等级文字不触发 */
+  var lis=document.querySelectorAll('.check-list li');
+  for(var j=0;j<lis.length;j++){
+    (function(li){
+      var sq=li.querySelector('.sq'); if(!sq){ return; }
+      li.style.cursor='pointer';
+      li.addEventListener('click',function(e){ if(e.target!==sq){ toggleCheck(sq); } });
+    })(lis[j]);
+  }
+  /* 2) 圆形选项（选了哪个点哪个，可多选） */
+  var opts=document.querySelectorAll('.circle-opt span');
+  for(var a=0;a<opts.length;a++){ registerCheck(opts[a],'opt'+a); bindCheck(opts[a]); }
+  /* 3) 带 □ 或 ☆ 的小标签（书包清单、复述要点、拼读奖励等） */
+  var kvs=document.querySelectorAll('.kv span');
+  var kvN=0;
+  for(var b=0;b<kvs.length;b++){
+    var t=kvs[b].textContent||'';
+    if(t.indexOf('□')>-1||t.indexOf('☆')>-1){ registerCheck(kvs[b],'kv'+(kvN++)); bindCheck(kvs[b]); }
+  }
+  /* 4) 生活自理页的打卡表格：空格子和 □ 格子 */
+  var life=document.getElementById('life');
+  if(life){
+    var tds=life.querySelectorAll('td');
+    var tdN=0;
+    for(var c=0;c<tds.length;c++){
+      var tx=(tds[c].textContent||'').trim();
+      if(tx===''||tx==='□'){
+        tds[c].dataset.origText=tx;
+        tds[c].classList.add('tap-cell');
+        registerCheck(tds[c],'cell'+(tdN++));
+        if(state.checks[tds[c].dataset.progressId]){ tds[c].textContent='✓'; }
+        bindCheck(tds[c]);
+      }
+    }
+  }
+  /* 5) 其它单独出现的小方框（排序题、数音节等，完成就打勾） */
+  var allSq=document.querySelectorAll('.sq');
+  var soloN=0;
+  for(var d=0;d<allSq.length;d++){
+    if(!allSq[d].dataset.progressId){ registerCheck(allSq[d],'solo'+(soloN++)); bindCheck(allSq[d]); }
+  }
+  /* 6) 每页一个“这一页做完了”大按钮 */
+  var sheets=document.querySelectorAll('.sheet');
+  for(var s=0;s<sheets.length;s++){
+    (function(sheet,idx){
+      var foot=sheet.querySelector('.foot');
+      var wrap=document.createElement('div'); wrap.className='page-done';
+      var btn=document.createElement('button'); btn.type='button'; btn.textContent='这一页做完了';
+      var id='page'+idx;
+      btn.dataset.progressId=id;
+      if(state.checks[id]){ btn.classList.add('is-done'); }
+      btn.addEventListener('click',function(){
+        var on=!btn.classList.contains('is-done');
+        btn.classList.toggle('is-done',on);
+        state.checks[id]=on; if(!on){ delete state.checks[id]; }
+        save(false);
+      });
+      wrap.appendChild(btn);
+      if(foot){ sheet.insertBefore(wrap,foot); } else { sheet.appendChild(wrap); }
+      checkables.push(btn);
+    })(sheets[s],s);
+  }
+  total=checkables.length;
+
+  /* ---- 可写的格子：名字、日期、书写横线、填空线 ---- */
+  function registerText(el,id){
+    el.setAttribute('contenteditable','true');
+    el.setAttribute('spellcheck','false');
+    el.dataset.editable='1'; el.dataset.textId=id;
+    if(state.texts[id]){ el.textContent=state.texts[id]; }
+    el.addEventListener('input',function(){
+      var v=el.textContent.replace(/\s+$/,'');
+      if(v){ state.texts[id]=v; } else { delete state.texts[id]; }
+      save(false);
+    });
+    el.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); el.blur(); } });
+  }
+  var names=document.querySelectorAll('.name-line b');
+  for(var n=0;n<names.length;n++){ if(!(names[n].textContent||'').trim()){ registerText(names[n],'name'+n); } }
+  var wls=document.querySelectorAll('.wl');
+  for(var w=0;w<wls.length;w++){ registerText(wls[w],'line'+w); }
+  var blanks=document.querySelectorAll('span[style*="border-bottom"]');
+  var blN=0;
+  for(var f=0;f<blanks.length;f++){ if(!(blanks[f].textContent||'').trim()){ registerText(blanks[f],'blank'+(blN++)); } }
+
+  /* ---- 记住上次学到哪一页 ---- */
+  var sectionNames={cover:'封面',guide:'家长指南',checklist:'40 项清单',lang:'语言阅读',pinyin:'拼音准备',math:'数感逻辑',science:'科学探究',focus:'专注习惯',life:'生活自理',social:'社会情绪',write:'书写准备',answers:'答案页',plan:'36 周计划',cert:'毕业证书'};
+  if('IntersectionObserver' in window){
+    var seen={};
+    var io=new IntersectionObserver(function(entries){
+      for(var e=0;e<entries.length;e++){
+        if(entries[e].isIntersecting&&entries[e].target.id){
+          var id=entries[e].target.id;
+          if(state.lastSection!==id){ state.lastSection=id; state.lastSectionName=sectionNames[id]||id; save(false); if(lastEl){ lastEl.textContent='上次学到：'+state.lastSectionName; } }
+        }
+      }
+    },{rootMargin:'-35% 0px -55% 0px'});
+    for(var q=0;q<sheets.length;q++){ if(sheets[q].id){ io.observe(sheets[q]); } }
+  }
+  var btnContinue=document.getElementById('btnContinue');
+  if(btnContinue){
+    btnContinue.addEventListener('click',function(){
+      var target=state.lastSection?document.getElementById(state.lastSection):null;
+      if(target){ target.scrollIntoView({behavior:'smooth',block:'start'}); }
+      else { var first=document.getElementById('checklist'); if(first){ first.scrollIntoView({behavior:'smooth',block:'start'}); } }
+    });
+  }
+  /* ---- 清空进度：点两次确认，不用弹窗 ---- */
+  var btnClear=document.getElementById('btnClearProgress');
+  if(btnClear){
+    var armed=false, armTimer=null;
+    btnClear.addEventListener('click',function(){
+      if(!armed){
+        armed=true; btnClear.classList.add('armed'); btnClear.textContent='确定要清空吗？再点一次就会全部清掉';
+        armTimer=setTimeout(function(){ armed=false; btnClear.classList.remove('armed'); btnClear.textContent='重新开始（清空进度）'; },4000);
+        return;
+      }
+      clearTimeout(armTimer); armed=false;
+      state={checks:{},texts:{},lastSection:'',lastSectionName:'',updatedAt:0};
+      try{ localStorage.removeItem(KEY); }catch(e){}
+      var dones=document.querySelectorAll('.is-done');
+      for(var r=0;r<dones.length;r++){ dones[r].classList.remove('is-done'); if(dones[r].tagName==='TD'){ dones[r].textContent=dones[r].dataset.origText||''; } }
+      var eds=document.querySelectorAll('[data-editable]');
+      for(var u=0;u<eds.length;u++){ eds[u].textContent=''; }
+      btnClear.classList.remove('armed'); btnClear.textContent='重新开始（清空进度）';
+      if(statusEl){ statusEl.textContent='进度已清空，从头开始吧'; }
+      updateUI();
+    });
+  }
+  updateUI();
 })();
 </script>
 </body>
