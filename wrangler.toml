@@ -1,0 +1,8 @@
+name = "youxiaoxianjie"
+compatibility_date = "2025-01-01"
+
+# Pure static site: no Worker entrypoint, no backend, no D1.
+# The single-file HTML in ./dist is served as static assets.
+[assets]
+directory = "./dist"
+binding = "ASSETS"
