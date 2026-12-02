@@ -287,6 +287,65 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
   tr{break-inside:avoid;page-break-inside:avoid}
 }
 
+/* ===== 顶部简洁栏：进度小圆环 + 按钮组 ===== */
+.top-prog{display:flex;align-items:center;gap:9px}
+.top-prog-txt{display:flex;flex-direction:column;line-height:1.25}
+.top-prog-txt b{font-size:19px}
+.top-prog-txt span{font-size:12.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+.toolbar-btns{display:flex;gap:10px;flex-wrap:wrap}
+.toolbar .btn-continue{box-shadow:0 4px 0 var(--teal-dark)}
+button.btn-print{border:0;cursor:pointer;font-family:inherit;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;min-height:52px}
+/* ===== 打印预览条与预览模式 ===== */
+.preview-bar{display:none;max-width:920px;margin:14px auto 0;padding:12px 16px;background:#2f3a35;color:#eef4ee;border-radius:18px;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px;line-height:1.6}
+body.preview-on .preview-bar{display:flex}
+.preview-bar button{margin-left:auto;background:var(--sun);border:0;border-radius:999px;padding:10px 18px;font-weight:900;font-size:15px;cursor:pointer;min-height:48px;color:#4a3200;font-family:inherit}
+body.preview-on .sheet:not(.sel-in){display:none}
+body.preview-on .report-panel,body.preview-on .print-panel{display:none}
+/* ===== 家长报告 ===== */
+.report-panel{max-width:920px;margin:18px auto 0;padding:0 12px}
+.report-inner{background:#fff;border:3px solid var(--teal);border-radius:24px;padding:22px;box-shadow:0 6px 22px rgba(10,90,75,.12)}
+.report-inner h3{margin:0 0 10px;font-size:24px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.report-top{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.big-ring-wrap{position:relative;width:132px;flex:none;text-align:center}
+.big-ring{display:block;margin:0 auto}
+.big-ring-center{position:absolute;top:0;left:0;width:132px;height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;pointer-events:none}
+.big-ring-center b{font-size:30px}
+.big-ring-center span{font-size:13px;color:var(--muted);font-weight:700}
+.big-ring-count{margin:8px 0 0;font-size:14.5px;line-height:1.55}
+.report-stats{flex:1 1 260px;font-size:16px;line-height:1.65;min-width:0}
+.report-stats p{margin:7px 0}
+.report-h{font-size:20px;margin:20px 0 8px}
+.mod-row{display:flex;align-items:center;gap:10px;margin:7px 0}
+.mod-name{flex:0 0 96px;font-weight:700;font-size:15px}
+.mod-bar{flex:1;height:16px;background:#eef3ee;border:2px solid #d8e4da;border-radius:999px;overflow:hidden;min-width:60px}
+.mod-fill{height:100%;width:0%;border-radius:999px;transition:width .35s ease}
+.mod-count{flex:0 0 88px;text-align:right;font-size:14px;color:var(--muted);font-weight:700;white-space:nowrap}
+@media(max-width:700px){.report-panel{padding:0 10px}.report-inner{padding:18px 16px}.mod-name{flex-basis:80px;font-size:14px}.mod-count{flex-basis:76px}}
+@media (prefers-reduced-motion: reduce){.mod-fill{transition:none}}
+/* ===== 打印 / 分享面板 ===== */
+.print-panel{max-width:920px;margin:18px auto 0;padding:0 12px}
+.print-panel[hidden]{display:none}
+.print-inner{background:#fff;border:3px solid var(--sun);border-radius:24px;padding:22px;box-shadow:0 6px 22px rgba(120,80,0,.10)}
+.print-inner h3{margin:0 0 8px;font-size:24px}
+.print-inner h4{margin:0 0 6px;font-size:19px}
+.print-modes{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.pm-btn{background:var(--sky-bg);border:2.5px solid #a8d8f8;color:var(--ink);border-radius:999px;padding:11px 18px;font-weight:900;font-size:15.5px;cursor:pointer;min-height:52px;font-family:inherit}
+.pm-btn.ghost{background:#fff;border-color:var(--line)}
+.print-pages{margin:6px 0 4px}
+.pp-group{font-weight:900;font-size:14.5px;color:var(--muted);margin:12px 0 4px}
+.pp-items{display:flex;flex-wrap:wrap;gap:8px}
+.pp-item{display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--line);border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px;background:#fff;line-height:1.35}
+.pp-item input{width:22px;height:22px;accent-color:var(--teal);flex:none;margin:0}
+.pp-item:has(input:checked){border-color:var(--teal);background:var(--teal-bg)}
+.print-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.print-sec{border-top:3px dashed var(--line);margin-top:18px;padding-top:16px}
+@media(max-width:700px){.print-panel{padding:0 10px}.print-inner{padding:18px 16px}}
+@media print{
+  .report-panel,.print-panel,.preview-bar{display:none!important}
+  body.has-print-sel .sheet{display:none!important}
+  body.has-print-sel .sheet.sel-in{display:block!important}
+  body.has-print-sel .sheet.sel-in.sel-last{page-break-after:auto!important;break-after:auto!important}
+}
 </style>
 </head>
 <body>
@@ -294,11 +353,18 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
 <div class="toolbar">
   <div class="toolbar-inner">
     <div class="toolbar-top">
-      <div class="brand"><span class="brand-ico" aria-hidden="true">🎒</span><span>幼小衔接练习册<small>school.996fb.cn · 点下面的彩色按钮，跳到想练的那一页</small></span></div>
-      <a class="btn-print" id="btnDownloadTop" href="#" download="幼小衔接练习册.html">⬇ 下载全册到本地</a>
+      <div class="brand"><span class="brand-ico" aria-hidden="true">🎒</span><span>幼小衔接练习册</span></div>
+      <div class="top-prog">
+        <svg viewBox="0 0 44 44" width="46" height="46" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#e8f3ee" stroke-width="6"/><circle id="topRingFg" cx="22" cy="22" r="18" fill="none" stroke="#0e9f8a" stroke-width="6" stroke-linecap="round" transform="rotate(-90 22 22)" stroke-dasharray="113.1" stroke-dashoffset="113.1"/></svg>
+        <div class="top-prog-txt"><b id="topPct">0%</b><span id="topCount">已完成 0 项</span></div>
+      </div>
+      <div class="toolbar-btns">
+        <button type="button" class="btn-continue" id="btnContinue">▶ 继续上次学习</button>
+        <button type="button" class="btn-print" id="btnPrintShare">🖨 打印 / 分享</button>
+      </div>
     </div>
     <div class="nav" aria-label="练习册目录">
-      <a href="#cover">🏠 封面</a><a href="#guide">👨‍👩‍👧 家长指南</a><a href="#checklist">✅ 40项清单</a>
+      <a href="#cover">🏠 封面</a><a href="#report">📊 家长报告</a><a href="#guide">👨‍👩‍👧 家长指南</a><a href="#checklist">✅ 40项清单</a>
       <a href="#lang">📖 语言阅读</a><a href="#pinyin">👂 拼音准备</a><a href="#math">🔢 数感逻辑</a>
       <a href="#science">🔍 科学探究</a><a href="#focus">⏰ 专注习惯</a><a href="#life">🎒 生活自理</a>
       <a href="#social">💬 社会情绪</a><a href="#write">✏️ 书写准备</a><a href="#answers">🔑 答案页</a><a href="#plan">🗓️ 36周计划</a><a href="#cert">🎓 毕业证书</a>
@@ -306,41 +372,69 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
   </div>
 </div>
 
-<div class="progress-panel" id="progressPanel">
-  <div class="progress-inner">
-    <h3>⭐ 我的学习进度 <span class="save-status" id="saveStatus">正在读取上次进度…</span></h3>
-    <div class="progress-bar" role="progressbar" aria-label="学习进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
-    <div class="progress-meta">
-      <span>已完成 <b id="progressCount">0</b> 项 · 一共 <b id="progressTotal">0</b> 项</span>
-      <span id="progressLast">上次学到：还没开始</span>
+<div class="preview-bar" id="previewBar">
+  <span>🖨 <b>打印预览中：</b>现在只显示要打印的页面。电脑按 <b>Ctrl+P</b> 打印；手机 / iPad 在浏览器菜单里选「打印」（iPad 点顶部的「分享」按钮）。</span>
+  <button type="button" id="btnExitPreview">退出预览</button>
+</div>
+
+<div class="print-panel" id="printPanel" hidden>
+  <div class="print-inner">
+    <h3>🖨 打印 / 分享</h3>
+    <p class="small" style="margin:0">先勾选要打印的页面，点「生成打印预览」，页面就只剩下要打的卷子；然后用浏览器自己的打印。打印设置：纸张 <b>A4</b>、边距选「无」、勾选「背景图形」，建议 80g 以上纸张，彩色效果最好，黑白也能正常做题。打出来的只有卷子本身，没有按钮和说明文字。</p>
+    <div class="print-modes">
+      <button type="button" class="pm-btn" id="pmExercise">📄 练习卷（不含答案页）</button>
+      <button type="button" class="pm-btn" id="pmAnswers">🔑 答案卷（只有答案页）</button>
+      <button type="button" class="pm-btn ghost" id="pmAll">全选</button>
+      <button type="button" class="pm-btn ghost" id="pmNone">全不选</button>
     </div>
-    <div class="progress-actions">
-      <button type="button" class="btn-continue" id="btnContinue">▶ 继续上次学习</button>
-      <button type="button" class="btn-clear" id="btnClearProgress">重新开始（清空进度）</button>
+    <div class="print-pages" id="printPages"></div>
+    <div class="print-actions">
+      <button type="button" class="btn-save" id="btnPreview">👀 生成打印预览</button>
+      <span class="save-hint" id="printHint" style="margin:0"></span>
     </div>
-    <p class="progress-note">怎么用：点清单里的小方框、圆圆的选项和打卡格子，就会打勾；名字和横线处点一下就能写字。<b>每做一步都会自动保存</b>——进度就存放在这台设备（这台 iPad / 电脑）的浏览器里，<b>刷新页面、关掉再打开都不会丢</b>，下次打开接着做就行。注意：换一台设备打开，进度不会跟着过去，请尽量一直在同一台设备上学；也不要用浏览器的“无痕 / 隐私模式”打开，无痕模式关掉窗口后进度会被清掉。另外提醒：<b>打印或下载的文件不带打勾进度</b>，进度只保存在这台设备的浏览器里，打印出来的纸上请用笔打勾。<b>本册需家长陪同使用，孩子暂不能独立操作。</b></p>
+    <div class="print-sec">
+      <h4>💾 下载全册，发给别人打印</h4>
+      <p class="small" style="margin:0">下载一个 .html 文件发给别人，对方用浏览器打开就能看、能打印，图片都打包在文件里，不连网也能打开。</p>
+      <div class="save-actions">
+        <a class="btn-save" id="btnDownload" href="#" download="幼小衔接练习册.html">⏳ 正在准备全册文件…</a>
+        <a class="save-link alt" id="btnOpenFull" href="#" target="_blank" rel="noopener" style="display:none">在新窗口打开整册（可直接打印）</a>
+      </div>
+      <p class="save-hint" id="saveHint"></p>
+      <div class="save-ready" id="saveReady"></div>
+      <p class="small" style="margin:6px 0 0">只想发某一页？翻到那一页，点它右上角的「⬇ 保存本页文件」，只下载那一页的文件。</p>
+    </div>
   </div>
 </div>
 
-<div class="savebar">
-  <div class="savebar-inner">
-    <h3>💾 保存到本地，发给别人打印</h3>
-    <p style="margin:0" class="small">在这个页面里不能直接打印，先把练习册下载成一个文件存到本地，再打开文件打印、或发给别人打印。只要两步：</p>
-    <ol>
-      <li><b>第一步 · 下载：</b>页面打开后会自动把全册打包好（按钮显示“正在准备”时稍等几秒），按钮变成「⬇ 下载全册文件」后点它，练习册就会存成一个单独的 <b>.html</b> 文件到你的手机或电脑里（所有图片都已打包在文件里，不连网也能打开）。如果点下载没反应，点旁边的「在新窗口打开整册」，在新窗口里用浏览器菜单「另存为 / 打印」一样能存下来。</li>
-      <li><b>第二步 · 打印或发送：</b>自己打印——在文件管理/下载里找到这个文件，用浏览器打开，按 <b>Ctrl+P</b>（手机在浏览器菜单里选「打印」），纸张选 A4、边距选「无」、勾选「背景图形」；发给别人——把这个文件用微信发过去，对方打开后照样打印。</li>
-    </ol>
-    <p class="small" style="margin:10px 0 0"><b>iPad 用户看这里：</b>iPad 上没有 Ctrl 键，不用找 Ctrl+P。打印时用 Safari 打开下载好的文件，点屏幕顶部的「分享」按钮（一个方框、带向上的箭头），在菜单里选「打印」，纸张选 A4 就行。下载好的 .html 文件在「文件」App 的「下载」文件夹里，找到后点它，就会用浏览器打开，之后照样可以分享、打印。</p>
-    <div class="save-actions">
-      <a class="btn-save" id="btnDownload" href="#" download="幼小衔接练习册.html">⏳ 正在准备全册文件…</a>
-      <a class="save-link alt" id="btnOpenFull" href="#" target="_blank" rel="noopener" style="display:none">在新窗口打开整册（可直接打印）</a>
+<div class="report-panel" id="report">
+  <div class="report-inner">
+    <h3>📊 家长报告 <span class="save-status" id="saveStatus">正在读取上次进度…</span></h3>
+    <div class="report-top">
+      <div class="big-ring-wrap">
+        <svg class="big-ring" viewBox="0 0 120 120" width="132" height="132" role="img" aria-label="总进度圆环">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#e8f3ee" stroke-width="13"/>
+          <circle id="reportRingFg" cx="60" cy="60" r="52" fill="none" stroke="#0e9f8a" stroke-width="13" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+        </svg>
+        <div class="big-ring-center"><b id="reportPct">0%</b><span>总进度</span></div>
+        <p class="big-ring-count">已完成 <b id="progressCount">0</b> 项 · 一共 <b id="progressTotal">0</b> 项</p>
+      </div>
+      <div class="report-stats">
+        <p>📍 <span id="progressLast">上次学到：还没开始</span></p>
+        <p>⭐ 完成一整页得 1 颗星，孩子已经得了 <b id="starCount">0</b> 颗星</p>
+        <p>🗓️ <span id="weekLine">36 周计划：在第 3 页清单顶部填上这一周是第几周，这里就会显示走到哪了</span></p>
+        <p>💡 <span id="weekTip">本周建议：坐姿握笔、听故事、整理自己的东西（筑基期）</span></p>
+        <div class="progress-actions">
+          <button type="button" class="btn-clear" id="btnClearProgress">重新开始（清空进度）</button>
+        </div>
+      </div>
     </div>
-    <p class="save-hint" id="saveHint"></p>
-    <div class="save-ready" id="saveReady"></div>
-    <p class="small" style="margin:6px 0 0">只想发某一页？翻到那一页，点它右上角的「⬇ 保存本页文件」，只下载那一页的文件，不用整册发。</p>
+    <h4 class="report-h">八个模块，各学了多少</h4>
+    <div id="moduleBars"></div>
+    <h4 class="report-h">40 项清单 · 四组进度</h4>
+    <div id="groupBars"></div>
+    <p class="progress-note">怎么用：点清单里的小方框、圆圆的选项和打卡格子，就会打勾；名字和横线处点一下就能写字。<b>每做一步都会自动保存</b>——进度就存放在这台设备（这台 iPad / 电脑）的浏览器里，<b>刷新页面、关掉再打开都不会丢</b>，下次打开接着做就行。注意：换一台设备打开，进度不会跟着过去，请尽量一直在同一台设备上学；也不要用浏览器的“无痕 / 隐私模式”打开，无痕模式关掉窗口后进度会被清掉。另外提醒：<b>打印或下载的文件不带打勾进度</b>，进度只保存在这台设备的浏览器里，打印出来的纸上请用笔打勾。<b>本册需家长陪同使用，孩子暂不能独立操作。</b></p>
   </div>
 </div>
-<p class="tip">打印小提示：请打开<b>下载好的文件</b>再打印（不要在这个页面里找打印按钮）。纸张选 <b>A4</b>、边距选「无」、勾选「背景图形」，打印出来就和屏幕上一模一样。建议用 80g 以上纸张，彩色打印效果最好；黑白打印也能正常做题。每一页写上名字和日期，做完一页撕下来或整册装订都可以。</p>
 
 <!-- ============ 封面 ============ -->
 <section class="sheet" id="cover">
@@ -1009,7 +1103,7 @@ async function buildStandaloneHTML(onlySheetId){
     for(var k=0;k<sheets.length;k++){
       if(sheets[k].id!==onlySheetId){ sheets[k].remove(); }
     }
-    var chrome=clone.querySelectorAll('.toolbar,.savebar,.tip');
+    var chrome=clone.querySelectorAll('.toolbar,.savebar,.tip,.print-panel,.report-panel,.preview-bar');
     for(var c=0;c<chrome.length;c++){ chrome[c].remove(); }
   }
   var tools=clone.querySelectorAll('.sheet-tools');
@@ -1128,8 +1222,8 @@ async function downloadSheet(btn, sheetId, title){
     triggerSave(blob,fname);
     showReadyLink(blob,fname,'保存本页「'+title+'」文件');
     setHint('本页文件已准备好：如未自动下载，点下面的绿色按钮保存；打开文件就能打印这一页，也可以直接发给别人。');
-    var bar=document.querySelector('.savebar');
-    if(bar){ bar.scrollIntoView({behavior:'smooth',block:'start'}); }
+    var bar=document.getElementById('printPanel');
+    if(bar){ bar.hidden=false; bar.scrollIntoView({behavior:'smooth',block:'start'}); }
   }catch(e){
     setHint('本页下载没有成功，请检查网络后重试一次。');
   }
@@ -1449,7 +1543,189 @@ window.addEventListener('load',function(){
       if(statusEl){ statusEl.textContent='进度已清空，从头开始吧'; statusEl.classList.remove('warn'); }
     });
   }
+  /* ===== 家长报告：大圆环 + 八个模块进度条 + 清单四组 + 周次建议 + 星星 =====
+     全部从已有的可打勾格子实时统计，不新增任何计数项，总数仍是原来的 292 项。 */
+  var MODS=[
+    {name:'📖 语言',color:'#2f9be8',idx:[3,4]},
+    {name:'👂 拼音',color:'#ef5da8',idx:[5]},
+    {name:'🔢 数感',color:'#ff6b4a',idx:[6,7]},
+    {name:'🔍 科学',color:'#5cb531',idx:[8]},
+    {name:'⏰ 专注',color:'#0e9f8a',idx:[9]},
+    {name:'🎒 自理',color:'#ffb020',idx:[10]},
+    {name:'💬 社会情绪',color:'#b83a7d',idx:[11]},
+    {name:'✏️ 书写',color:'#d94f2e',idx:[12]}
+  ];
+  var sheetIndex={};
+  for(var si=0;si<sheets.length;si++){ if(sheets[si].id){ sheetIndex[sheets[si].id]=si; } }
+  var modOfSheet={};
+  MODS.forEach(function(m,mi){ m.idx.forEach(function(ix){ modOfSheet[ix]=mi; }); });
+  var modRows=[], grpRows=[], reportBuilt=false;
+  (function buildReport(){
+    var mb=document.getElementById('moduleBars');
+    if(mb){
+      MODS.forEach(function(m){
+        var row=document.createElement('div'); row.className='mod-row';
+        row.innerHTML='<span class="mod-name"></span><div class="mod-bar"><div class="mod-fill"></div></div><span class="mod-count"></span>';
+        row.querySelector('.mod-name').textContent=m.name;
+        row.querySelector('.mod-fill').style.background=m.color;
+        mb.appendChild(row); modRows.push(row);
+      });
+    }
+    var gb=document.getElementById('groupBars');
+    if(gb){
+      var gnames=['身心准备','生活准备','社会准备','学习准备'];
+      var uls=document.querySelectorAll('#checklist ul.check-list');
+      for(var g=0;g<uls.length&&g<4;g++){
+        var row2=document.createElement('div'); row2.className='mod-row';
+        row2.innerHTML='<span class="mod-name"></span><div class="mod-bar"><div class="mod-fill"></div></div><span class="mod-count"></span>';
+        row2.querySelector('.mod-name').textContent=gnames[g];
+        row2.querySelector('.mod-fill').style.background='#ffb020';
+        gb.appendChild(row2); grpRows.push({row:row2,ul:uls[g]});
+      }
+    }
+    reportBuilt=true;
+  })();
+  function tipForWeek(w){
+    if(w<=4){ return '坐姿握笔、听故事、整理自己的东西（筑基期）'; }
+    if(w<=8){ return '看图说 2–3 句、5 以内分合、描线运笔（筑基期）'; }
+    if(w<=12){ return '听音辨首音、规律与方位、情绪脸谱（筑基期）'; }
+    if(w<=16){ return '复述短故事、认读本册 36 个常用字、自理打卡（筑基期）'; }
+    if(w<=22){ return '拼读游戏、10 以内加减看图写算式（进阶期）'; }
+    if(w<=27){ return '看图讲 3–5 句、时间钱币、科学观察记录（进阶期）'; }
+    if(w<=31){ return '20 以内加减、写名字和简单字、合作游戏（进阶期）'; }
+    if(w<=34){ return '按课表上课：40 分钟一节 + 课间 10 分钟（模拟期）'; }
+    return '暑假全真模拟 + 毕业自查（模拟期）';
+  }
+  function updateReport(){
+    if(!reportBuilt){ return; }
+    var done=0;
+    for(var k in state.checks){ if(state.checks[k]){ done++; } }
+    var pct=total?Math.round(done/total*100):0;
+    var rf=document.getElementById('reportRingFg');
+    if(rf){ rf.style.strokeDashoffset=(326.7*(1-pct/100)).toFixed(1); }
+    var rp=document.getElementById('reportPct'); if(rp){ rp.textContent=pct+'%'; }
+    var tf=document.getElementById('topRingFg');
+    if(tf){ tf.style.strokeDashoffset=(113.1*(1-pct/100)).toFixed(1); }
+    var tp=document.getElementById('topPct'); if(tp){ tp.textContent=pct+'%'; }
+    var tc=document.getElementById('topCount'); if(tc){ tc.textContent='已完成 '+done+' 项'; }
+    var stars=0;
+    for(var p=0;p<sheets.length;p++){ if(state.checks['page'+p]){ stars++; } }
+    var sc=document.getElementById('starCount'); if(sc){ sc.textContent=stars; }
+    var counts=MODS.map(function(){ return {d:0,t:0}; });
+    for(var ci=0;ci<checkables.length;ci++){
+      var el=checkables[ci];
+      var sh=(el&&el.closest)?el.closest('.sheet'):null;
+      if(!sh||sheetIndex[sh.id]===undefined){ continue; }
+      var mi=modOfSheet[sheetIndex[sh.id]];
+      if(mi===undefined){ continue; }
+      counts[mi].t++;
+      if(el.classList.contains('is-done')){ counts[mi].d++; }
+    }
+    modRows.forEach(function(row,mi){
+      var c=counts[mi];
+      row.querySelector('.mod-fill').style.width=(c.t?Math.round(c.d/c.t*100):0)+'%';
+      row.querySelector('.mod-count').textContent=c.d+' / '+c.t+' 项';
+    });
+    grpRows.forEach(function(gr){
+      var sqs=gr.ul.querySelectorAll('.sq'); var d=0;
+      for(var q2=0;q2<sqs.length;q2++){ if(sqs[q2].classList.contains('is-done')){ d++; } }
+      gr.row.querySelector('.mod-fill').style.width=(sqs.length?Math.round(d/sqs.length*100):0)+'%';
+      gr.row.querySelector('.mod-count').textContent=d+' / '+sqs.length+' 项';
+    });
+    var wl=document.getElementById('weekLine'), wt=document.getElementById('weekTip');
+    var wbs=document.querySelectorAll('#checklist .name-line b');
+    var wtxt=wbs.length>1?((wbs[1].textContent||'').replace(/[^0-9]/g,'')):'';
+    var wk=parseInt(wtxt,10);
+    if(wk>=1&&wk<=36){
+      if(wl){ wl.textContent='36 周计划：现在走到第 '+wk+' 周'; }
+      if(wt){ wt.textContent='本周建议：'+tipForWeek(wk); }
+    }else{
+      if(wl){ wl.textContent='36 周计划：在第 3 页清单顶部填上这一周是第几周，这里就会显示走到哪了'; }
+      if(wt){ wt.textContent='本周建议：'+tipForWeek(1); }
+    }
+  }
+  var _updateUI=updateUI;
+  updateUI=function(){ _updateUI(); updateReport(); };
+
   updateUI();
+})();
+</script>
+<script>
+/* ===== 打印 / 分享面板：按页勾选（练习卷 / 答案卷分开）→ 生成打印预览 → 浏览器打印 ===== */
+(function(){
+  var panel=document.getElementById('printPanel');
+  var btnShare=document.getElementById('btnPrintShare');
+  if(btnShare&&panel){
+    btnShare.addEventListener('click',function(){
+      var willOpen=panel.hidden;
+      panel.hidden=!willOpen;
+      if(willOpen){ panel.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  }
+  if(!panel){ return; }
+  var sheets=document.querySelectorAll('.sheet');
+  var NAMES=['封面','家长指南','40 项清单','语言与阅读（1）','语言与阅读（2）','拼音准备','数感与逻辑（1）','数感与逻辑（2）','科学探究','专注力与学习习惯','生活自理','社会与情绪','身体与书写准备','36 周计划','家长核对答案页','毕业证书'];
+  var GROUPS=[['准备',0,2],['模块一 · 语言',3,4],['模块二 · 拼音',5,5],['模块三 · 数感',6,7],['模块四 · 科学',8,8],['模块五 · 专注',9,9],['模块六 · 自理',10,10],['模块七 · 社会情绪',11,11],['模块八 · 书写',12,12],['计划 · 答案 · 证书',13,15]];
+  var ANSWERS_IDX=14;
+  var box=document.getElementById('printPages');
+  var boxes=[];
+  if(box){
+    GROUPS.forEach(function(g){
+      var h=document.createElement('div'); h.className='pp-group'; h.textContent=g[0]; box.appendChild(h);
+      var wrap=document.createElement('div'); wrap.className='pp-items';
+      for(var i=g[1];i<=g[2]&&i<sheets.length;i++){
+        (function(idx){
+          var lab=document.createElement('label'); lab.className='pp-item';
+          var cb=document.createElement('input'); cb.type='checkbox';
+          cb.setAttribute('data-sheet-idx',idx);
+          cb.checked=(idx!==ANSWERS_IDX);
+          lab.appendChild(cb);
+          lab.appendChild(document.createTextNode(NAMES[idx]||('第'+(idx+1)+'页')));
+          wrap.appendChild(lab); boxes.push(cb);
+        })(i);
+      }
+      box.appendChild(wrap);
+    });
+  }
+  function setSel(fn){
+    boxes.forEach(function(cb){ cb.checked=fn(parseInt(cb.getAttribute('data-sheet-idx'),10)); });
+  }
+  var pmE=document.getElementById('pmExercise'), pmA=document.getElementById('pmAnswers'),
+      pmAll=document.getElementById('pmAll'), pmNone=document.getElementById('pmNone');
+  if(pmE){ pmE.addEventListener('click',function(){ setSel(function(i){ return i!==ANSWERS_IDX; }); }); }
+  if(pmA){ pmA.addEventListener('click',function(){ setSel(function(i){ return i===ANSWERS_IDX; }); }); }
+  if(pmAll){ pmAll.addEventListener('click',function(){ setSel(function(){ return true; }); }); }
+  if(pmNone){ pmNone.addEventListener('click',function(){ setSel(function(){ return false; }); }); }
+  var hint=document.getElementById('printHint');
+  var btnPrev=document.getElementById('btnPreview');
+  if(btnPrev){
+    btnPrev.addEventListener('click',function(){
+      var chosen={}, any=false;
+      boxes.forEach(function(cb){
+        var i=parseInt(cb.getAttribute('data-sheet-idx'),10);
+        chosen[i]=cb.checked; if(cb.checked){ any=true; }
+      });
+      if(!any){ if(hint){ hint.textContent='先勾选至少一页，再生成打印预览。'; } return; }
+      if(hint){ hint.textContent=''; }
+      var lastSel=null;
+      for(var s2=0;s2<sheets.length;s2++){
+        var on=!!chosen[s2];
+        sheets[s2].classList.toggle('sel-in',on);
+        sheets[s2].classList.remove('sel-last');
+        if(on){ lastSel=sheets[s2]; }
+      }
+      if(lastSel){ lastSel.classList.add('sel-last'); }
+      document.body.classList.add('preview-on','has-print-sel');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+  var btnExit=document.getElementById('btnExitPreview');
+  if(btnExit){
+    btnExit.addEventListener('click',function(){
+      document.body.classList.remove('preview-on','has-print-sel');
+      for(var s3=0;s3<sheets.length;s3++){ sheets[s3].classList.remove('sel-in','sel-last'); }
+    });
+  }
 })();
 </script>
 </body>
