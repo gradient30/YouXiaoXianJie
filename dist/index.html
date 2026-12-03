@@ -196,8 +196,8 @@ p,li,.small,.sub,.box,.task{overflow-wrap:anywhere}
 .grid2>*,.grid3>*,.cover-meta>*,.task-head>div{min-width:0}
 @media screen{.sheet{overflow:hidden}}
 button,a,.tap-check,[data-editable]{touch-action:manipulation}
-/* 平板竖屏：mini 6 约 744px、Air 3 约 834px */
-@media (min-width:701px) and (max-width:1024px){
+/* 平板竖屏：mini 6 约 744px、Air 3 约 834px（仅屏幕：不加 screen 时打印会按纸宽误触发，污染打印排版） */
+@media screen and (min-width:701px) and (max-width:1024px){
   .sheet{width:calc(100% - 36px);margin:20px auto;padding:36px 38px}
   .toolbar-inner,.progress-panel{max-width:1000px}
   .progress-panel{padding:0 18px}
@@ -209,14 +209,14 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
   th,td{padding:11px 10px}
 }
 /* 平板横屏与 Surface Pro 7（约 1112–1368px）：用满宽度，内容卡稍宽 */
-@media (min-width:1025px) and (max-width:1440px){
+@media screen and (min-width:1025px) and (max-width:1440px){
   .sheet{width:min(1000px,calc(100% - 48px))}
   .toolbar-inner{max-width:1000px}
   .progress-panel,.savebar{max-width:1000px}
   .tip{max-width:940px}
 }
 /* 大屏 PC：保持舒适阅读宽度，不无限拉宽 */
-@media (min-width:1441px){
+@media screen and (min-width:1441px){
   .sheet{width:1000px}
   .toolbar-inner{max-width:1000px}
 }
@@ -235,7 +235,7 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
   td.tap-cell{min-height:48px}
 }
 /* 手机与小尺寸竖屏：紧凑但不横向滚动 */
-@media (max-width:700px){
+@media screen and (max-width:700px){
   .sheet{width:calc(100% - 20px)}
   .progress-panel{padding:0 10px;margin-top:14px}
   .progress-inner{padding:18px 16px}
@@ -256,8 +256,9 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
   .circle-opt span.is-done,.kv span.is-done{background:#fff;box-shadow:none}
   td.tap-cell.is-done{background:#fff;color:transparent}
   [data-editable]:focus{outline:none;background:transparent}
-  .sheet{box-shadow:none;border-radius:0;border:0;margin:0;width:210mm;min-height:296mm;padding:11mm 13mm;page-break-after:always;break-after:page}
+  .sheet{box-shadow:none;border-radius:0;border:0;margin:0 auto;width:210mm;min-height:296mm;padding:11mm 13mm;page-break-after:always;break-after:page;zoom:var(--pf,1)}
   .sheet:last-child{page-break-after:auto}
+  .sheet:last-of-type{page-break-after:auto;break-after:auto}
   h2.title{font-size:30px}
   .sub{font-size:14.5px}
   h3.sec{font-size:19px;margin:20px 0 8px}
@@ -301,6 +302,8 @@ body.preview-on .preview-bar{display:flex}
 .preview-bar button{margin-left:auto;background:var(--sun);border:0;border-radius:999px;padding:10px 18px;font-weight:900;font-size:15px;cursor:pointer;min-height:48px;color:#4a3200;font-family:inherit}
 body.preview-on .sheet:not(.sel-in){display:none}
 body.preview-on .report-panel,body.preview-on .print-panel{display:none}
+/* 打印预览（屏幕）：每页按 A4 比例整体等比缩小，和打印输出同一套逐页缩放 */
+@media screen{body.preview-on .sheet.sel-in{zoom:var(--pv,1)}}
 /* ===== 家长报告 ===== */
 .report-panel{max-width:920px;margin:18px auto 0;padding:0 12px}
 .report-inner{background:#fff;border:3px solid var(--teal);border-radius:24px;padding:22px;box-shadow:0 6px 22px rgba(10,90,75,.12)}
@@ -1726,6 +1729,97 @@ window.addEventListener('load',function(){
       for(var s3=0;s3<sheets.length;s3++){ sheets[s3].classList.remove('sel-in','sel-last'); }
     });
   }
+})();
+</script>
+<script>
+/* ===== 打印整体缩小：一页内容等比缩到一张 A4 =====
+   打印前逐页实测每张 .sheet 在打印样式下的真实高度，算出各自的缩放比
+   （高的页缩得多，矮的页不缩），通过 zoom 整体等比缩放——图片、田字格、
+   文字都按同一比例缩，不改任何单独字号。只写 CSS 变量 --pf（仅打印样式
+   消费）和 --pv（仅屏幕预览消费），屏幕正常浏览不受任何影响。 */
+(function(){
+  var A4H=296.4*96/25.4; /* A4 高 297mm，目标留 0.6mm 余量，防四舍五入溢出到下一页 */
+  function fmt(s){ return String(Math.round(s*10000)/10000); }
+  function fitPrint(){
+    var sheets=document.querySelectorAll('.sheet');
+    var selMode=document.body.classList.contains('has-print-sel');
+    var i,sh;
+    for(i=0;i<sheets.length;i++){ sheets[i].style.setProperty('--pf','1'); }
+    void document.body.offsetHeight; /* 先复位再强制重排，保证量到的是未缩放高度 */
+    for(i=0;i<sheets.length;i++){
+      sh=sheets[i];
+      if(selMode && !sh.classList.contains('sel-in')){ continue; }
+      var h=sh.offsetHeight;
+      if(h<=0){ continue; }
+      var s=A4H/h; if(s>1){ s=1; }
+      sh.style.setProperty('--pf',fmt(s));
+      /* zoom 生效后内容会因字号/边框取整略微变高（实测可达约 1%），
+         再按实际渲染高度校准几轮，直到渲染高度不超过一页 A4 */
+      for(var k=0;k<4 && s<1;k++){
+        void sh.offsetHeight;
+        var rh=sh.getBoundingClientRect().height;
+        if(!(rh>A4H)){ break; }
+        s=s*(A4H/rh)*0.999;
+        sh.style.setProperty('--pf',fmt(s));
+      }
+    }
+  }
+  function clearPrint(){
+    var sheets=document.querySelectorAll('.sheet');
+    for(var i=0;i<sheets.length;i++){ sheets[i].style.removeProperty('--pf'); }
+  }
+  window.addEventListener('beforeprint',fitPrint);
+  window.addEventListener('afterprint',clearPrint);
+  if(window.matchMedia){
+    var mq=window.matchMedia('print');
+    var onMq=function(e){ if(e.matches){ fitPrint(); }else{ clearPrint(); } };
+    if(mq.addEventListener){ mq.addEventListener('change',onMq); }
+    else if(mq.addListener){ mq.addListener(onMq); }
+  }
+  /* 屏幕上的打印预览：同一套逐页缩放，只是目标高度换成当前页宽对应的 A4 高 */
+  function fitPreview(){
+    if(!document.body.classList.contains('preview-on')){ return; }
+    var sheets=document.querySelectorAll('.sheet.sel-in');
+    var i,sh;
+    for(i=0;i<sheets.length;i++){ sheets[i].style.setProperty('--pv','1'); }
+    void document.body.offsetHeight;
+    for(i=0;i<sheets.length;i++){
+      sh=sheets[i];
+      var w=sh.offsetWidth, h=sh.offsetHeight;
+      if(w>0 && h>0){
+        var s=(w*297/210)/h; if(s>1){ s=1; }
+        sh.style.setProperty('--pv',fmt(s));
+        /* 同打印：按实际渲染高度校准几轮，消除 zoom 取整带来的高度变化 */
+        for(var k=0;k<4 && s<1;k++){
+          void sh.offsetHeight;
+          var r=sh.getBoundingClientRect();
+          var target=(r.width/s)*297/210;
+          if(!(r.height>target)){ break; }
+          s=s*(target/r.height)*0.999;
+          sh.style.setProperty('--pv',fmt(s));
+        }
+      }
+    }
+  }
+  function clearPreview(){
+    var sheets=document.querySelectorAll('.sheet');
+    for(var i=0;i<sheets.length;i++){ sheets[i].style.removeProperty('--pv'); }
+  }
+  var btnPrev=document.getElementById('btnPreview');
+  if(btnPrev){
+    btnPrev.addEventListener('click',function(){
+      fitPreview();
+      if(window.requestAnimationFrame){ window.requestAnimationFrame(fitPreview); }
+    });
+  }
+  var btnExit=document.getElementById('btnExitPreview');
+  if(btnExit){ btnExit.addEventListener('click',clearPreview); }
+  var rszT=null;
+  window.addEventListener('resize',function(){
+    if(!document.body.classList.contains('preview-on')){ return; }
+    if(rszT){ window.clearTimeout(rszT); }
+    rszT=window.setTimeout(fitPreview,180);
+  });
 })();
 </script>
 </body>
