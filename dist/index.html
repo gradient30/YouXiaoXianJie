@@ -454,6 +454,50 @@ body.task-focus .focus-actions{display:flex}
 @media print{
   .focus-top,.focus-actions,.trail-modal,.trail-toast{display:none!important}
 }
+/* ===== 右上角设置按钮 + 设置菜单：不常用的入口都收在这里 ===== */
+.btn-settings{flex:none;margin-left:auto;width:52px;height:52px;min-height:52px;border-radius:16px;border:2.5px solid var(--line);background:#fff;font-size:24px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
+.btn-settings:active{transform:scale(.96)}
+.btn-settings[aria-expanded="true"]{background:var(--sun-bg);border-color:#ffd97a}
+.settings-menu{position:fixed;z-index:90;width:min(320px,calc(100vw - 16px));background:#fff;border:3px solid #ffe1a8;border-radius:20px;box-shadow:0 14px 34px rgba(120,80,0,.22);padding:10px}
+.settings-menu[hidden]{display:none}
+.settings-menu h4{margin:4px 6px 8px;font-size:14px;color:var(--muted);letter-spacing:.04em}
+.settings-menu button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:11px 14px;background:#fff;border:2.5px solid var(--line);border-radius:14px;color:var(--ink);font-family:inherit;font-size:16px;font-weight:700;line-height:1.35;cursor:pointer;text-align:left;margin:0 0 8px}
+.settings-menu button:active{transform:scale(.98)}
+.settings-menu button.is-active{background:var(--teal);border-color:var(--teal-dark);color:#fff}
+.settings-menu .sm-sep{border-top:3px dashed var(--line);margin:12px 2px 10px}
+.settings-menu button.sm-danger{border-color:#e8b4a6;color:#7a3b2e}
+.settings-menu button.sm-danger.armed{background:var(--coral);border-color:var(--coral-dark);color:#fff}
+.settings-menu button.sm-guide{border-color:#a8d8f8;background:var(--sky-bg)}
+/* ===== 36 周计划：当前周提示条（和新手引导里填的周次同步） ===== */
+.plan-week-banner{background:var(--teal-bg);border:3px solid #9fe3d3;border-radius:18px;padding:14px 18px;font-size:16.5px;line-height:1.65;margin:0 0 16px}
+.plan-week-banner b{color:var(--teal-dark)}
+/* ===== 首次访问新手引导 ===== */
+.onboard-modal{position:fixed;inset:0;z-index:150;background:rgba(43,43,43,.52);display:none;align-items:center;justify-content:center;padding:16px}
+.onboard-modal.open{display:flex}
+.onboard-card{background:#fff;border-radius:26px;border:3px solid #ffe1a8;max-width:460px;width:100%;padding:26px 24px;box-shadow:0 18px 44px rgba(60,35,0,.28);max-height:calc(100dvh - 32px);overflow-y:auto}
+.onboard-card h3{font-size:28px;margin:0 0 6px;text-align:center}
+.ob-sub{text-align:center;color:var(--muted);font-size:15.5px;line-height:1.7;margin:0 0 16px}
+.ob-dots{display:flex;gap:8px;justify-content:center;margin:0 0 18px}
+.ob-dots span{width:12px;height:12px;border-radius:50%;background:#e8e2d2}
+.ob-dots span.on{background:var(--teal)}
+.ob-label{font-weight:900;font-size:17px;margin:0 0 10px;text-align:center}
+.ob-week-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 4px}
+.ob-step-btn{width:56px;height:56px;min-height:56px;border-radius:50%;border:3px solid var(--teal);background:#fff;color:var(--teal-dark);font-size:28px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1;padding:0}
+.ob-step-btn:active{transform:scale(.95)}
+.ob-week-num{font-size:44px;font-weight:900;min-width:76px;text-align:center;line-height:1.1}
+.ob-week-num small{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.ob-stage{text-align:center;font-size:15.5px;color:var(--teal-dark);font-weight:700;min-height:26px;margin:4px 0 8px}
+.ob-week-select{display:block;margin:6px auto 0;width:min(260px,100%);min-height:52px;font-size:16.5px;font-family:inherit;font-weight:700;border:2.5px solid var(--line);border-radius:14px;padding:10px 14px;background:#fff;color:var(--ink)}
+.ob-how{background:var(--sun-bg);border:2.5px solid #ffd97a;border-radius:18px;padding:16px 18px;font-size:16.5px;line-height:1.75;margin:0 0 6px}
+.ob-primary{display:block;width:100%;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:15px 20px;font-size:19px;font-weight:900;cursor:pointer;min-height:60px;font-family:inherit;box-shadow:0 4px 0 var(--coral-dark);margin-top:18px}
+.ob-skip{display:block;width:100%;background:none;border:0;color:var(--muted);font-size:15px;font-weight:700;cursor:pointer;min-height:48px;font-family:inherit;margin-top:6px}
+@media(max-width:700px){
+  .btn-settings{width:48px;height:48px;min-height:48px;border-radius:14px;font-size:22px}
+  .toolbar-btns .btn-settings{flex:none}
+}
+@media print{
+  .settings-menu,.onboard-modal,.btn-settings{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -466,6 +510,7 @@ body.task-focus .focus-actions{display:flex}
         <svg viewBox="0 0 44 44" width="46" height="46" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="#e8f3ee" stroke-width="6"/><circle id="topRingFg" cx="22" cy="22" r="18" fill="none" stroke="#0e9f8a" stroke-width="6" stroke-linecap="round" transform="rotate(-90 22 22)" stroke-dasharray="113.1" stroke-dashoffset="113.1"/></svg>
         <div class="top-prog-txt"><b id="topPct">0%</b><span id="topCount">已完成 0 项</span></div>
       </div>
+      <button type="button" class="btn-settings" id="btnSettings" aria-haspopup="true" aria-expanded="false" aria-label="设置：不常用的页面和选项都在这里">⚙️</button>
       <div class="toolbar-btns">
         <button type="button" class="btn-continue" id="btnContinue">▶ 继续上次学习</button>
         <button type="button" class="btn-print" id="btnPrintShare">🖨 打印 / 分享</button>
@@ -473,14 +518,21 @@ body.task-focus .focus-actions{display:flex}
     </div>
     <nav class="main-nav" aria-label="练习册导航">
       <button type="button" class="nav-btn" data-view="trail">👣 学习足迹</button>
-      <button type="button" class="nav-btn" data-view="cover">🏠 封面</button>
       <button type="button" class="nav-btn" data-view="report">📊 家长报告</button>
-      <button type="button" class="nav-btn" data-view="checklist">✅ 40项清单</button>
       <button type="button" class="nav-btn" id="navModBtn" aria-haspopup="true" aria-expanded="false">📚 学习模块 ▾</button>
-      <button type="button" class="nav-btn" data-view="plan">🗓️ 36周计划</button>
-      <button type="button" class="nav-btn" data-view="answers">🔑 答案页</button>
-      <button type="button" class="nav-btn" data-view="cert">🎓 毕业证书</button>
     </nav>
+    <div class="settings-menu" id="settingsMenu" hidden role="menu" aria-label="设置">
+      <h4>不常用 · 需要时再看</h4>
+      <button type="button" data-settings-view="cover" data-settings-target="cover">🏠 封面</button>
+      <button type="button" data-settings-view="cover" data-settings-target="guide">👨‍👩‍👦 家长指南</button>
+      <button type="button" data-settings-view="checklist">✅ 40 项清单</button>
+      <button type="button" data-settings-view="plan">🗓️ 36 周计划</button>
+      <button type="button" data-settings-view="answers">🔑 答案页</button>
+      <button type="button" data-settings-view="cert">🎓 毕业证书</button>
+      <div class="sm-sep"></div>
+      <button type="button" class="sm-guide" id="btnReGuide">🧭 重新看新手引导</button>
+      <button type="button" class="sm-danger" id="btnSettingsClear">🗑 清空学习进度</button>
+    </div>
     <div class="nav-menu" id="navMenu" hidden role="menu" aria-label="学习模块">
       <button type="button" data-view="lang">📖 语言阅读</button>
       <button type="button" data-view="pinyin">👂 拼音准备</button>
@@ -1118,6 +1170,7 @@ body.task-focus .focus-actions{display:flex}
 <!-- ============ 36周计划 ============ -->
 <section class="sheet" id="plan" data-view="plan">
   <div class="sheet-head"><span class="tag" style="background:var(--teal-bg);color:var(--teal)">全年路线图 · 贴墙版</span><span class="name-line">完成一周涂一行颜色</span></div>
+  <p class="plan-week-banner" id="planWeekBanner">📍 当前周次还没设置：在右上角 ⚙️ 设置里点「重新看新手引导」，填上现在是第几周，这里就会标出来。</p>
   <h2 class="title">36 周进度表：一步一步来</h2>
   <p class="sub">本册正文是约 10 页样题，按复练节奏走：每周 3 次样题练习（同一页可重复打印、换素材再练）+ 1 次周末生活/户外任务，36 周共约 108 次；其余日子用家长另备的字卡、绘本和实物游戏补充。这一周没做完，下周接着做，不补双倍、不赶进度。</p>
   <p class="small">寒假安排：1 月放寒假，不计入 36 周、不排新课——以休息、户外活动和亲子阅读为主，愿意玩时把筑基期的样题当游戏复练即可；2 月开学后从第 17 周接着走。</p>
@@ -1192,6 +1245,36 @@ body.task-focus .focus-actions{display:flex}
   <p class="small" style="margin-top:16px">本册使用说明：全册共 16 个打印页，按 A4 打印装订；练习页可按周重复打印使用（专注力、书写、自理打卡页建议多印几份）。内容依据教育部《幼儿园入学准备教育指导要点》与《3–6 岁儿童学习与发展指南》设计，不替代幼儿园和小学教学。</p>
   <div class="foot"><span>幼小衔接练习册 · 毕业证书</span><span>第 16 页 / 共 16 页</span></div>
 </section>
+
+<!-- ============ 首次访问新手引导（配置存本机，设置里可重看） ============ -->
+<div class="onboard-modal" id="onboardModal" role="dialog" aria-modal="true" aria-labelledby="obTitle">
+  <div class="onboard-card">
+    <div class="ob-step" id="obStep1">
+      <h3 id="obTitle">👋 第一次来，先花半分钟设置好</h3>
+      <p class="ob-sub">设置只做这一次，会存在这台设备上，以后打开直接接着学。</p>
+      <div class="ob-dots" aria-hidden="true"><span class="on"></span><span></span></div>
+      <p class="ob-label">现在是第几周？</p>
+      <div class="ob-week-row">
+        <button type="button" class="ob-step-btn" id="obMinus" aria-label="周次减一">−</button>
+        <div class="ob-week-num"><span id="obWeekNum">1</span><small>第几周（1–36）</small></div>
+        <button type="button" class="ob-step-btn" id="obPlus" aria-label="周次加一">＋</button>
+      </div>
+      <p class="ob-stage" id="obStage"></p>
+      <select class="ob-week-select" id="obWeekSelect" aria-label="直接选择第几周"></select>
+      <button type="button" class="ob-primary" id="obNext">下一步 →</button>
+      <button type="button" class="ob-skip" id="obSkip1">先跳过，按第 1 周开始</button>
+    </div>
+    <div class="ob-step" id="obStep2" hidden>
+      <h3>👣 学习足迹这样玩</h3>
+      <p class="ob-sub">孩子每天就从这里开始，不用翻整本书找题。</p>
+      <div class="ob-dots" aria-hidden="true"><span></span><span class="on"></span></div>
+      <p class="ob-how">顺着小脚印一步一步往前走：<b>点亮着的脚印</b>进去做题，做完点「我做完了」就会<b>亮起来、得一颗星 ⭐</b>，还会弹出提示带你<b>进入下一题</b>。灰色的脚印有小锁，做完前面的题就自动打开。</p>
+      <p class="ob-stage" id="obSummary"></p>
+      <button type="button" class="ob-primary" id="obStart">▶ 开始学习</button>
+      <button type="button" class="ob-skip" id="obBack">← 返回改周次</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ===== 学习进度自动保存：存放在本机浏览器，刷新/重开不丢失 ===== */
@@ -2259,6 +2342,197 @@ body.task-focus .focus-actions{display:flex}
     if(rszT){ clearTimeout(rszT); }
     rszT=setTimeout(layoutTrail,180);
   });
+})();
+</script>
+<script>
+/* ===== 设置菜单（右上角 ⚙️）+ 首次访问新手引导 =====
+   常用入口留在顶部导航（足迹 / 家长报告 / 学习模块 / 继续 / 打印）；
+   封面、指南、清单、计划、答案页、证书收进设置菜单，点哪项切到哪页。
+   新手引导的配置（当前周次）存本机 localStorage，和学习进度同一套保存方式。 */
+(function(){
+  var CKEY='youxiao-xianjie-config-v1';
+  var config={onboarded:false,week:1};
+  try{
+    var raw=localStorage.getItem(CKEY);
+    if(raw){ var p=JSON.parse(raw); if(p&&typeof p==='object'){ config.onboarded=!!p.onboarded; var w=parseInt(p.week,10); if(w>=1&&w<=36){ config.week=w; } } }
+  }catch(e){}
+  function saveConfig(){
+    try{ localStorage.setItem(CKEY,JSON.stringify(config)); }catch(e){}
+  }
+  function stageFor(w){
+    if(w<=16){ return '筑基期 · 每天 15–20 分钟'; }
+    if(w<=31){ return '进阶期 · 每天 20–30 分钟'; }
+    return '模拟期 · 每天 40 分钟一节课';
+  }
+  function tipFor(w){
+    if(w<=4){ return '坐姿握笔、听故事、整理自己的东西'; }
+    if(w<=8){ return '看图说 2–3 句、5 以内分合、描线运笔'; }
+    if(w<=12){ return '听音辨首音、规律与方位、情绪脸谱'; }
+    if(w<=16){ return '复述短故事、认读本册 36 个常用字、自理打卡'; }
+    if(w<=22){ return '拼读游戏、10 以内加减看图写算式'; }
+    if(w<=27){ return '看图讲 3–5 句、时间钱币、科学观察记录'; }
+    if(w<=31){ return '20 以内加减、写名字和简单字、合作游戏'; }
+    if(w<=34){ return '按课表上课：40 分钟一节 + 课间 10 分钟'; }
+    return '暑假全真模拟 + 毕业自查';
+  }
+  /* 把周次同步到：40 项清单顶部的“第几周”（家长报告从那里读当前周）、36 周计划提示条 */
+  function applyWeek(w){
+    config.week=w;
+    var bann=document.getElementById('planWeekBanner');
+    if(bann){ bann.innerHTML='📍 <b>现在是第 '+w+' 周</b>（'+stageFor(w)+'）· 本周重点：'+tipFor(w)+'。在下表里找到这一周所在的行，就是这周要走的路。'; }
+    var wbs=document.querySelectorAll('#checklist .name-line b');
+    if(wbs.length>1){
+      var wb=wbs[1];
+      if((wb.textContent||'').replace(/[^0-9]/g,'')!==String(w)){
+        wb.textContent=w;
+        try{ wb.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+      }
+    }
+  }
+
+  /* ---------- 设置菜单 ---------- */
+  var btn=document.getElementById('btnSettings');
+  var menu=document.getElementById('settingsMenu');
+  function closeSettings(){
+    if(menu){ menu.hidden=true; }
+    if(btn){ btn.setAttribute('aria-expanded','false'); }
+    disarmClear();
+  }
+  function openSettings(){
+    if(!menu||!btn){ return; }
+    menu.hidden=false;
+    btn.setAttribute('aria-expanded','true');
+    var r=btn.getBoundingClientRect();
+    var w=Math.min(320,window.innerWidth-16);
+    var left=Math.max(8,Math.min(r.right-w,window.innerWidth-w-8));
+    menu.style.left=left+'px';
+    menu.style.top=(r.bottom+8)+'px';
+    markActive();
+  }
+  function currentViewKey(){
+    var on=document.querySelector('.sheet.view-on');
+    if(on){ return on.getAttribute('data-view')||''; }
+    if(document.getElementById('report')&&document.getElementById('report').classList.contains('view-on')){ return 'report'; }
+    if(document.getElementById('trail')&&document.getElementById('trail').classList.contains('view-on')){ return 'trail'; }
+    return '';
+  }
+  function markActive(){
+    if(!menu){ return; }
+    var key=currentViewKey();
+    var items=menu.querySelectorAll('button[data-settings-view]');
+    for(var i=0;i<items.length;i++){
+      items[i].classList.toggle('is-active',items[i].getAttribute('data-settings-view')===key&&!items[i].getAttribute('data-settings-target'));
+    }
+  }
+  if(btn&&menu){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(menu.hidden){ openSettings(); } else { closeSettings(); }
+    });
+    document.addEventListener('click',function(e){
+      if(!menu.hidden&&e.target!==btn&&!(menu.contains&&menu.contains(e.target))){ closeSettings(); }
+    });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeSettings(); } });
+    window.addEventListener('resize',closeSettings);
+    var items=menu.querySelectorAll('button[data-settings-view]');
+    for(var i=0;i<items.length;i++){
+      (function(b){
+        b.addEventListener('click',function(){
+          var view=b.getAttribute('data-settings-view');
+          var target=b.getAttribute('data-settings-target');
+          closeSettings();
+          if(window.__showView){ window.__showView(view); }
+          if(target){
+            var el=document.getElementById(target);
+            if(el){ setTimeout(function(){ el.scrollIntoView({block:'start'}); },80); }
+          }
+        });
+      })(items[i]);
+    }
+  }
+
+  /* ---------- 设置里清空进度：二次确认后转交家长报告里原有的清空按钮（连按两次完成它自己的确认） ---------- */
+  var clearBtn=document.getElementById('btnSettingsClear');
+  var clearArmed=false, clearTimer=null;
+  function disarmClear(){
+    clearArmed=false;
+    if(clearTimer){ clearTimeout(clearTimer); clearTimer=null; }
+    if(clearBtn){ clearBtn.classList.remove('armed'); clearBtn.textContent='🗑 清空学习进度'; }
+  }
+  if(clearBtn){
+    clearBtn.addEventListener('click',function(){
+      if(!clearArmed){
+        clearArmed=true;
+        clearBtn.classList.add('armed');
+        clearBtn.textContent='确定要清空吗？再点一次全部清掉';
+        clearTimer=setTimeout(disarmClear,4000);
+        return;
+      }
+      disarmClear();
+      closeSettings();
+      var orig=document.getElementById('btnClearProgress');
+      if(orig){ orig.click(); orig.click(); }
+    });
+  }
+
+  /* ---------- 新手引导 ---------- */
+  var modal=document.getElementById('onboardModal');
+  var step1=document.getElementById('obStep1'), step2=document.getElementById('obStep2');
+  var weekNum=document.getElementById('obWeekNum'), weekSel=document.getElementById('obWeekSelect');
+  var stageEl=document.getElementById('obStage'), summaryEl=document.getElementById('obSummary');
+  var selWeek=config.week||1;
+  if(weekSel){
+    for(var o=1;o<=36;o++){
+      var opt=document.createElement('option'); opt.value=o; opt.textContent='第 '+o+' 周'; weekSel.appendChild(opt);
+    }
+  }
+  function paintWeek(){
+    if(weekNum){ weekNum.textContent=selWeek; }
+    if(weekSel){ weekSel.value=selWeek; }
+    if(stageEl){ stageEl.textContent='第 '+selWeek+' 周 · '+stageFor(selWeek); }
+    if(summaryEl){ summaryEl.textContent='已按第 '+selWeek+' 周开始（'+stageFor(selWeek)+'），36 周计划和家长报告都会按这一周显示。'; }
+  }
+  function setWeek(w){
+    selWeek=Math.max(1,Math.min(36,parseInt(w,10)||1));
+    paintWeek();
+  }
+  var minus=document.getElementById('obMinus'), plus=document.getElementById('obPlus');
+  if(minus){ minus.addEventListener('click',function(){ setWeek(selWeek-1); }); }
+  if(plus){ plus.addEventListener('click',function(){ setWeek(selWeek+1); }); }
+  if(weekSel){ weekSel.addEventListener('change',function(){ setWeek(weekSel.value); }); }
+  function showStep(n){
+    if(step1){ step1.hidden=(n!==1); }
+    if(step2){ step2.hidden=(n!==2); }
+  }
+  function openGuide(){
+    selWeek=config.week||1;
+    paintWeek();
+    showStep(1);
+    if(modal){ modal.classList.add('open'); }
+  }
+  function finishGuide(){
+    config.week=selWeek;
+    config.onboarded=true;
+    saveConfig();
+    applyWeek(selWeek);
+    if(modal){ modal.classList.remove('open'); }
+    if(window.__showView){ window.__showView('trail'); }
+  }
+  var nextBtn=document.getElementById('obNext'), startBtn=document.getElementById('obStart'),
+      backBtn=document.getElementById('obBack'), skipBtn=document.getElementById('obSkip1');
+  if(nextBtn){ nextBtn.addEventListener('click',function(){ paintWeek(); showStep(2); }); }
+  if(backBtn){ backBtn.addEventListener('click',function(){ showStep(1); }); }
+  if(startBtn){ startBtn.addEventListener('click',finishGuide); }
+  if(skipBtn){ skipBtn.addEventListener('click',function(){ selWeek=1; paintWeek(); finishGuide(); }); }
+  var reBtn=document.getElementById('btnReGuide');
+  if(reBtn){ reBtn.addEventListener('click',function(){ closeSettings(); openGuide(); }); }
+
+  /* ---------- 首次访问：没存过配置才弹；存过就直接应用周次 ---------- */
+  if(config.onboarded){
+    applyWeek(config.week);
+  }else{
+    openGuide();
+  }
 })();
 </script>
 </body>
