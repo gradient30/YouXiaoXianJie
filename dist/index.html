@@ -107,6 +107,8 @@ p{margin:10px 0;font-size:17px}
 .lv-opt::before{content:"";width:14px;height:14px;border:2px solid #9db3a4;border-radius:50%;flex:none;background:#fff}
 .lv-opt.is-done{border-color:var(--coral);font-weight:900;color:var(--ink)}
 .lv-opt.is-done::before{border-color:var(--coral-dark);background:var(--sun)}
+/* 清单等级圈选：点按高度不小于 44px，手指好瞄准（仅屏幕，打印保持紧凑） */
+@media screen{.lv-opt{min-height:44px;padding-top:8px;padding-bottom:8px}}
 /* 描红格：虚线范字 + 每格笔画标签 */
 .stroke-tag{position:absolute;top:5px;left:7px;font-size:12.5px;font-weight:900;color:#8a5a34;background:rgba(255,255,255,.88);padding:1px 8px;border-radius:999px;z-index:2;line-height:1.55}
 .tian svg.stroke-svg{position:absolute;inset:0;width:100%;height:100%}
@@ -151,19 +153,8 @@ figure.guide figcaption b{color:var(--ink)}
   .nav-btn{padding:10px 14px;font-size:15px}
   .nav-menu button{font-size:14.5px;padding:10px 10px}
   .sheet{border-radius:22px;margin:16px 10px;width:auto}
-  .savebar,.tip{padding:0 10px}
+  .tip{padding:0 10px}
 }
-/* save-to-local panel */
-.savebar{max-width:860px;margin:18px auto 0;padding:0 16px}
-.savebar-inner{background:#fff;border:3px solid var(--sun);border-radius:24px;padding:22px 22px;box-shadow:0 6px 22px rgba(120,80,0,.10)}
-.savebar-inner h3{margin:0 0 8px;font-size:23px}
-.savebar-inner ol{margin:10px 0;padding-left:24px;font-size:15.5px;line-height:1.8}
-.savebar-inner li{margin:8px 0}
-.btn-save{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-weight:900;font-size:16.5px;cursor:pointer;min-height:56px}
-.btn-save.alt{background:#2f3a35}
-.btn-save:disabled{opacity:.6;cursor:wait}
-a.btn-save,a.btn-print{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-a.btn-save[href="#"],a.btn-print[href="#"]{opacity:.75}
 .save-hint{font-size:15px;color:var(--teal-dark);font-weight:700;margin:12px 0 0;min-height:24px;line-height:1.6}
 .cover{text-align:center;padding-top:20px}
 .cover .badge{display:inline-flex;align-items:center;min-height:44px;background:var(--coral);color:#fff;font-weight:900;border-radius:999px;padding:8px 22px;font-size:16px;letter-spacing:.04em;line-height:1.4}
@@ -226,7 +217,7 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
   .sheet{width:calc(100% - 36px);margin:20px auto;padding:36px 38px}
   .toolbar-inner,.progress-panel{max-width:1000px}
   .progress-panel{padding:0 18px}
-  .savebar,.tip{max-width:1000px;padding-left:18px;padding-right:18px}
+  .tip{max-width:1000px;padding-left:18px;padding-right:18px}
   .grid3{grid-template-columns:repeat(2,1fr)}
   .grid3 > *:last-child:nth-child(odd){grid-column:span 2}
   .cover-meta{grid-template-columns:1fr}
@@ -237,7 +228,7 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
 @media screen and (min-width:1025px) and (max-width:1440px){
   .sheet{width:min(1000px,calc(100% - 48px))}
   .toolbar-inner{max-width:1000px}
-  .progress-panel,.savebar{max-width:1000px}
+  .progress-panel{max-width:1000px}
   .tip{max-width:940px}
 }
 /* 大屏 PC：保持舒适阅读宽度，不无限拉宽 */
@@ -275,7 +266,7 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
 @media print{
   @page{size:A4;margin:0}
   body{background:#fff;background-image:none;font-size:14px;line-height:1.65}
-  .toolbar,.tip,.savebar,.progress-panel,.page-done{display:none!important}
+  .toolbar,.tip,.progress-panel,.page-done{display:none!important}
   .sq.is-done{background:#fff!important}
   .sq.is-done::after{content:"";display:none}
   .circle-opt span.is-done,.kv span.is-done{background:#fff;box-shadow:none}
@@ -495,6 +486,23 @@ body.preview-on .report-panel,body.preview-on .print-panel,body.preview-on .trai
 .preview-banner-inner button{margin-left:auto;background:#fff;border:2.5px solid var(--sun-dark);color:#7a5200;border-radius:999px;padding:9px 18px;font-weight:900;font-size:15px;cursor:pointer;min-height:48px;font-family:inherit;white-space:nowrap}
 @media(max-width:700px){.preview-banner{padding:0 10px}}
 @media print{.preview-banner{display:none!important}}
+/* ===== 家长预览打开时：清单与各页的可点格只看不动，避免误以为已经打勾 ===== */
+body.parent-preview-on .tap-check{opacity:.45;pointer-events:none}
+body.parent-preview-on .page-done button{opacity:.55;pointer-events:none}
+body.parent-preview-on [data-editable]{opacity:.55}
+/* ===== 窄屏（360–480px）：三个主导航一次看全、顶栏第一行不换行 ===== */
+@media(max-width:480px){
+  .main-nav{overflow-x:visible;gap:6px}
+  .main-nav .nav-btn{flex:1 1 0;padding:10px 6px;font-size:14px;gap:4px;min-width:0}
+  .toolbar-top{flex-wrap:wrap;gap:7px}
+  .brand{font-size:16.5px;gap:6px}
+  .brand .brand-ico{font-size:22px}
+  .top-prog{gap:5px}
+  .top-prog svg{width:34px;height:34px}
+  .top-prog-txt b{font-size:15px}
+  .top-prog-txt span{font-size:11px}
+  .btn-settings{width:48px;height:48px;min-height:48px}
+}
 @media (prefers-reduced-motion: reduce){
   .fp.is-current .fp-dot,.fp.is-current .fp-dot::after,.fp.shake .fp-dot{animation:none}
   .trail-total-fill{transition:none}
@@ -508,7 +516,7 @@ body.preview-on .report-panel,body.preview-on .print-panel,body.preview-on .trai
   .sheet.in-focus .box.step-on{border-color:var(--sun);box-shadow:0 0 0 3px #ffe1a8}
   .sheet.in-focus .step-on p{font-size:18.5px}
   .sheet.in-focus .task.step-on .num{width:54px;height:54px;font-size:25px}
-  body.task-focus{padding-bottom:118px}
+  body.task-focus{padding-bottom:190px}
 }
 .focus-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
 .focus-back{background:#fff;border:3px solid var(--teal);color:var(--teal-dark);border-radius:999px;padding:10px 20px;font-size:16px;font-weight:900;cursor:pointer;min-height:52px;font-family:inherit}
@@ -580,6 +588,20 @@ body.task-focus .focus-actions{display:flex}
 @media print{
   .settings-menu,.onboard-modal,.btn-settings{display:none!important}
 }
+/* ===== 朗读（TTS）：每道题的“听一听”按钮 + 读本页按钮 + 设置里的声音列表 ===== */
+.tts-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:56px;padding:12px 22px;background:var(--sky-bg);border:3px solid #a8d8f8;color:var(--sky-dark);border-radius:999px;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;touch-action:manipulation;line-height:1.3}
+.tts-btn:active{transform:scale(.97)}
+.tts-btn.is-speaking{background:var(--coral);border-color:var(--coral-dark);color:#fff;box-shadow:0 4px 0 var(--coral-dark)}
+.tts-page-btn{margin:0 0 14px;background:var(--teal-bg);border-color:#9fe3d3;color:var(--teal-dark)}
+.tts-page-btn.is-speaking{background:var(--coral);border-color:var(--coral-dark);color:#fff;box-shadow:0 4px 0 var(--coral-dark)}
+.tts-reading{outline:4px solid var(--sun)!important;outline-offset:3px}
+.tts-boss-bar{padding:10px 2px;background:#fff;position:sticky;top:0;z-index:5;border-bottom:2.5px dashed #e8ddf5}
+.tts-boss-bar .tts-btn{margin-top:0}
+/* Boss 克隆题里的格子只是看的：去掉可点样子，避免孩子点了没反应、或以为原题已打勾 */
+.boss-taskbox .sq,.boss-taskbox .circle-opt span,.boss-taskbox .kv span,.boss-taskbox .lv-opt{cursor:default;pointer-events:none}
+.tts-voice-note{font-size:13.5px;color:var(--muted);line-height:1.65;margin:2px 6px 6px}
+.settings-menu .tts-voice-btn .pv-state{color:var(--sky-dark);font-weight:900}
+@media print{.tts-btn,.tts-page-btn,.tts-boss-bar{display:none!important}}
 </style>
 </head>
 <body>
@@ -615,6 +637,10 @@ body.task-focus .focus-actions{display:flex}
       <button type="button" id="btnPreviewAll" aria-pressed="false">👀 家长预览全部内容 <span class="pv-state">已关</span></button>
       <button type="button" class="sm-guide" id="btnReGuide">🧭 重新看新手引导</button>
       <button type="button" class="sm-danger" id="btnSettingsClear">🗑 清空学习进度</button>
+      <div class="sm-sep"></div>
+      <h4>🔊 朗读声音</h4>
+      <div id="ttsVoiceList"></div>
+      <p class="tts-voice-note" id="ttsVoiceNote">点一个声音就会选中并试听一下；选择只保存在这台设备上，换一台设备要重新选。</p>
     </div>
     <div class="nav-menu" id="navMenu" hidden role="menu" aria-label="学习模块">
       <button type="button" data-view="lang">📖 语言阅读</button>
@@ -650,7 +676,7 @@ body.task-focus .focus-actions{display:flex}
     </div>
     <div class="print-pages" id="printPages"></div>
     <div class="print-actions">
-      <button type="button" class="btn-save" id="btnPreview">👀 生成打印预览</button>
+      <button type="button" class="pm-btn" id="btnPreview">👀 生成打印预览</button>
       <span class="save-hint" id="printHint" style="margin:0"></span>
     </div>
     <div class="print-sec">
@@ -675,7 +701,7 @@ body.task-focus .focus-actions{display:flex}
         <p>📍 <span id="progressLast">上次学到：还没开始</span></p>
         <p>👣 <span id="trailLine">学习足迹：还没开始</span></p>
         <p>🔓 <span id="unlockLine">当前解锁：还没开始</span></p>
-        <p>⭐ 完成一整页得 1 颗星，孩子已经得了 <b id="starCount">0</b> 颗星</p>
+        <p>⭐ 完成一步得 1 颗星，全册共 42 颗，孩子已经得了 <b id="starCount">0</b> 颗星</p>
         <p>🗓️ <span id="weekLine">36 周计划：在第 3 页清单顶部填上这一周是第几周，这里就会显示走到哪了</span></p>
         <p>💡 <span id="weekTip">本周建议：坐姿握笔、听故事、整理自己的东西（筑基期）</span></p>
         <div class="progress-actions">
@@ -712,7 +738,7 @@ body.task-focus .focus-actions{display:flex}
   </div>
   <div class="trail-finish" id="trailFinish">
     <div class="tf-flag" aria-hidden="true">🏁</div>
-    <p id="trailFinishTxt">终点在这里：走完所有脚印，就能拿到毕业证书啦！</p>
+    <p id="trailFinishTxt">终点在这里：40 项清单四组都到“熟练”过半，就能拿到毕业证书啦！</p>
   </div>
 </div>
 
@@ -752,7 +778,7 @@ body.task-focus .focus-actions{display:flex}
   <div class="grid3">
     <div class="box teal"><h4>第一阶段 · 筑基期</h4><p><b>大班上学期 9–12 月</b></p><p class="small">适应和兴趣为主。每天正式学习 <b>15–20 分钟</b>，重点：坐得住、听得懂、敢表达、会整理自己的东西。</p></div>
     <div class="box sun"><h4>第二阶段 · 进阶期</h4><p><b>大班下学期 2–4 月</b></p><p class="small">能力爬坡。每天 <b>20–30 分钟</b>，拼音语音意识、10 以内加减、看图说话，专注力拉到 25 分钟。</p></div>
-    <div class="box coral"><h4>第三阶段 · 模拟期</h4><p><b>5–8 月</b></p><p class="small">按小学节奏模拟。每天 <b>40 分钟</b>一节课（小学标准课时）+ 课间 10 分钟，自己管书包、看课表；暑假做 2 周全真模拟。</p></div>
+    <div class="box coral"><h4>第三阶段 · 模拟期</h4><p><b>5–6 月</b></p><p class="small">按小学节奏模拟。每天 <b>40 分钟</b>一节课（小学标准课时）+ 课间 10 分钟，自己管书包、看课表；7 月放暑假不计入 36 周，暑假做 2 周全真模拟。</p></div>
   </div>
 
   <h3 class="sec">每一课的固定 5 步（共 27 分钟：3＋10＋8＋5＋1）</h3>
@@ -924,7 +950,7 @@ body.task-focus .focus-actions{display:flex}
 </section>
 
 <!-- ============ 语言与阅读 2 ============ -->
-<section class="sheet" data-view="lang">
+<section class="sheet" id="lang2" data-view="lang">
   <div class="sheet-head"><span class="tag" style="background:var(--sky-bg);color:var(--sky)">模块一 · 语言与阅读</span><span class="name-line">姓名 <b></b> 日期 <b></b></span></div>
   <h2 class="title">听故事，记细节：复述大挑战</h2>
   <p class="sub">目标：听得准、记得住、说得清。家长读一遍短文（不要重复读），孩子回答问题。</p>
@@ -945,7 +971,7 @@ body.task-focus .focus-actions{display:flex}
   <p class="small">入学硬指标之一：会写自己的名字。田字格是带十字线的标准格子：先看笔顺示范，再照着写。笔顺示范（以“人”为例）：第1笔 撇 丿（从上往左下）→ 第2笔 捺 ㇏（从中间往右下，脚要平）。写名字时同样一笔一笔来：第一行请家长写上孩子的名字做范字（可以在每笔旁标小数字 1、2、3…），孩子照着范字，在第二行自己写。写对笔画顺序，不要求好看，要求清楚。</p>
   <div class="tian"><div></div><div></div><div></div><div></div><div></div><div></div></div>
   <div class="tian"><div></div><div></div><div></div><div></div><div></div><div></div></div>
-  <p class="small" style="margin-top:10px">常用字认读（共 36 字，家长指读，孩子认对一个涂一颗星，星星共 36 颗与字数一致）：人 口 手 大 小 上 下 山 水 日 月 火 木 禾 田 土 个 们 我 你 他 是 不 了 在 有 这 中 国 学 校 门 开 关 来 去 ☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆</p>
+  <p class="small" style="margin-top:10px">常用字认读（共 36 字，家长指读，孩子认对一个涂一颗星（认读字涂星 36 颗，与字数一致））：人 口 手 大 小 上 下 山 水 日 月 火 木 禾 田 土 个 们 我 你 他 是 不 了 在 有 这 中 国 学 校 门 开 关 来 去 ☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆</p>
   <div class="foot"><span>幼小衔接练习册 · 语言与阅读（2）</span><span>第 5 页 / 共 16 页</span><span>家长反馈：________________</span></div>
 </section>
 
@@ -1001,7 +1027,7 @@ body.task-focus .focus-actions{display:flex}
 </section>
 
 <!-- ============ 数学 2 ============ -->
-<section class="sheet" data-view="math">
+<section class="sheet" id="math2" data-view="math">
   <div class="sheet-head"><span class="tag" style="background:var(--coral-bg);color:var(--coral)">模块三 · 数感与逻辑</span><span class="name-line">姓名 <b></b> 日期 <b></b></span></div>
   <h2 class="title">规律、方位、时间与钱币</h2>
   <p class="sub">一年级数学的“隐形难点”都在这一页：找规律、认方位、看钟表、用钱。全部藏在生活场景里练。</p>
@@ -1016,7 +1042,7 @@ body.task-focus .focus-actions{display:flex}
     <path d="M520 125 v-52 M496 84 q24 -28 48 0 q-8 -30 -24 -34 q-16 4 -24 34Z" fill="#edf4e2" stroke="#4a7c2f" stroke-width="3"/>
     <text x="440" y="112" font-size="30">🐱</text><text x="30" y="140" font-size="13" fill="#5b6b62">太阳</text><text x="312" y="140" font-size="13" fill="#5b6b62">房子</text><text x="500" y="140" font-size="13" fill="#5b6b62">大树</text>
   </svg>
-  <p>小猫在房子的（ 左 / 右 ）边；太阳在房子的（ 上 / 下 ）面；大树在小猫的（ 左 / 右 ）边。圈出正确答案。</p></div></div></div>
+  <p>小猫在房子的（ 左 / 右 ）边；太阳在房子的（ 左上 / 右下 ）方；大树在小猫的（ 左 / 右 ）边。圈出正确答案。</p></div></div></div>
   <div class="task"><div class="task-head"><span class="num">3</span><div><p><b>认识钟表：</b>画出时针和分针。</p>
   <div class="grid3" style="text-align:center">
     <div><svg viewBox="0 0 100 100" width="108"><circle cx="50" cy="50" r="44" fill="#fff" stroke="#22312b" stroke-width="3"/><g stroke="#22312b" stroke-width="2" stroke-linecap="round"><line x1="50" y1="14" x2="50" y2="9"/><line x1="68" y1="19" x2="71" y2="14"/><line x1="81" y1="32" x2="86" y2="29"/><line x1="86" y1="50" x2="91" y2="50"/><line x1="81" y1="68" x2="86" y2="71"/><line x1="68" y1="81" x2="71" y2="86"/><line x1="50" y1="86" x2="50" y2="91"/><line x1="32" y1="81" x2="29" y2="86"/><line x1="19" y1="68" x2="14" y2="71"/><line x1="14" y1="50" x2="9" y2="50"/><line x1="19" y1="32" x2="14" y2="29"/><line x1="32" y1="19" x2="29" y2="14"/></g><g font-size="11" fill="#22312b"><text x="46" y="18">12</text><text x="84" y="54">3</text><text x="47" y="92">6</text><text x="10" y="54">9</text></g></svg><p style="margin:4px 0">7 时（起床）</p></div>
@@ -1187,8 +1213,8 @@ body.task-focus .focus-actions{display:flex}
     <tr><td>7:40</td><td>背书包出门</td><td class="c">□</td></tr>
     <tr><td>16:30</td><td>放学回家，先洗手</td><td class="c">□</td></tr>
     <tr><td>19:00</td><td>练习时间 + 亲子阅读 15 分钟</td><td class="c">□</td></tr>
-    <tr><td>20:30</td><td>洗澡、整理明天的东西</td><td class="c">□</td></tr>
-    <tr><td>21:00</td><td>上床睡觉</td><td class="c">□</td></tr>
+    <tr><td>20:00–20:30</td><td>洗澡、整理明天的东西</td><td class="c">□</td></tr>
+    <tr><td>20:30</td><td>上床睡觉</td><td class="c">□</td></tr>
   </table>
   <div class="foot"><span>幼小衔接练习册 · 生活自理</span><span>第 11 页 / 共 16 页</span><span>家长反馈：________________</span></div>
 </section>
@@ -1280,20 +1306,24 @@ body.task-focus .focus-actions{display:flex}
     <tr><td rowspan="3"><b>进阶期</b><br><span class="small">2–4 月<br>每天 20–30 分钟</span></td><td>第 17–22 周</td><td>拼读游戏、10 以内加减看图写算式</td><td>专注 20 分钟；10 以内加减基本熟练</td></tr>
     <tr><td>第 23–27 周</td><td>看图讲 3–5 句、时间钱币、科学观察记录</td><td>能说清今天发生的 1 件事</td></tr>
     <tr><td>第 28–31 周</td><td>20 以内加减、写名字和简单字、合作游戏</td><td>36 个常用字能独立认读；清单过半“熟练”</td></tr>
-    <tr><td rowspan="2"><b>模拟期</b><br><span class="small">5–8 月<br>每天 40 分钟</span></td><td>第 32–34 周</td><td>按课表上课：40 分钟一节 + 课间 10 分钟</td><td>坐满一节课；按 3 步指令做事</td></tr>
-    <tr><td>第 35–36 周</td><td>暑假 2 周全真模拟（见下表）+ 毕业自查</td><td>40 项清单四组“熟练”过半 🎓</td></tr>
+    <tr><td rowspan="2"><b>模拟期</b><br><span class="small">5–6 月<br>每天 40 分钟</span></td><td>第 32–34 周</td><td>按课表上课：40 分钟一节 + 课间 10 分钟</td><td>坐满一节课；按 3 步指令做事</td></tr>
+    <tr><td>第 35–36 周</td><td>全真模拟准备 + 毕业自查（7 月放暑假不计入 36 周，暑假做 2 周全真模拟，见下表）</td><td>40 项清单四组“熟练”过半 🎓</td></tr>
   </table>
   <h3 class="sec">模拟期 · 小学作息模拟表（暑假全真模拟用）</h3>
   <table>
     <tr><th style="width:24%">时间</th><th style="width:38%">安排</th><th>要点</th></tr>
     <tr><td>7:00–7:40</td><td>起床、洗漱、早饭、自己整理书包</td><td>全程自己完成，家长只看表</td></tr>
-    <tr><td>7:40–8:00</td><td>上学路途</td><td>背好书包出门，路上注意安全，到校先放好书包</td></tr>
+    <tr><td>7:40–8:00</td><td>整理书包、准备上课</td><td>在家模拟上学：背好书包，走到书桌前坐好，把书包放好、课本拿出来</td></tr>
     <tr><td>8:00–8:40</td><td>第 1 节课（语言/数学轮换，40 分钟）</td><td>上课不离座、不说话，举手再发言</td></tr>
     <tr><td>8:40–8:50</td><td>课间 10 分钟</td><td>喝水、上厕所、准备下一节课的书</td></tr>
     <tr><td>8:50–9:30</td><td>第 2 节课（40 分钟）</td><td>做完自己检查一遍</td></tr>
     <tr><td>9:30–9:40</td><td>课间 10 分钟</td><td>喝水、上厕所、活动一下身体，准备下一项活动的东西</td></tr>
     <tr><td>9:40–10:00</td><td>户外活动</td><td>跑跳、出汗、和同伴玩规则游戏</td></tr>
-    <tr><td>下午</td><td>阅读 15 分钟 + 生活任务 1 个</td><td>任务如：按课表收书包、给家人讲今天的事</td></tr>
+    <tr><td>10:00–10:40</td><td>第 3 节课（40 分钟）</td><td>听讲、做练习，做完自己检查一遍</td></tr>
+    <tr><td>10:40–12:00</td><td>午饭前活动</td><td>户外游戏、自由活动；11:40 洗手、摆好餐具，准备吃午饭</td></tr>
+    <tr><td>12:00–12:40</td><td>午饭</td><td>自己吃饭、不挑食，吃完收拾好自己的餐具</td></tr>
+    <tr><td>12:40–13:40</td><td>午休</td><td>安静躺好休息，不说话、不下床乱跑</td></tr>
+    <tr><td>13:40–15:00</td><td>下午：阅读 15 分钟 + 生活任务 1 个</td><td>任务如：按课表收书包、给家人讲今天的事；其余时间自由玩耍</td></tr>
   </table>
   <div class="parent-note"><b>全真模拟只做 2 周就够了。</b>目的是让孩子提前熟悉节奏、消除陌生感，不是提前上小学。模拟期间如果孩子明显抗拒，缩短到每天 1 节课，先保住“喜欢上学”这件事——它比任何一项技能都重要。</div>
   <div class="foot"><span>幼小衔接练习册 · 36 周计划</span><span>第 14 页 / 共 16 页</span></div>
@@ -1310,7 +1340,7 @@ body.task-focus .focus-actions{display:flex}
   <h3 class="sec">拼音准备</h3>
   <p><b>首音配对（3 对）：</b>苹果 píngguǒ — 葡萄 pútao（p）；蜜蜂 mìfēng — 马儿 mǎr（m）；桃子 táozi — 兔子 tùzi（t）。<b>拍手数音节：</b>西瓜 2、小朋友 3、书 1、幼儿园 3、大象 2、红绿灯 3。<b>拼读：</b>b—à→爸（bà）、m—ā→妈、d—à→大、t—ù→兔、m—ǐ→米、h—u—ā→花。<b>押韵（与“猫 māo”同为 -ao 韵，共 3 个）：</b>高 gāo、包 bāo、草 cǎo；狗 gǒu、猪 zhū 不押韵。</p>
   <h3 class="sec">数感与逻辑</h3>
-  <p><b>7 的分法（盘中两份合计 7）：</b>1和6、2和5、3和4，共 3 种（4和3 与 3和4 是同一种分法，顺序换过来不重复数）。<b>看图算式：</b>4＋3＝7 颗；8－3＝5 只。<b>凑十：</b>8＋5＝13（借 2）、7＋6＝13（借 3）、9＋7＝16、8＋8＝16。<b>规律：</b>🔵、🔴；⭐、🌙；10、12；20、25。<b>方位：</b>小猫在房子的<b>右</b>边；太阳在房子的<b>上</b>面；大树在小猫的<b>右</b>边。<b>钟表：</b>分针指 12，时针指 7／8 即 7 时／8 时；12 时半是分针指 6、时针在 12 和 1 中间。<b>购物：</b>① 2＋1＝3 元；② 10－5＝5 元；③ 10 块。</p>
+  <p><b>7 的分法（盘中两份合计 7）：</b>1和6、2和5、3和4，共 3 种（4和3 与 3和4 是同一种分法，顺序换过来不重复数）。<b>看图算式：</b>4＋3＝7 颗；8－3＝5 只。<b>凑十：</b>8＋5＝13（借 2）、7＋6＝13（借 3）、9＋7＝16、8＋8＝16。<b>规律：</b>🔵、🔴；⭐、🌙；10、12；20、25。<b>方位：</b>小猫在房子的<b>右</b>边；太阳在房子的<b>左上</b>方；大树在小猫的<b>右</b>边。<b>钟表：</b>分针指 12，时针指 7／8 即 7 时／8 时；12 时半是分针指 6、时针在 12 和 1 中间。<b>购物：</b>① 2＋1＝3 元；② 10－5＝5 元；③ 10 块。</p>
   <h3 class="sec">科学探究（实测题）</h3>
   <p>影子题<b>没有固定单选答案</b>，以孩子当天实测为准。参考规律：中午影子最短；早上与傍晚影子都较长且方向相反（早上影子朝西、傍晚朝东）；中午太阳升得最高，在南边的天空。记录表里“几个积木”以实测数字核对即可。</p>
   <h3 class="sec">专注力 · 找不同（共 5 处，已编号）</h3>
@@ -1322,7 +1352,7 @@ body.task-focus .focus-actions{display:flex}
 
 <!-- ============ 证书 ============ -->
 <section class="sheet" id="cert" data-view="cert">
-  <div class="sheet-head"><span class="tag" style="background:var(--sun-bg);color:#8a6108">最后一页 · 毕业留念</span><span class="name-line">完成 40 项清单后填写</span></div>
+  <div class="sheet-head"><span class="tag" style="background:var(--sun-bg);color:#8a6108">最后一页 · 毕业留念</span><span class="name-line">40 项清单四组“熟练”过半后填写</span></div>
   <div class="cert">
     <p style="font-size:40px;margin:0">🎓</p>
     <p class="small" style="letter-spacing:.3em;margin:4px 0">YOUXIAO XIANJIE · GRADUATION</p>
@@ -1436,6 +1466,17 @@ body.task-focus .focus-actions{display:flex}
      都会立刻记下所在页；单纯滚动路过某页不再改写它（这正是旧版滚回顶部时
      被封面覆盖、点“继续上次学习”跳回封面的原因）。 */
   var interacted=false, suppressObserveUntil=0;
+  /* 家长预览禁写：预览开着时，进度系统所有入口（打勾、圈选、写字、做完、
+     滚动记录）一律不写 progress-v1、不改计数与星星，只看内容。
+     预览状态以设置配置（config-v1 的 previewAll）和 body 上的标记类为准。 */
+  function isPreview(){
+    if(document.body&&document.body.classList.contains('parent-preview-on')){ return true; }
+    try{
+      var pc=JSON.parse(localStorage.getItem('youxiao-xianjie-config-v1')||'{}');
+      if(pc&&pc.previewAll){ return true; }
+    }catch(e){}
+    return false;
+  }
   function nameFor(sheet){
     if(!sheet){ return ''; }
     if(typeof sectionNames!=='undefined'&&sectionNames[sheet.id]){ return sectionNames[sheet.id]; }
@@ -1444,6 +1485,7 @@ body.task-focus .focus-actions{display:flex}
   }
   function recordSection(id,name){
     if(!id){ return; }
+    if(isPreview()){ return; }
     if(state.lastSection!==id){
       state.lastSection=id; state.lastSectionName=name||id;
       if(lastEl){ lastEl.textContent='上次学到：'+state.lastSectionName; }
@@ -1477,6 +1519,7 @@ body.task-focus .focus-actions{display:flex}
     }
   }
   function save(immediate){
+    if(isPreview()){ return; }
     state.updatedAt=Date.now();
     function write(){
       if(!storageOK){ updateUI(); return; }
@@ -1500,6 +1543,7 @@ body.task-focus .focus-actions{display:flex}
     else { el.setAttribute('aria-checked','false'); }
   }
   function toggleCheck(el){
+    if(isPreview()){ return; }
     var id=el.dataset.progressId; if(!id){ return; }
     var on=!el.classList.contains('is-done');
     el.classList.toggle('is-done',on);
@@ -1533,6 +1577,7 @@ body.task-focus .focus-actions{display:flex}
   for(var w2=0;w2<lvOpts.length;w2++){
     (function(el){
       function pick(){
+        if(isPreview()){ return; }
         var li=el.closest?el.closest('li'):null;
         var was=el.classList.contains('is-done');
         if(li&&!was){
@@ -1593,6 +1638,7 @@ body.task-focus .focus-actions{display:flex}
       btn.dataset.progressId=id;
       if(state.checks[id]){ btn.classList.add('is-done'); }
       btn.addEventListener('click',function(){
+        if(isPreview()){ return; }
         var on=!btn.classList.contains('is-done');
         btn.classList.toggle('is-done',on);
         state.checks[id]=on; if(!on){ delete state.checks[id]; }
@@ -1613,6 +1659,7 @@ body.task-focus .focus-actions{display:flex}
     el.dataset.editable='1'; el.dataset.textId=id;
     if(state.texts[id]){ el.textContent=state.texts[id]; }
     el.addEventListener('input',function(){
+      if(isPreview()){ el.textContent=state.texts[id]||''; return; }
       var v=el.textContent.replace(/\s+$/,'');
       if(v){ state.texts[id]=v; } else { delete state.texts[id]; }
       recordFromEl(el);
@@ -1629,7 +1676,7 @@ body.task-focus .focus-actions{display:flex}
   for(var f=0;f<blanks.length;f++){ if(!(blanks[f].textContent||'').trim()){ registerText(blanks[f],'blank'+(blN++)); } }
 
   /* ---- 记住上次学到哪一页 ---- */
-  var sectionNames={cover:'封面',guide:'家长指南',checklist:'40 项清单',lang:'语言阅读',pinyin:'拼音准备',math:'数感逻辑',science:'科学探究',focus:'专注习惯',life:'生活自理',social:'社会情绪',write:'书写准备',answers:'答案页',plan:'36 周计划',cert:'毕业证书'};
+  var sectionNames={cover:'封面',guide:'家长指南',checklist:'40 项清单',lang:'语言阅读',lang2:'语言阅读',pinyin:'拼音准备',math:'数感逻辑',math2:'数感逻辑',science:'科学探究',focus:'专注习惯',life:'生活自理',social:'社会情绪',write:'书写准备',answers:'答案页',plan:'36 周计划',cert:'毕业证书'};
   if('IntersectionObserver' in window){
     /* 只滚动浏览时也能记位置，但必须在同一页停留满 2.5 秒才算数，
        快速滚过（比如滚回顶部去点按钮）不会改写“上次学到”；
@@ -1659,6 +1706,9 @@ body.task-focus .focus-actions{display:flex}
   var btnContinue=document.getElementById('btnContinue');
   if(btnContinue){
     btnContinue.addEventListener('click',function(){
+      /* 优先走学习足迹的当前位置：有待挑战的 Boss 就进 Boss，
+         否则直接进当前步的单题模式；没有进度时进第一步 */
+      if(window.__continueLearning){ window.__continueLearning(); return; }
       var target=state.lastSection?document.getElementById(state.lastSection):null;
       /* 跳转途中暂时停用滚动记录，避免路过的页面改写“上次学到” */
       suppressObserveUntil=Date.now()+2000;
@@ -1668,40 +1718,56 @@ body.task-focus .focus-actions{display:flex}
       else { var first=document.getElementById('checklist'); if(first){ if(window.__showView){ window.__showView('checklist',{keepTop:true}); } first.scrollIntoView({behavior:'smooth',block:'start'}); } }
     });
   }
-  /* ---- 清空进度：点两次确认，不用弹窗 ---- */
+  /* ---- 清空进度：点两次确认，不用弹窗 ----
+     实际清空动作抽成 doClear：报告里的按钮走两步确认；设置菜单转交时直接调
+     window.__clearProgressNow 一次清完，不再靠“连点两次”去凑原按钮的确认状态，
+     避免清完之后原按钮又被重新武装。清空时先关家长预览（若开着），
+     足迹和周次也一起回到起点（三处周次显示一致）。 */
+  var reportArmed=false, reportArmTimer=null;
+  function doClear(){
+    var btnClear0=document.getElementById('btnClearProgress');
+    if(reportArmTimer){ clearTimeout(reportArmTimer); reportArmTimer=null; }
+    reportArmed=false;
+    clearTimeout(saveTimer);
+    state={checks:{},texts:{},lastSection:'',lastSectionName:'',updatedAt:0};
+    interacted=false;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    /* 按注册表逐个复位：所有带进度编号的格子立即去掉完成态，不用刷新 */
+    var reg=document.querySelectorAll('[data-progress-id]');
+    for(var r2=0;r2<reg.length;r2++){
+      reg[r2].classList.remove('is-done');
+      reg[r2].setAttribute('aria-checked','false');
+      if(reg[r2].tagName==='TD'){ reg[r2].textContent=reg[r2].dataset.origText||''; }
+    }
+    /* 再兜底扫一遍任何残留的完成态 */
+    var leftovers=document.querySelectorAll('.is-done');
+    for(var r=0;r<leftovers.length;r++){
+      leftovers[r].classList.remove('is-done');
+      if(leftovers[r].tagName==='TD'){ leftovers[r].textContent=leftovers[r].dataset.origText||''; }
+    }
+    var eds=document.querySelectorAll('[data-editable]');
+    for(var u=0;u<eds.length;u++){ eds[u].textContent=''; }
+    if(btnClear0){ btnClear0.classList.remove('armed'); btnClear0.textContent='重新开始（清空进度）'; }
+    updateUI();
+    if(statusEl){ statusEl.textContent='进度已清空，从头开始吧'; statusEl.classList.remove('warn'); }
+    /* 足迹（步数 + Boss）一起清；预览关掉、周次重置，都由各自脚本的钩子处理 */
+    if(window.__clearTrailNow){ window.__clearTrailNow(); }
+    if(window.__onProgressCleared){ window.__onProgressCleared(); }
+    updateUI();
+  }
+  window.__clearProgressNow=doClear;
   var btnClear=document.getElementById('btnClearProgress');
   if(btnClear){
-    var armed=false, armTimer=null;
     btnClear.addEventListener('click',function(){
-      if(!armed){
-        armed=true; btnClear.classList.add('armed'); btnClear.textContent='确定要清空吗？再点一次就会全部清掉';
-        armTimer=setTimeout(function(){ armed=false; btnClear.classList.remove('armed'); btnClear.textContent='重新开始（清空进度）'; },4000);
+      if(!reportArmed){
+        reportArmed=true; btnClear.classList.add('armed'); btnClear.textContent='确定要清空吗？再点一次就会全部清掉';
+        reportArmTimer=setTimeout(function(){ reportArmed=false; reportArmTimer=null; btnClear.classList.remove('armed'); btnClear.textContent='重新开始（清空进度）'; },4000);
         return;
       }
-      clearTimeout(armTimer); armed=false;
+      if(reportArmTimer){ clearTimeout(reportArmTimer); reportArmTimer=null; }
+      reportArmed=false;
       /* 先取消还没落盘的防抖保存，防止它把刚清掉的状态又写回去 */
-      clearTimeout(saveTimer);
-      state={checks:{},texts:{},lastSection:'',lastSectionName:'',updatedAt:0};
-      interacted=false;
-      try{ localStorage.removeItem(KEY); }catch(e){}
-      /* 按注册表逐个复位：所有带进度编号的格子立即去掉完成态，不用刷新 */
-      var reg=document.querySelectorAll('[data-progress-id]');
-      for(var r2=0;r2<reg.length;r2++){
-        reg[r2].classList.remove('is-done');
-        reg[r2].setAttribute('aria-checked','false');
-        if(reg[r2].tagName==='TD'){ reg[r2].textContent=reg[r2].dataset.origText||''; }
-      }
-      /* 再兜底扫一遍任何残留的完成态 */
-      var leftovers=document.querySelectorAll('.is-done');
-      for(var r=0;r<leftovers.length;r++){
-        leftovers[r].classList.remove('is-done');
-        if(leftovers[r].tagName==='TD'){ leftovers[r].textContent=leftovers[r].dataset.origText||''; }
-      }
-      var eds=document.querySelectorAll('[data-editable]');
-      for(var u=0;u<eds.length;u++){ eds[u].textContent=''; }
-      btnClear.classList.remove('armed'); btnClear.textContent='重新开始（清空进度）';
-      updateUI();
-      if(statusEl){ statusEl.textContent='进度已清空，从头开始吧'; statusEl.classList.remove('warn'); }
+      doClear();
     });
   }
   /* ===== 家长报告：大圆环 + 八个模块进度条 + 清单四组 + 周次建议 + 星星 =====
@@ -1755,7 +1821,7 @@ body.task-focus .focus-actions{display:flex}
     if(w<=27){ return '看图讲 3–5 句、时间钱币、科学观察记录（进阶期）'; }
     if(w<=31){ return '20 以内加减、写名字和简单字、合作游戏（进阶期）'; }
     if(w<=34){ return '按课表上课：40 分钟一节 + 课间 10 分钟（模拟期）'; }
-    return '暑假全真模拟 + 毕业自查（模拟期）';
+    return '全真模拟准备 + 毕业自查（模拟期；暑假另做 2 周全真模拟）';
   }
   function updateReport(){
     if(!reportBuilt){ return; }
@@ -1769,8 +1835,13 @@ body.task-focus .focus-actions{display:flex}
     if(tf){ tf.style.strokeDashoffset=(113.1*(1-pct/100)).toFixed(1); }
     var tp=document.getElementById('topPct'); if(tp){ tp.textContent=pct+'%'; }
     var tc=document.getElementById('topCount'); if(tc){ tc.textContent='已完成 '+done+' 项'; }
+    /* 星星统一口径：全册共 42 颗，完成一步得 1 颗，按学习足迹的已完成步数计 */
     var stars=0;
-    for(var p=0;p<sheets.length;p++){ if(state.checks['page'+p]){ stars++; } }
+    try{
+      var traw2=localStorage.getItem('youxiao-xianjie-trail-v1');
+      if(traw2){ var tp2=JSON.parse(traw2); if(tp2&&tp2.done){ for(var tk in tp2.done){ if(tp2.done[tk]){ stars++; } } } }
+    }catch(e){}
+    if(stars>42){ stars=42; }
     var sc=document.getElementById('starCount'); if(sc){ sc.textContent=stars; }
     var counts=MODS.map(function(){ return {d:0,t:0}; });
     for(var ci=0;ci<checkables.length;ci++){
@@ -2332,6 +2403,7 @@ body.task-focus .focus-actions{display:flex}
   /* 设置菜单里的开关调用这里切换预览；关掉预览时如果正站在锁着的模块里，回到足迹图 */
   window.__setPreviewAll=function(on){
     previewAll=!!on;
+    document.body.classList.toggle('parent-preview-on',previewAll);
     var banner=document.getElementById('previewBanner');
     if(banner){ banner.hidden=!previewAll; }
     if(!previewAll&&document.body.classList.contains('task-focus')){ clearFocus(); }
@@ -2437,10 +2509,20 @@ body.task-focus .focus-actions{display:flex}
       var pts=[], yy=0;
       for(var i=0;i<btns.length;i++){
         var isB=btns[i].classList.contains('fp-boss');
-        var fx=fxOf(i,sr.segIdx);
-        btns[i].style.left=(fx*100)+'%';
+        /* 按脚印实际半宽夹取中心位置：窄屏下脚印左右缘也不会被裁剪 */
+        var half=isB?78:58;
+        var cx=fxOf(i,sr.segIdx)*W;
+        if(W>half*2){ cx=Math.max(half,Math.min(W-half,cx)); }
+        btns[i].style.left=cx+'px';
         btns[i].style.top=yy+'px';
-        pts.push({x:fx*W,y:yy+(isB?74:61)});
+        /* 气泡同样夹取：中心不超出容器左右缘 */
+        var bub=btns[i].querySelector('.fp-bubble');
+        if(bub&&bub.offsetWidth){
+          var bh=bub.offsetWidth/2, bcx=cx;
+          if(W>bh*2){ bcx=Math.max(bh,Math.min(W-bh,bcx)); }
+          bub.style.transform='translateX(calc(-50% + '+(bcx-cx)+'px))';
+        }
+        pts.push({x:cx,y:yy+(isB?74:61)});
         yy+=isB?178:ROW;
       }
       sr.path.setAttribute('d',smoothPath(pts));
@@ -2492,6 +2574,8 @@ body.task-focus .focus-actions{display:flex}
     var pct=total?Math.round(done/total*100):0;
     if(totalFill){ totalFill.style.width=pct+'%'; }
     if(countEl2){ countEl2.textContent='已走 '+done+' 步 · 一共 '+total+' 步 · 收集了 '+done+' 颗星星 ⭐'; }
+    /* 家长报告的星星数和足迹保持同一口径：完成一步得 1 颗，全册共 42 颗 */
+    var scEl=document.getElementById('starCount'); if(scEl){ scEl.textContent=done; }
     if(goBtn){
       if(allDone()){ goBtn.textContent='🎉 全部走完啦 · 去看毕业证书'; }
       else if(pb>-1){ goBtn.textContent='🪄 去挑战魔法大挑战：'+MODS[pb].name+'（通过得到'+BOSS_DEFS[pb].icon+' '+BOSS_DEFS[pb].name+'）'; }
@@ -2502,7 +2586,7 @@ body.task-focus .focus-actions{display:flex}
     if(finishBox&&finishTxt){
       var finDone=allDone()&&total>0;
       finishBox.classList.toggle('is-done',finDone);
-      finishTxt.textContent=finDone?('🎉 全部 '+total+' 步都走完啦，8 个魔法奖励也都收进宝盒啦！点这里去看毕业证书 🎓'):('终点在这里：走完所有脚印、通过 8 个魔法大挑战，就能拿到毕业证书啦！还剩 '+(total-done)+' 步、'+(MODS.length-bossGotCount())+' 个魔法大挑战，加油！');
+      finishTxt.textContent=finDone?('🎉 全部 '+total+' 步都走完啦，8 个魔法奖励也都收进宝盒啦！对照 40 项清单，四组“熟练”过半，就能去领毕业证书啦 🎓'):('终点在这里：40 项清单四组都到“熟练”过半，就能拿到毕业证书啦！足迹还剩 '+(total-done)+' 步、'+(MODS.length-bossGotCount())+' 个魔法大挑战，加油！');
     }
     if(trailLine){
       if(total===0){ trailLine.textContent='学习足迹：还没开始'; }
@@ -2527,6 +2611,16 @@ body.task-focus .focus-actions{display:flex}
     applyUnlockUI();
     layoutTrail();
   }
+  /* 顶栏“继续上次学习”走这里：优先足迹当前位置（待挑战 Boss → 进 Boss；
+     否则进当前步的单题模式；没进度时进第一步；全做完去证书页） */
+  window.__continueLearning=function(){
+    if(allDone()){ if(window.__showView){ window.__showView('cert'); } return; }
+    var pb0=pendingBoss();
+    if(pb0>-1){ enterBoss(pb0); return; }
+    var cur0=currentStep();
+    if(cur0===-1){ return; }
+    enterStep(cur0);
+  };
   if(goBtn){
     goBtn.addEventListener('click',function(){
       if(allDone()){ if(window.__showView){ window.__showView('cert'); } return; }
@@ -2616,6 +2710,17 @@ body.task-focus .focus-actions{display:flex}
   var faBack=focusActions.querySelector('.fa-back');
   var faDone=focusActions.querySelector('.fa-done');
   var activeStep=-1, focusModKey='';
+  /* 单题模式底部预留随底部栏实测高度自适应：.focus-actions 的 offsetHeight
+     已包含其 padding（含 env(safe-area-inset-bottom)），再加 16px 间隙；
+     CSS 里的 190px 只作无 JS 时的兜底，JS 在时以这里的内联值为准。 */
+  function syncFocusPadding(){
+    if(!document.body.classList.contains('task-focus')){ return; }
+    var h=focusActions?focusActions.offsetHeight:0;
+    if(h>0){ document.body.style.paddingBottom=(h+16)+'px'; }
+  }
+  function clearFocusPadding(){ document.body.style.paddingBottom=''; }
+  window.addEventListener('resize',syncFocusPadding);
+  window.addEventListener('orientationchange',syncFocusPadding);
   function clearFocus(){
     var inf=document.querySelectorAll('.sheet.in-focus');
     for(var i=0;i<inf.length;i++){ inf[i].classList.remove('in-focus'); }
@@ -2623,6 +2728,7 @@ body.task-focus .focus-actions{display:flex}
     for(var j=0;j<on.length;j++){ on[j].classList.remove('step-on'); }
     if(focusTop.parentNode){ focusTop.parentNode.removeChild(focusTop); }
     document.body.classList.remove('task-focus');
+    clearFocusPadding();
     activeStep=-1; focusModKey='';
   }
   function enterStep(i){
@@ -2639,6 +2745,8 @@ body.task-focus .focus-actions{display:flex}
     else if(previewAll){ faDone.textContent='👀 预览中 · 看完回去'; faDone.classList.add('is-review'); }
     else { faDone.textContent='✅ 我做完了'; faDone.classList.remove('is-review'); }
     document.body.classList.add('task-focus');
+    syncFocusPadding();
+    if(window.requestAnimationFrame){ window.requestAnimationFrame(syncFocusPadding); }
     st.sheet.scrollIntoView({block:'start'});
   }
   function clearFocusClassesOnly(){
@@ -2648,6 +2756,7 @@ body.task-focus .focus-actions{display:flex}
     for(var j=0;j<on.length;j++){ on[j].classList.remove('step-on'); }
     if(focusTop.parentNode){ focusTop.parentNode.removeChild(focusTop); }
     document.body.classList.remove('task-focus');
+    clearFocusPadding();
   }
   function exitToTrail(i){
     clearFocus();
@@ -2791,10 +2900,16 @@ body.task-focus .focus-actions{display:flex}
     bossTaskBox.innerHTML='';
     var clone=st.el.cloneNode(true);
     clone.classList.remove('step-on','step-locked-hide');
+    /* 克隆题只是复习展示：去掉已打勾的样子和可点样式，避免孩子点了没反应、或误以为原题已完成 */
+    clone.classList.remove('is-done','tap-check');
+    var cloneOff=clone.querySelectorAll('.is-done,.tap-check');
+    for(var co=0;co<cloneOff.length;co++){ cloneOff[co].classList.remove('is-done','tap-check'); }
     if(clone.removeAttribute){ clone.removeAttribute('contenteditable'); }
     var eds=clone.querySelectorAll?clone.querySelectorAll('[contenteditable]'):[];
     for(var e=0;e<eds.length;e++){ eds[e].removeAttribute('contenteditable'); }
     bossTaskBox.appendChild(clone);
+    /* 任务一渲染出来就同步补上「🔊 听一听」按钮（朗读脚本提供的钩子），不等观察器 */
+    if(window.__injectBossTtsBtn){ window.__injectBossTtsBtn(); }
     bossTaskBox.scrollTop=0;
     bossHint.classList.remove('show'); bossHint.textContent='';
     bossPassMsg.classList.remove('show');
@@ -2872,6 +2987,12 @@ body.task-focus .focus-actions{display:flex}
     if(e.key==='Escape'&&bossOverlay&&!bossOverlay.hidden){ closeBoss(); }
   });
 
+  /* 清空进度时足迹一起从头开始（进度脚本的 doClear 会调这个钩子） */
+  window.__clearTrailNow=function(){
+    tstate={done:{},bossDone:{}};
+    try{ localStorage.removeItem(TKEY); }catch(e){}
+    refreshTrail();
+  };
   /* 家长在报告里点“清空进度”确认后，足迹也一起从头开始 */
   var btnClear=document.getElementById('btnClearProgress');
   if(btnClear){
@@ -2893,6 +3014,7 @@ body.task-focus .focus-actions{display:flex}
   /* 打开页面时：家长预览开着就亮出提示条；正停在锁着的模块页（旧链接）就回到足迹图 */
   var pvBanner0=document.getElementById('previewBanner');
   if(pvBanner0){ pvBanner0.hidden=!previewAll; }
+  document.body.classList.toggle('parent-preview-on',previewAll);
   if(!previewAll){
     var onSheet0=document.querySelector('.sheet.view-on');
     if(onSheet0){
@@ -2938,10 +3060,10 @@ body.task-focus .focus-actions{display:flex}
     if(w<=27){ return '看图讲 3–5 句、时间钱币、科学观察记录'; }
     if(w<=31){ return '20 以内加减、写名字和简单字、合作游戏'; }
     if(w<=34){ return '按课表上课：40 分钟一节 + 课间 10 分钟'; }
-    return '暑假全真模拟 + 毕业自查';
+    return '全真模拟准备 + 毕业自查（暑假另做 2 周全真模拟）';
   }
   /* 把周次同步到：40 项清单顶部的“第几周”（家长报告从那里读当前周）、36 周计划提示条 */
-  function applyWeek(w){
+  function applyWeek(w,silent){
     config.week=w;
     var bann=document.getElementById('planWeekBanner');
     if(bann){ bann.innerHTML='📍 <b>现在是第 '+w+' 周</b>（'+stageFor(w)+'）· 本周重点：'+tipFor(w)+'。在下表里找到这一周所在的行，就是这周要走的路。'; }
@@ -2950,7 +3072,7 @@ body.task-focus .focus-actions{display:flex}
       var wb=wbs[1];
       if((wb.textContent||'').replace(/[^0-9]/g,'')!==String(w)){
         wb.textContent=w;
-        try{ wb.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+        if(!silent){ try{ wb.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){} }
       }
     }
   }
@@ -3035,8 +3157,13 @@ body.task-focus .focus-actions{display:flex}
       }
       disarmClear();
       closeSettings();
-      var orig=document.getElementById('btnClearProgress');
-      if(orig){ orig.click(); orig.click(); }
+      /* 直接调进度脚本的清空动作一次清完；不再连点原按钮凑它的两步确认，
+         免得清完之后原按钮又被重新武装 */
+      if(window.__clearProgressNow){ window.__clearProgressNow(); }
+      else{
+        var orig=document.getElementById('btnClearProgress');
+        if(orig){ orig.click(); orig.click(); }
+      }
     });
   }
 
@@ -3054,6 +3181,7 @@ body.task-focus .focus-actions{display:flex}
     config.previewAll=!!on;
     saveConfig();
     paintPreview();
+    document.body.classList.toggle('parent-preview-on',config.previewAll);
     if(window.__setPreviewAll){ window.__setPreviewAll(config.previewAll); }
   }
   if(pvBtn){
@@ -3119,11 +3247,450 @@ body.task-focus .focus-actions{display:flex}
   var reBtn=document.getElementById('btnReGuide');
   if(reBtn){ reBtn.addEventListener('click',function(){ closeSettings(); openGuide(); }); }
 
+  /* ---------- 清空进度后的收尾：先关家长预览（足迹回到孩子的解锁视图），
+     再把周次重置为第 1 周，三处显示（清单顶部可写格、config.week、36 周计划提示条）保持一致 ---------- */
+  window.__onProgressCleared=function(){
+    setPreview(false);
+    config.week=1;
+    selWeek=1;
+    saveConfig();
+    paintWeek();
+    applyWeek(1,true);
+  };
+
   /* ---------- 首次访问：没存过配置才弹；存过就直接应用周次 ---------- */
   if(config.onboarded){
     applyWeek(config.week);
   }else{
     openGuide();
+  }
+})();
+</script>
+<script>
+/* ===== 全册朗读（TTS）：和数字探险岛同一套规则 =====
+   每道题一个「🔊 听一听」：把题干的故事和问题一起读出来（孩子可能不认字），
+   中文朗读，语速 0.9、音调 1.05；点一下开始、再点一下停止；换题 / 换页自动停；
+   读的时候按钮变「⏹ 停止」，正在读的题高亮。
+   答完自动读反馈：单题模式的完成提示、Boss 的通过语 / 小提示 / 奖励都读出来。
+   设置里可选朗读声音（试听 + 切换，只存本机这台设备），默认系统中文语音；
+   选中的声音播不出来时，自动换下一个可用的中文声音，最后用系统默认兜底，不静默。 */
+(function(){
+  var synth=window.speechSynthesis;
+  var MODKEYS={lang:1,pinyin:1,math:1,science:1,focus:1,life:1,social:1,write:1};
+  var VKEY='youxiao-xianjie-voice-v1';
+  var savedURI='';
+  try{ savedURI=localStorage.getItem(VKEY)||''; }catch(e){}
+  var listBox=document.getElementById('ttsVoiceList');
+  var noteEl=document.getElementById('ttsVoiceNote');
+  if(!synth){
+    if(noteEl){ noteEl.textContent='这台设备的浏览器不支持朗读功能，换一个浏览器试试。'; }
+    return;
+  }
+
+  /* ---------- 把页面上的文字整理成能读的话 ---------- */
+  function cleanText(t){
+    return (t||'')
+      .replace(/_{2,}/g,'，这里填一填，')
+      .replace(/□/g,'')
+      .replace(/☆/g,'星星')
+      .replace(/①/g,'一').replace(/②/g,'二').replace(/③/g,'三').replace(/④/g,'四').replace(/⑤/g,'五')
+      .replace(/→/g,'，然后')
+      .replace(/\s+/g,' ')
+      .replace(/^\s+|\s+$/g,'');
+  }
+  function extractText(root){
+    if(!root){ return ''; }
+    var clone=root.cloneNode(true);
+    var rm=clone.querySelectorAll('.tts-btn,.tts-page-btn,script,style');
+    for(var i=0;i<rm.length;i++){ if(rm[i].parentNode){ rm[i].parentNode.removeChild(rm[i]); } }
+    var svgs=clone.querySelectorAll('svg');
+    for(var s=0;s<svgs.length;s++){
+      var svg=svgs[s], texts=[], ts=svg.querySelectorAll('text');
+      for(var j=0;j<ts.length;j++){ texts.push(ts[j].textContent); }
+      var joined=texts.join(' ');
+      if(/[一-鿿]/.test(joined)&&svg.parentNode){
+        svg.parentNode.replaceChild(document.createTextNode(' '+joined+' '),svg);
+      }else if(svg.parentNode){ svg.parentNode.removeChild(svg); }
+    }
+    return cleanText(clone.textContent);
+  }
+  /* 有的故事写在题目上方的方框里（比如“家长读给孩子听”的故事），读题时连故事一起读 */
+  function storyTextFor(stepEl){
+    var sheet=stepEl;
+    while(sheet&&!(sheet.classList&&sheet.classList.contains('sheet'))){ sheet=sheet.parentNode; }
+    if(!sheet){ return ''; }
+    var boxes=sheet.querySelectorAll('.box'), story='';
+    for(var i=0;i<boxes.length;i++){
+      var h=boxes[i].querySelector('h4');
+      if(h&&h.textContent.indexOf('读给孩子听')>-1&&(boxes[i].compareDocumentPosition(stepEl)&4)){
+        story=extractText(boxes[i]);
+      }
+    }
+    return story;
+  }
+  function stepText(stepEl){
+    var story=storyTextFor(stepEl);
+    var own=extractText(stepEl);
+    if(story&&own.indexOf(story)!==0){ return story+' '+own; }
+    return own;
+  }
+
+  /* ---------- 朗读引擎：选中的声音 → 其他中文声音 → 系统默认，逐个兜底 ---------- */
+  var curBtn=null, curAnchor=null, curUtter=null, speaking=false;
+  function zhVoices(){
+    var vs=[];
+    try{ vs=synth.getVoices()||[]; }catch(e){}
+    var out=[];
+    for(var i=0;i<vs.length;i++){ if(/^zh([-_]|$)/i.test(vs[i].lang||'')){ out.push(vs[i]); } }
+    return out;
+  }
+  function chosenVoice(){
+    var zh=zhVoices();
+    if(!zh.length){ return null; }
+    if(savedURI){
+      for(var i=0;i<zh.length;i++){ if(zh[i].voiceURI===savedURI){ return zh[i]; } }
+    }
+    return zh[0];
+  }
+  function paintBtn(btn,on){
+    if(!btn){ return; }
+    btn.classList.toggle('is-speaking',on);
+    btn.textContent=on?'⏹ 停止':(btn.getAttribute('data-label')||'🔊 听一听');
+  }
+  function resetSpeak(){
+    if(curBtn){ paintBtn(curBtn,false); }
+    if(curAnchor){ curAnchor.classList.remove('tts-reading'); }
+    curBtn=null; curAnchor=null; curUtter=null; speaking=false;
+  }
+  function stopSpeak(){
+    try{ synth.cancel(); }catch(e){}
+    resetSpeak();
+  }
+  function startUtter(text,btn,anchor,fi){
+    var zh=zhVoices();
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='zh-CN'; u.rate=0.9; u.pitch=1.05;
+    var v=null;
+    if(fi===0){ v=chosenVoice(); }
+    else if(fi-1<zh.length){ v=zh[fi-1]; }
+    if(v){ try{ u.voice=v; }catch(e){} }
+    curUtter=u; speaking=true; curBtn=btn; curAnchor=anchor;
+    if(btn){ paintBtn(btn,true); }
+    if(anchor){ anchor.classList.add('tts-reading'); }
+    u.onend=function(){ if(curUtter===u){ resetSpeak(); } };
+    u.onerror=function(ev){
+      if(curUtter!==u){ return; }
+      if(ev&&(ev.error==='interrupted'||ev.error==='canceled')){ resetSpeak(); return; }
+      if(fi<=zh.length){ startUtter(text,btn,anchor,fi+1); }
+      else{ resetSpeak(); }
+    };
+    try{ synth.speak(u); }catch(e){ resetSpeak(); }
+  }
+  function speak(text,btn,anchor){
+    text=cleanText(text);
+    if(!text){ return; }
+    if(btn&&curBtn===btn&&speaking){ stopSpeak(); return; }
+    try{ synth.cancel(); }catch(e){}
+    resetSpeak();
+    startUtter(text,btn,anchor,0);
+  }
+
+  /* ---------- 按钮 ---------- */
+  function makeBtn(label){
+    var b=document.createElement('button');
+    b.type='button'; b.className='tts-btn';
+    b.setAttribute('data-label',label);
+    b.textContent=label;
+    return b;
+  }
+  /* 每道题旁边一个「🔊 听一听」（模块页里的每道题；单题模式里用的也是它） */
+  var sheets=document.querySelectorAll('.sheet');
+  for(var si=0;si<sheets.length;si++){
+    if(!MODKEYS[sheets[si].getAttribute('data-view')]){ continue; }
+    var steps=sheets[si].querySelectorAll('.task,.trail-extra');
+    for(var ti=0;ti<steps.length;ti++){
+      (function(el){
+        var b=makeBtn('🔊 听一听');
+        b.setAttribute('aria-label','听一听：朗读这一题');
+        b.addEventListener('click',function(){ speak(stepText(el),b,el); });
+        if(el.tagName==='TABLE'){ el.parentNode.insertBefore(b,el.nextSibling); }
+        else{ el.appendChild(b); }
+      })(steps[ti]);
+    }
+  }
+  /* 引导页「🔊 读这一页」：封面、家长指南、毕业证书读整页；模块页读标题 + 开头说明 + 故事框 */
+  function pageText(sheet){
+    if(sheet.id==='cover'){
+      var cov=sheet.querySelector('.cover');
+      return extractText(cov||sheet);
+    }
+    if(MODKEYS[sheet.getAttribute('data-view')]){
+      var parts=[];
+      var t=sheet.querySelector('h2.title'); if(t){ parts.push(cleanText(t.textContent)); }
+      var sub=sheet.querySelector('p.sub'); if(sub){ parts.push(extractText(sub)); }
+      var ctx=sheet.querySelectorAll('.step-ctx');
+      for(var i=0;i<ctx.length;i++){
+        if(ctx[i].tagName==='FIGURE'){
+          var cap=ctx[i].querySelector('figcaption');
+          if(cap){ parts.push(extractText(cap)); }
+        }else if(ctx[i].classList.contains('box')){
+          parts.push(extractText(ctx[i]));
+        }
+      }
+      return parts.join(' ');
+    }
+    var clone=sheet.cloneNode(true);
+    var rm=clone.querySelectorAll('.foot,.sheet-head');
+    for(var j=0;j<rm.length;j++){ if(rm[j].parentNode){ rm[j].parentNode.removeChild(rm[j]); } }
+    return extractText(clone);
+  }
+  for(var pi=0;pi<sheets.length;pi++){
+    (function(sheet){
+      if(!(sheet.id==='cover'||sheet.id==='guide'||sheet.id==='cert'||sheet.id==='checklist'||sheet.id==='plan'||sheet.id==='answers'||MODKEYS[sheet.getAttribute('data-view')])){ return; }
+      var pb=makeBtn('🔊 读这一页');
+      pb.className='tts-btn tts-page-btn';
+      pb.setAttribute('aria-label','读这一页');
+      pb.addEventListener('click',function(){ speak(pageText(sheet),pb,null); });
+      var head=sheet.querySelector('.sheet-head');
+      if(head&&head.parentNode===sheet){ sheet.insertBefore(pb,head.nextSibling); }
+      else{ sheet.insertBefore(pb,sheet.firstChild); }
+    })(sheets[pi]);
+  }
+
+  /* ---------- 家长报告、40 项清单、36 周计划的朗读入口（补齐全册覆盖） ---------- */
+  (function(){
+    /* 家长报告：读总进度、足迹位置、星星、各模块与四组进度 */
+    var report=document.getElementById('report');
+    if(report){
+      var rInner=report.querySelector('.report-inner');
+      var rH=rInner?rInner.querySelector('h3'):null;
+      if(rInner&&rH){
+        var rb=makeBtn('🔊 读这一页');
+        rb.className='tts-btn tts-page-btn';
+        rb.setAttribute('aria-label','读这一页：家长报告');
+        rb.addEventListener('click',function(){
+          var parts=[cleanText(rH.textContent)];
+          var bc=rInner.querySelector('.big-ring-count'); if(bc){ parts.push(extractText(bc)); }
+          var ps=rInner.querySelectorAll('.report-stats p,.mod-row,#bossLine');
+          for(var i=0;i<ps.length;i++){ parts.push(extractText(ps[i])); }
+          speak(parts.join(' '),rb,null);
+        });
+        rH.parentNode.insertBefore(rb,rH.nextSibling);
+      }
+    }
+    /* 40 项清单：每组一个「读这一组」，按四组分段朗读 */
+    var clSheet=document.getElementById('checklist');
+    if(clSheet){
+      var clHeads=clSheet.querySelectorAll('h3.sec');
+      for(var gi=0;gi<clHeads.length;gi++){
+        (function(hd){
+          var ul=hd.nextElementSibling;
+          while(ul&&ul.tagName!=='UL'){ ul=ul.nextElementSibling; }
+          if(!ul){ return; }
+          var gb=makeBtn('🔊 读这一组');
+          gb.setAttribute('aria-label','读这一组清单');
+          gb.addEventListener('click',function(){ speak(extractText(hd)+' '+extractText(ul),gb,null); });
+          hd.parentNode.insertBefore(gb,ul);
+        })(clHeads[gi]);
+      }
+    }
+    /* 36 周计划：按三个阶段分段朗读 + 作息表单独读 */
+    var planSheet=document.getElementById('plan');
+    if(planSheet){
+      var pTables=planSheet.querySelectorAll('table');
+      if(pTables.length){
+        var t0=pTables[0], rows=t0.querySelectorAll('tr'), segs=[], curSeg=null;
+        for(var ri=0;ri<rows.length;ri++){
+          var cells=rows[ri].querySelectorAll('td,th');
+          if(!cells.length){ continue; }
+          var first=cells[0];
+          var stageB=first.querySelector?first.querySelector('b'):null;
+          if(stageB){
+            curSeg={name:cleanText(stageB.textContent),rows:[cleanText(rows[ri].textContent)]};
+            segs.push(curSeg);
+          }else if(curSeg&&first.tagName==='TD'){
+            curSeg.rows.push(cleanText(rows[ri].textContent));
+          }
+        }
+        if(segs.length){
+          var segWrap=document.createElement('div');
+          segs.forEach(function(sg){
+            var sb=makeBtn('🔊 读'+sg.name);
+            sb.setAttribute('aria-label','读 36 周计划的'+sg.name);
+            sb.addEventListener('click',function(){ speak(sg.name+'：'+sg.rows.join(' '),sb,null); });
+            segWrap.appendChild(sb);
+          });
+          t0.parentNode.insertBefore(segWrap,t0);
+        }
+      }
+      if(pTables.length>1){
+        var t1=pTables[1];
+        var ab=makeBtn('🔊 读作息表');
+        ab.setAttribute('aria-label','读模拟期作息表');
+        ab.addEventListener('click',function(){ speak('模拟期小学作息模拟表。'+extractText(t1),ab,null); });
+        t1.parentNode.insertBefore(ab,t1);
+      }
+    }
+  })();
+
+  /* ---------- 设置里的「朗读声音」：试听 + 切换，只存本机 ---------- */
+  function audition(uri){
+    var zh=zhVoices(), v=null, i;
+    if(uri){ for(i=0;i<zh.length;i++){ if(zh[i].voiceURI===uri){ v=zh[i]; } } }
+    if(!v){ v=chosenVoice(); }
+    stopSpeak();
+    var u=new SpeechSynthesisUtterance('你好，我是朗读小伙伴，我们一起读书吧！');
+    u.lang='zh-CN'; u.rate=0.9; u.pitch=1.05;
+    if(v){ try{ u.voice=v; }catch(e){} }
+    curUtter=u; speaking=true;
+    u.onend=function(){ if(curUtter===u){ resetSpeak(); } };
+    u.onerror=function(){ if(curUtter===u){ resetSpeak(); } };
+    try{ synth.speak(u); }catch(e){ resetSpeak(); }
+  }
+  function renderVoices(){
+    if(!listBox){ return; }
+    listBox.innerHTML='';
+    var zh=zhVoices();
+    function row(uri,name){
+      var b=document.createElement('button');
+      b.type='button'; b.className='tts-voice-btn';
+      var on=(savedURI===uri);
+      if(on){ b.classList.add('is-active'); }
+      var nm=document.createElement('span'); nm.textContent=name;
+      var st=document.createElement('span'); st.className='pv-state'; st.textContent=on?'使用中':'试听';
+      b.appendChild(nm); b.appendChild(st);
+      b.addEventListener('click',function(){
+        savedURI=uri;
+        try{ localStorage.setItem(VKEY,uri); }catch(e){}
+        renderVoices();
+        audition(uri);
+      });
+      listBox.appendChild(b);
+    }
+    row('','🔊 系统默认声音');
+    for(var i=0;i<zh.length;i++){
+      (function(v){ row(v.voiceURI,'🔊 '+v.name); })(zh[i]);
+    }
+    if(!zh.length&&noteEl){
+      noteEl.textContent='这台设备没有列出中文语音，会先用系统默认声音读中文；点上面的按钮可以试听。选择只保存在这台设备上。';
+    }
+  }
+  try{ synth.getVoices(); }catch(e){}
+  if(synth.addEventListener){ synth.addEventListener('voiceschanged',renderVoices); }
+  renderVoices();
+
+  /* ---------- Boss 魔法关卡：任务题也要有「听一听」，答完自动读反馈 ---------- */
+  var bossTaskBox=document.getElementById('bossTaskBox');
+  var bossHint=document.getElementById('bossHint');
+  var bossPassMsg=document.getElementById('bossPassMsg');
+  function bossCurrentText(){
+    if(!bossTaskBox){ return ''; }
+    var clone=bossTaskBox.querySelector('.task,.trail-extra');
+    if(!clone){ return ''; }
+    var parts=[];
+    var mission=document.getElementById('bossMission');
+    if(mission){ parts.push(cleanText(mission.textContent)); }
+    var own=extractText(clone), story='';
+    var orig=document.querySelectorAll('.sheet .task,.sheet .trail-extra');
+    for(var i=0;i<orig.length;i++){
+      if(extractText(orig[i])===own){ story=storyTextFor(orig[i]); break; }
+    }
+    if(story){ parts.push(story); }
+    parts.push(own);
+    return parts.join(' ');
+  }
+  function injectBossBtn(){
+    if(!bossTaskBox){ return; }
+    var clone=bossTaskBox.querySelector('.task,.trail-extra');
+    if(clone){
+      /* 克隆原题时连原题的按钮一起复制过来了（没有点击事件），删掉，免得出现点了没反应的假按钮 */
+      var bad=clone.querySelectorAll('.tts-btn');
+      for(var i=0;i<bad.length;i++){ if(bad[i].parentNode){ bad[i].parentNode.removeChild(bad[i]); } }
+    }
+    if(!clone){ return; }
+    /* 朗读栏放在可滚动的任务框外面（任务框上方、boss-card 内的固定条），
+       长任务滚动时按钮始终看得见，不会随任务一起滑出视野 */
+    var host=bossTaskBox.parentNode;
+    if(!host){ return; }
+    var oldBar=null;
+    for(var ci=0;ci<host.children.length;ci++){ if(host.children[ci].classList&&host.children[ci].classList.contains('tts-boss-bar')){ oldBar=host.children[ci]; } }
+    if(oldBar){
+      if(oldBar.querySelector('.tts-btn')){ return; }
+      if(oldBar.parentNode){ oldBar.parentNode.removeChild(oldBar); }
+    }
+    var bar=document.createElement('div'); bar.className='tts-boss-bar';
+    var b=makeBtn('🔊 听一听');
+    b.setAttribute('aria-label','听一听：朗读这个魔法任务');
+    b.addEventListener('click',function(){
+      speak(bossCurrentText(),b,bossTaskBox.querySelector('.task,.trail-extra'));
+    });
+    bar.appendChild(b);
+    host.insertBefore(bar,bossTaskBox);
+  }
+  /* Boss 每次渲染任务时同步补一次按钮（renderBossTask 末尾会调这个钩子），不只靠观察器的触发时机 */
+  window.__injectBossTtsBtn=injectBossBtn;
+  if(bossTaskBox&&window.MutationObserver){
+    var bo=new MutationObserver(function(){ stopSpeak(); injectBossBtn(); });
+    bo.observe(bossTaskBox,{childList:true});
+  }
+  var bossYes=document.getElementById('bossYes');
+  if(bossYes){
+    bossYes.addEventListener('click',function(){
+      setTimeout(function(){
+        if(bossPassMsg&&bossPassMsg.classList.contains('show')){ speak(bossPassMsg.textContent,null,null); }
+      },30);
+    });
+  }
+  var bossRetry=document.getElementById('bossRetry');
+  if(bossRetry){
+    bossRetry.addEventListener('click',function(){
+      setTimeout(function(){
+        if(bossHint&&bossHint.classList.contains('show')){ speak(bossHint.textContent,null,null); }
+      },30);
+    });
+  }
+
+  /* ---------- 换题 / 换页自动停；单题完成提示和 Boss 奖励出现时自动读 ---------- */
+  var bossOverlay=document.getElementById('bossOverlay');
+  var bossCelebrate=document.getElementById('bossCelebrate');
+  var modal=document.querySelector('.trail-modal');
+  var lastStepOn=document.querySelector('.step-on');
+  var lastView=document.querySelector('.sheet.view-on,.report-panel.view-on,.trail-panel.view-on');
+  var lastBossHidden=bossOverlay?bossOverlay.hidden:true;
+  var lastModalOpen=false, lastCelebShown=false;
+  function contextCheck(){
+    var so=document.querySelector('.step-on');
+    if(so!==lastStepOn){ lastStepOn=so; if(speaking){ stopSpeak(); } }
+    var von=document.querySelector('.sheet.view-on,.report-panel.view-on,.trail-panel.view-on');
+    if(von!==lastView){ lastView=von; if(speaking){ stopSpeak(); } }
+    if(bossOverlay&&bossOverlay.hidden!==lastBossHidden){
+      lastBossHidden=bossOverlay.hidden;
+      if(speaking){ stopSpeak(); }
+      if(!lastBossHidden){ injectBossBtn(); }
+    }
+    if(modal){
+      var open=modal.classList.contains('open');
+      if(open&&!lastModalOpen){
+        var d=document.getElementById('tmDone'), n=document.getElementById('tmNextLine');
+        var txt=cleanText(((d?d.textContent:'')+' '+(n?n.textContent:'')));
+        if(txt){ speak(txt,null,null); }
+      }
+      lastModalOpen=open;
+    }
+    if(bossCelebrate){
+      var shown=!bossCelebrate.hidden;
+      if(shown&&!lastCelebShown){
+        var nm=document.getElementById('bossRewardName'),
+            ds=document.getElementById('bossRewardDesc'),
+            ln=document.getElementById('bossCelebrateLine');
+        speak('你得到了魔法奖励：'+(nm?nm.textContent:'')+'。'+(ds?ds.textContent:'')+' '+(ln?ln.textContent:''),null,null);
+      }
+      lastCelebShown=shown;
+    }
+  }
+  if(window.MutationObserver){
+    var go=new MutationObserver(contextCheck);
+    go.observe(document.body,{attributes:true,attributeFilter:['class','hidden'],subtree:true,childList:true});
   }
 })();
 </script>
