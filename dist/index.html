@@ -416,6 +416,73 @@ body.preview-on .report-panel,body.preview-on .print-panel,body.preview-on .trai
 .trail-finish .tf-flag{font-size:34px;line-height:1.2}
 .trail-finish p{margin:6px 0 0}
 .trail-finish.is-done{border:3px solid var(--sun);background:var(--sun-bg);cursor:pointer}
+/* ===== Boss 魔法关卡：每个模块最后的大脚印 + 我的魔法宝盒 ===== */
+.fp.fp-boss{width:156px}
+.fp-boss .fp-dot{width:104px;height:104px;background:#fff3d6;border:4px solid var(--sun);box-shadow:0 0 0 3px #fff,0 5px 0 rgba(120,80,0,.25)}
+.fp-boss .fp-ico{font-size:50px;filter:none;opacity:1}
+.fp-boss.is-done .fp-dot{background:var(--modc,#0e9f8a);border-color:var(--sun)}
+.fp-boss.is-current .fp-dot{width:120px;height:120px;background:var(--modc,#0e9f8a);border-color:var(--sun)}
+.fp-boss .fp-crown{position:absolute;right:-14px;top:-16px;font-size:30px;z-index:2;line-height:1}
+.fp-boss .fp-label{font-size:16.5px;color:#8a5a00}
+.fp-boss.is-done .fp-label{color:var(--ink)}
+.magic-box{background:#fff;border:3px solid #c9a7eb;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 6px 22px rgba(90,40,140,.10);text-align:center}
+.magic-box h3{margin:0 0 4px;font-size:26px}
+.magic-box-sub{color:var(--muted);font-size:15px;margin:0 0 14px;line-height:1.7}
+.magic-box-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.magic-box-grid{grid-template-columns:repeat(2,1fr)}}
+.magic-slot{border:3px dashed #ddd3ea;border-radius:18px;padding:14px 6px 12px;background:#faf7ff;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.magic-slot .ms-ico{font-size:38px;line-height:1.15;filter:grayscale(1);opacity:.35}
+.magic-slot .ms-name{font-size:14.5px;font-weight:900;line-height:1.4;color:#a29a89}
+.magic-slot .ms-mod{font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.4}
+.magic-slot.is-got{border:3px solid var(--sun);background:var(--sun-bg);box-shadow:0 3px 0 #ffd97a}
+.magic-slot.is-got .ms-ico{filter:none;opacity:1}
+.magic-slot.is-got .ms-name{color:var(--ink)}
+.magic-box-full{margin:14px 0 0;font-size:17px;font-weight:900;color:#8a5a00;background:#fff3d6;border:2.5px solid #ffd97a;border-radius:16px;padding:12px 14px;line-height:1.65}
+.report-box-grid{margin:10px 0 4px}
+/* ===== Boss 魔法大挑战界面（全屏） ===== */
+.boss-overlay{position:fixed;inset:0;z-index:145;background:#fdf6ff;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 12px calc(20px + env(safe-area-inset-bottom,0px))}
+.boss-overlay[hidden]{display:none}
+.boss-card{max-width:640px;margin:0 auto;background:#fff;border:3px solid #c9a7eb;border-radius:26px;padding:22px 20px;box-shadow:0 10px 30px rgba(90,40,140,.16);position:relative;overflow:hidden}
+.boss-head{text-align:center;margin-bottom:6px}
+.boss-castle{font-size:54px;line-height:1.1}
+.boss-title{font-size:clamp(26px,6vw,32px);margin:2px 0 4px}
+.boss-intro{color:var(--muted);font-size:15.5px;line-height:1.7;margin:0 0 6px}
+.boss-reward-chip{display:inline-flex;align-items:center;gap:6px;background:var(--sun-bg);border:2.5px solid #ffd97a;border-radius:999px;padding:8px 16px;font-weight:900;font-size:15.5px;line-height:1.4;margin-top:6px}
+.boss-dots{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
+.boss-dots span{width:15px;height:15px;border-radius:50%;background:#e8ddf5;border:2px solid #c9a7eb}
+.boss-dots span.on{background:var(--sun);border-color:var(--sun-dark)}
+.boss-dots span.now{background:#c9a7eb;transform:scale(1.25)}
+.boss-mission{background:#f3eafd;border:2.5px solid #c9a7eb;border-radius:18px;padding:13px 16px;font-size:16.5px;line-height:1.7;margin:12px 0;font-weight:700}
+.boss-taskbox{border:3px solid #f3e9d2;border-radius:20px;padding:6px 14px;background:#fffdf7;max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.boss-taskbox .task{margin:12px 0}
+.boss-hint{display:none;background:var(--sky-bg);border:2.5px solid #a8d8f8;border-radius:16px;padding:12px 16px;font-size:15.5px;line-height:1.7;margin:12px 0 0}
+.boss-hint.show{display:block}
+.boss-pass-msg{display:none;text-align:center;font-size:18px;font-weight:900;color:var(--teal-dark);margin:14px 0 0;line-height:1.6}
+.boss-pass-msg.show{display:block}
+.boss-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.boss-btn-yes{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:15px 20px;font-size:19px;font-weight:900;cursor:pointer;min-height:62px;font-family:inherit;box-shadow:0 4px 0 var(--teal-dark)}
+.boss-btn-retry{background:#fff;color:#7a5200;border:3px solid #ffd97a;border-radius:999px;padding:12px 20px;font-size:16.5px;font-weight:900;cursor:pointer;min-height:56px;font-family:inherit}
+.boss-btn-next{background:var(--coral);color:#fff;border:0;border-radius:999px;padding:15px 20px;font-size:19px;font-weight:900;cursor:pointer;min-height:62px;font-family:inherit;box-shadow:0 4px 0 var(--coral-dark);display:none}
+.boss-btn-next.show{display:block}
+.boss-exit{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-size:15.5px;font-weight:700;cursor:pointer;min-height:48px;font-family:inherit}
+.boss-sparkle{position:absolute;font-size:22px;pointer-events:none;animation:bossSpark 1.6s ease-in-out infinite}
+@keyframes bossSpark{0%,100%{opacity:.25;transform:scale(.8) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(20deg)}}
+/* Boss 通过庆祝：彩带 + 宝箱打开 + 奖励 */
+.boss-celebrate{text-align:center;padding:8px 0 2px;position:relative}
+.boss-confetti{position:absolute;inset:-10px 0 auto 0;height:190px;overflow:hidden;pointer-events:none}
+.boss-confetti i{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;animation:bossFall 2.6s ease-in forwards}
+@keyframes bossFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(210px) rotate(340deg);opacity:0}}
+.boss-chest{font-size:84px;line-height:1.2;animation:bossChest .9s ease}
+@keyframes bossChest{0%{transform:scale(.6)}55%{transform:scale(1.18) rotate(-4deg)}100%{transform:scale(1)}}
+.boss-reward-ico{font-size:76px;line-height:1.2;animation:bossPop .8s ease .15s both}
+@keyframes bossPop{0%{transform:scale(0) rotate(-14deg);opacity:0}70%{transform:scale(1.22) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}
+.boss-reward-name{font-size:30px;margin:4px 0 6px}
+.boss-celebrate p{font-size:16.5px;line-height:1.7;margin:6px 0}
+@media (prefers-reduced-motion: reduce){
+  .boss-sparkle,.boss-chest,.boss-reward-ico,.boss-confetti i{animation:none}
+  .boss-confetti{display:none}
+}
+@media print{.boss-overlay{display:none!important}.magic-box{display:none!important}}
 /* ===== 三层顺序解锁：没解锁的内容不显示（仅屏幕；打印不受任何影响，照常印整本） ===== */
 @media screen{
   body:not(.preview-on) .sheet.sheet-locked-hide{display:none!important}
@@ -618,6 +685,9 @@ body.task-focus .focus-actions{display:flex}
     </div>
     <h4 class="report-h">八个模块，各学了多少</h4>
     <div id="moduleBars"></div>
+    <h4 class="report-h">🪄 魔法大挑战 · 我的魔法宝盒</h4>
+    <p>🏰 <span id="bossLine">魔法奖励：已拿到 0 / 8 个，下一个魔法大挑战在《语言阅读》模块的最后。</span></p>
+    <div class="magic-box-grid report-box-grid" id="reportBoxGrid"></div>
     <h4 class="report-h">40 项清单 · 四组进度</h4>
     <div id="groupBars"></div>
     <p class="progress-note">怎么用：点清单里的小方框、圆圆的选项和打卡格子，就会打勾；名字和横线处点一下就能写字。<b>每做一步都会自动保存</b>——进度就存放在这台设备（这台 iPad / 电脑）的浏览器里，<b>刷新页面、关掉再打开都不会丢</b>，下次打开接着做就行。注意：换一台设备打开，进度不会跟着过去，请尽量一直在同一台设备上学；也不要用浏览器的“无痕 / 隐私模式”打开，无痕模式关掉窗口后进度会被清掉。另外提醒：<b>打印出来的纸不带打勾进度</b>，进度只保存在这台设备的浏览器里，打印出来的纸上请用笔打勾。<b>本册需家长陪同使用，孩子暂不能独立操作。</b></p>
@@ -628,12 +698,18 @@ body.task-focus .focus-actions{display:flex}
 <div class="trail-panel" id="trail">
   <div class="trail-hero">
     <h2 class="trail-title">👣 学习足迹</h2>
-    <p class="trail-sub">顺着小脚印一步一步往前走：做完一题，脚印就会亮起来，还能得到一颗星星 ⭐<br>做完现在这一题，下一只脚印才会出现，一次只看一题，不用着急。</p>
+    <p class="trail-sub">顺着小脚印一步一步往前走：做完一题，脚印就会亮起来，还能得到一颗星星 ⭐<br>做完现在这一题，下一只脚印才会出现，一次只看一题，不用着急。<br>每个模块的最后，还会出现一个大大的 🏰 <b>魔法大挑战</b>：完成 3 个魔法任务打开宝箱，就能把特别的魔法奖励收进下面的宝盒！</p>
     <div class="trail-total"><div class="trail-total-fill" id="trailTotalFill"></div></div>
     <p class="trail-count" id="trailCount">已走 0 步 · 一共 0 步</p>
     <button type="button" class="btn-continue trail-go" id="trailGo">▶ 开始走第一步</button>
   </div>
   <div id="trailSegs"></div>
+  <div class="magic-box" id="magicBox">
+    <h3>🎁 我的魔法宝盒</h3>
+    <p class="magic-box-sub" id="magicBoxSub">通过每个模块的魔法大挑战，就能把魔法奖励收进宝盒。已收进 0 / 8 个。</p>
+    <div class="magic-box-grid" id="magicBoxGrid"></div>
+    <p class="magic-box-full" id="magicBoxFull" hidden>🎉 你集满了 8 个魔法奖励！从语言、拼音、数感到书写，你把八座魔法城堡都走完啦——你是真正的魔法小达人，太了不起了！🌟</p>
+  </div>
   <div class="trail-finish" id="trailFinish">
     <div class="tf-flag" aria-hidden="true">🏁</div>
     <p id="trailFinishTxt">终点在这里：走完所有脚印，就能拿到毕业证书啦！</p>
@@ -1266,6 +1342,46 @@ body.task-focus .focus-actions{display:flex}
   <p class="small" style="margin-top:16px">本册使用说明：全册共 16 个打印页，按 A4 打印装订；练习页可按周重复打印使用（专注力、书写、自理打卡页建议多印几份）。内容依据教育部《幼儿园入学准备教育指导要点》与《3–6 岁儿童学习与发展指南》设计，不替代幼儿园和小学教学。</p>
   <div class="foot"><span>幼小衔接练习册 · 毕业证书</span><span>第 16 页 / 共 16 页</span></div>
 </section>
+
+<!-- ============ Boss 魔法大挑战（每个模块最后一关 · 不进打印） ============ -->
+<div class="boss-overlay" id="bossOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="bossTitle">
+  <div class="boss-card">
+    <span class="boss-sparkle" style="left:14px;top:12px" aria-hidden="true">✨</span>
+    <span class="boss-sparkle" style="right:16px;top:20px;animation-delay:.5s" aria-hidden="true">⭐</span>
+    <span class="boss-sparkle" style="right:44px;top:64px;animation-delay:1s" aria-hidden="true">✨</span>
+    <div id="bossPlay">
+      <div class="boss-head">
+        <div class="boss-castle" aria-hidden="true">🏰</div>
+        <h3 class="boss-title fun" id="bossTitle">魔法大挑战</h3>
+        <p class="boss-intro" id="bossIntro"></p>
+        <span class="boss-reward-chip" id="bossRewardChip"></span>
+      </div>
+      <div class="boss-dots" id="bossDots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="boss-mission" id="bossMission"></p>
+      <div class="boss-taskbox" id="bossTaskBox"></div>
+      <div class="boss-hint" id="bossHint"></div>
+      <p class="boss-pass-msg" id="bossPassMsg">⭐ 太棒了！魔法星星亮起来啦！</p>
+      <div class="boss-actions">
+        <button type="button" class="boss-btn-yes" id="bossYes">✅ 我做对啦！</button>
+        <button type="button" class="boss-btn-retry" id="bossRetry">🤔 有点难，看看小提示再试一次</button>
+        <button type="button" class="boss-btn-next" id="bossNext">下一个魔法任务 →</button>
+      </div>
+      <button type="button" class="boss-exit" id="bossExit">← 先回足迹图，待会儿再来挑战</button>
+    </div>
+    <div class="boss-celebrate" id="bossCelebrate" hidden>
+      <div class="boss-confetti" id="bossConfetti" aria-hidden="true"></div>
+      <div class="boss-chest" aria-hidden="true">🎁</div>
+      <div class="boss-reward-ico" id="bossRewardIco" aria-hidden="true">🌈</div>
+      <h3 class="boss-reward-name fun" id="bossRewardName">魔法奖励</h3>
+      <p id="bossRewardDesc"></p>
+      <p id="bossCelebrateLine"></p>
+      <div class="boss-actions">
+        <button type="button" class="boss-btn-yes" id="bossGoNext" style="background:var(--coral);box-shadow:0 4px 0 var(--coral-dark)">进入下一个模块 →</button>
+        <button type="button" class="boss-btn-retry" id="bossGoTrail">👣 回到足迹图，看看我的宝盒</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ============ 首次访问新手引导（配置存本机，设置里可重看） ============ -->
 <div class="onboard-modal" id="onboardModal" role="dialog" aria-modal="true" aria-labelledby="obTitle">
@@ -2052,10 +2168,10 @@ body.task-focus .focus-actions{display:flex}
 
   /* ---- 足迹进度：存本机，刷新不丢 ---- */
   var TKEY='youxiao-xianjie-trail-v1';
-  var tstate={done:{}};
+  var tstate={done:{},bossDone:{}};
   try{
     var traw=localStorage.getItem(TKEY);
-    if(traw){ var tp=JSON.parse(traw); if(tp&&tp.done&&typeof tp.done==='object'){ tstate.done=tp.done; } }
+    if(traw){ var tp=JSON.parse(traw); if(tp&&typeof tp==='object'){ if(tp.done&&typeof tp.done==='object'){ tstate.done=tp.done; } if(tp.bossDone&&typeof tp.bossDone==='object'){ tstate.bossDone=tp.bossDone; } } }
   }catch(e){}
   function saveTrail(){
     try{ localStorage.setItem(TKEY,JSON.stringify(tstate)); }catch(e){}
@@ -2070,6 +2186,97 @@ body.task-focus .focus-actions{display:flex}
     return -1;
   }
 
+  /* ---- Boss 魔法关卡：每个模块最后一步做完后出现，通过才解锁下一个模块 ----
+     奖励按模块固定（收进“我的魔法宝盒”）；挑战内容是本模块已做过的题里挑 3 道，
+     原题一字不改，只是换上魔法任务的说法再做一遍。 */
+  var BOSS_DEFS=[
+    {icon:'🌈',name:'魔法彩虹星',desc:'讲故事的时候，它会亮起七种颜色，帮你把故事讲得又完整又好听。'},
+    {icon:'🎵',name:'魔法音符宝石',desc:'听声音的时候，它会叮叮咚咚唱起歌，帮你的小耳朵听得更清楚。'},
+    {icon:'👑',name:'魔法数字皇冠',desc:'数数和算题的时候戴上它，数字们都会排好队等你来点名。'},
+    {icon:'🔮',name:'魔法探索水晶球',desc:'观察大自然的时候，它会把小秘密照得亮亮的，等你来发现。'},
+    {icon:'⏳',name:'魔法时光沙漏',desc:'专心做事的时候，金色的沙子慢慢落下，帮你坐得住、不分心。'},
+    {icon:'🎒',name:'魔法自理星袋',desc:'自己整理书包、照顾自己的时候，它会把你的小本领都装好、保管好。'},
+    {icon:'💖',name:'魔法友谊心晶',desc:'和小朋友相处的时候，它暖暖的，帮你说出心里话、交到好朋友。'},
+    {icon:'🖍️',name:'魔法彩虹金笔',desc:'写写画画的时候，它画出的线条带着彩虹光，陪你一笔一笔写好字。'}
+  ];
+  var BOSS_HINTS={
+    lang:'小提示：故事里有明明和小雨；明明的书包是蓝色，小雨忘了带水杯。排序是：明明背书包去上学（1）→ 把纸杯借给小雨（2）→ 小雨送苹果（3）。看图说话可以按“谁、先做什么、然后呢、最后怎么样”来讲。',
+    pinyin:'小提示：首音配对是苹果—葡萄（p）、蜜蜂—马儿（m）、桃子—兔子（t）；拍手数音节：西瓜 2 下、小朋友 3 下、书 1 下、幼儿园 3 下、大象 2 下、红绿灯 3 下；和“猫”押韵的是高、包、草。',
+    math:'小提示：7 可以分成 1 和 6、2 和 5、3 和 4；4＋3＝7 颗，8－3＝5 只；凑十：8＋5＝13（借 2）、7＋6＝13（借 3）、9＋7＝16、8＋8＝16。卡住的时候先摆一摆真东西再数。',
+    science:'小提示：影子没有固定答案，以你当天量到的为准。规律是：太阳低的时候影子长，太阳高的时候影子短；中午影子最短，早上影子朝西、傍晚影子朝东。',
+    focus:'小提示：找不同一共 5 处——左图有太阳、右图有小鸟、左图有白云、房门颜色不一样（左黄右蓝）、窗户数量不一样（左 1 扇右 2 扇）。慢慢看，一处一处找。',
+    life:'小提示：明天有语文、数学、体育、美术课，要带：语文书、数学本、水杯、蜡笔、运动鞋服、纸巾；玩具车、零食、平板电脑不用带。',
+    social:'小提示：这类题没有唯一答案。秋千选“商量着轮流玩”或“先去玩别的”都很好；被批评时听完再问清楚；想妈妈时可以举手告诉老师，或者想一想放学就能见面啦。',
+    write:'小提示：描线时慢比快好，描出界了不用擦，重描一遍就行。握笔口诀：三指捏、笔尖朝前、手腕放松、纸放正。'
+  };
+  var BOSS_MISSIONS=[
+    '🧚 魔法小精灵遇到了小麻烦：帮帮它，把这一题再认真做一次，做好了魔法星星就会亮起来！',
+    '🪄 挥一挥魔法棒，点一点这一题：把你的答案大声说给魔法小精灵听，它在等你哦！',
+    '🗝️ 最后一把魔法钥匙就藏在这一题里：把它做好，宝箱就能打开啦！'
+  ];
+  function modStepIdx(mi){
+    var out=[];
+    for(var i=0;i<steps.length;i++){ if(steps[i].mod===MODS[mi]){ out.push(i); } }
+    return out;
+  }
+  function bossPicks(mi){
+    var idxs=modStepIdx(mi);
+    if(idxs.length<=3){ return idxs.slice(); }
+    var mid=idxs[Math.floor(idxs.length/2)];
+    var picks=[idxs[0],mid,idxs[idxs.length-1]];
+    var out=[];
+    for(var i=0;i<picks.length;i++){ if(out.indexOf(picks[i])<0){ out.push(picks[i]); } }
+    return out;
+  }
+  function bossGotCount(){
+    var n=0;
+    for(var i=0;i<MODS.length;i++){ if(tstate.bossDone[i]){ n++; } }
+    return n;
+  }
+  function allStepsDone(){ return currentStep()===-1; }
+  function allDone(){ return allStepsDone()&&bossGotCount()>=MODS.length; }
+  /* 整体顺序：模块题 → 本模块 Boss → 下一个模块题 → …… 当前位置 = 序列里第一个没完成的 */
+  function seqPosOfStep(i){
+    var mi=MODS.indexOf(steps[i].mod);
+    var pos=0;
+    for(var m=0;m<mi;m++){ pos+=modStepIdx(m).length+1; }
+    var within=modStepIdx(mi).indexOf(i);
+    return pos+(within<0?0:within);
+  }
+  function seqPosOfBoss(mi){
+    var pos=0;
+    for(var m=0;m<mi;m++){ pos+=modStepIdx(m).length+1; }
+    return pos+modStepIdx(mi).length;
+  }
+  function currentSeqPos(){
+    var total=steps.length+MODS.length;
+    for(var p=0;p<total;p++){
+      var found=null;
+      for(var i=0;i<steps.length;i++){ if(seqPosOfStep(i)===p){ found={type:'step',idx:i}; break; } }
+      if(!found){ for(var m=0;m<MODS.length;m++){ if(seqPosOfBoss(m)===p){ found={type:'boss',idx:m}; break; } } }
+      if(!found){ continue; }
+      if(found.type==='step'&&!tstate.done[found.idx]){ return p; }
+      if(found.type==='boss'&&!tstate.bossDone[found.idx]){ return p; }
+    }
+    return -1;
+  }
+  function pendingBoss(){
+    var p=currentSeqPos();
+    if(p<0){ return -1; }
+    for(var m=0;m<MODS.length;m++){ if(seqPosOfBoss(m)===p){ return m; } }
+    return -1;
+  }
+  function isStepVisible(i){
+    if(previewAll||tstate.done[i]){ return true; }
+    var p=currentSeqPos();
+    return p===-1||seqPosOfStep(i)<=p;
+  }
+  function isBossVisible(mi){
+    if(previewAll||tstate.bossDone[mi]){ return true; }
+    var p=currentSeqPos();
+    return p===-1||seqPosOfBoss(mi)<=p;
+  }
+
   /* ---- 三层顺序解锁 + 家长预览 ----
      解锁状态不另存一份：直接由上面的足迹进度算出来——
      已完成的步、当前这一步是“已解锁”，后面的步和后面的模块都是锁着的。
@@ -2082,14 +2289,14 @@ body.task-focus .focus-actions{display:flex}
   }catch(e){}
   var navMenuBtns=document.querySelectorAll('#navMenu button[data-view]');
   function moduleStatus(m){
-    var first=-1,last=-1;
-    for(var i=0;i<steps.length;i++){
-      if(steps[i].mod===m){ if(first<0){ first=i; } last=i; }
-    }
-    if(first<0){ return 'done'; }
-    var cur=currentStep();
-    if(cur===-1||cur>last){ return 'done'; }
-    if(cur>=first&&cur<=last){ return 'current'; }
+    var mi=MODS.indexOf(m);
+    var idxs=mi>=0?modStepIdx(mi):[];
+    if(!idxs.length){ return 'done'; }
+    var allSteps=true, anyDone=false;
+    for(var i=0;i<idxs.length;i++){ if(tstate.done[idxs[i]]){ anyDone=true; } else { allSteps=false; } }
+    if(allSteps&&tstate.bossDone[mi]){ return 'done'; }
+    /* 模块的题都做完、只差 Boss 时，这个模块仍然算“当前”，Boss 就在它的足迹段末尾 */
+    if(isStepVisible(idxs[0])||anyDone){ return 'current'; }
     return 'locked';
   }
   function isModuleKey(key){
@@ -2097,7 +2304,6 @@ body.task-focus .focus-actions{display:flex}
     return null;
   }
   function applyUnlockUI(){
-    var cur=currentStep();
     /* 第 2 层：顶部导航“学习模块”二级菜单只显示已完成和当前模块，锁着的不出现 */
     for(var b=0;b<navMenuBtns.length;b++){
       var m=isModuleKey(navMenuBtns[b].getAttribute('data-view'));
@@ -2107,8 +2313,7 @@ body.task-focus .focus-actions{display:flex}
     /* 第 3 层：模块页里只显示已完成和当前这一步，后面的题藏起来；
        一页里一步都没解锁时，整页先藏起来（介绍、故事还留在能做的那一页里） */
     for(var i=0;i<steps.length;i++){
-      var vis=previewAll||cur===-1||i<=cur;
-      steps[i].el.classList.toggle('step-locked-hide',!vis);
+      steps[i].el.classList.toggle('step-locked-hide',!isStepVisible(i));
     }
     MODS.forEach(function(m){
       var shs=document.querySelectorAll('.sheet[data-view="'+m.key+'"]');
@@ -2117,7 +2322,7 @@ body.task-focus .focus-actions{display:flex}
         for(var j=0;j<steps.length;j++){
           if(steps[j].sheet===shs[si]){
             has=true;
-            if(previewAll||cur===-1||j<=cur){ anyVis=true; }
+            if(isStepVisible(j)){ anyVis=true; }
           }
         }
         shs[si].classList.toggle('sheet-locked-hide',has&&!anyVis);
@@ -2144,7 +2349,7 @@ body.task-focus .focus-actions{display:flex}
   /* ---- 生成足迹图 ---- */
   var ROW=128;
   var segsBox=document.getElementById('trailSegs');
-  var fpBtns=[], segRows=[];
+  var fpBtns=[], bossBtns=[], segRows=[];
   function buildTrail(){
     if(!segsBox){ return; }
     var idx=0;
@@ -2184,6 +2389,21 @@ body.task-focus .focus-actions{display:flex}
         stepsBox.appendChild(btn);
         fpBtns[gi]=btn;
       });
+      /* 段末的 Boss 大脚印：城堡标志，和普通脚印一眼区分；没轮到时不显示 */
+      var bossBtn=document.createElement('button');
+      bossBtn.type='button'; bossBtn.className='fp fp-boss';
+      bossBtn.style.setProperty('--modc',m.color);
+      bossBtn.setAttribute('data-boss',mi);
+      bossBtn.innerHTML='<span class="fp-bubble">魔法大挑战！</span>'
+        +'<span class="fp-dot"><span class="fp-ico" aria-hidden="true">🏰</span>'
+        +'<span class="fp-crown" aria-hidden="true">👑</span>'
+        +'<span class="fp-badge-star" aria-hidden="true">⭐</span></span>'
+        +'<span class="fp-label">🏰 魔法大挑战</span>';
+      (function(midx){
+        bossBtn.addEventListener('click',function(){ enterBoss(midx); });
+      })(mi);
+      stepsBox.appendChild(bossBtn);
+      bossBtns[mi]=bossBtn;
       seg.appendChild(stepsBox);
       segsBox.appendChild(seg);
       segRows.push({seg:seg,box:stepsBox,path:path,count:mine.length,segIdx:mi,prog:prog});
@@ -2207,17 +2427,21 @@ body.task-focus .focus-actions{display:flex}
       if(!W){ return; }
       var all=sr.box.querySelectorAll('.fp'), btns=[];
       for(var q=0;q<all.length;q++){ if(all[q].style.display!=='none'){ btns.push(all[q]); } }
-      var H=btns.length*ROW;
+      /* Boss 大脚印更高，占一行半的位置，后面的点依次顺延 */
+      var H=0;
+      for(var hh=0;hh<btns.length;hh++){ H+=btns[hh].classList.contains('fp-boss')?178:ROW; }
       sr.box.style.height=H+'px';
       var svg=sr.box.querySelector('.trail-path');
       svg.setAttribute('width',W); svg.setAttribute('height',H);
       svg.setAttribute('viewBox','0 0 '+W+' '+H);
-      var pts=[];
+      var pts=[], yy=0;
       for(var i=0;i<btns.length;i++){
+        var isB=btns[i].classList.contains('fp-boss');
         var fx=fxOf(i,sr.segIdx);
         btns[i].style.left=(fx*100)+'%';
-        btns[i].style.top=(i*ROW)+'px';
-        pts.push({x:fx*W,y:i*ROW+61});
+        btns[i].style.top=yy+'px';
+        pts.push({x:fx*W,y:yy+(isB?74:61)});
+        yy+=isB?178:ROW;
       }
       sr.path.setAttribute('d',smoothPath(pts));
     });
@@ -2232,16 +2456,28 @@ body.task-focus .focus-actions{display:flex}
   var trailLine=document.getElementById('trailLine');
   function refreshTrail(){
     var cur=currentStep(), done=doneCount(), total=steps.length;
+    var pb=pendingBoss();
     for(var i=0;i<steps.length;i++){
       var b=fpBtns[i]; if(!b){ continue; }
       var isDone=!!tstate.done[i];
       /* 第 1 层：足迹图只显示已解锁的脚印（做完的 + 当前这一步），没解锁的一个都不显示 */
-      var vis=previewAll||cur===-1||i<=cur;
+      var vis=isStepVisible(i);
       b.style.display=vis?'':'none';
       b.classList.toggle('is-done',isDone);
-      b.classList.toggle('is-current',i===cur);
-      b.classList.toggle('is-locked',cur>-1&&i>cur);
+      b.classList.toggle('is-current',i===cur&&pb===-1);
+      b.classList.toggle('is-locked',!vis);
       b.setAttribute('aria-label',(isDone?'已完成：':(i===cur?'轮到这一题：':'还没解锁：'))+steps[i].mod.name+' '+steps[i].title);
+    }
+    /* Boss 大脚印：轮到它才出现（或已通过、家长预览时）；通过后段末亮起并带上奖励 */
+    for(var bm=0;bm<MODS.length;bm++){
+      var bb=bossBtns[bm]; if(!bb){ continue; }
+      var bDone=!!tstate.bossDone[bm];
+      bb.style.display=isBossVisible(bm)?'':'none';
+      bb.classList.toggle('is-done',bDone);
+      bb.classList.toggle('is-current',pb===bm);
+      var bl=bb.querySelector('.fp-label');
+      if(bl){ bl.textContent=bDone?('🏰 魔法大挑战 · 已得到'+BOSS_DEFS[bm].icon):'🏰 魔法大挑战'; }
+      bb.setAttribute('aria-label',bDone?('魔法大挑战已通过，得到奖励：'+BOSS_DEFS[bm].name):(pb===bm?'轮到魔法大挑战了：':'魔法大挑战：')+MODS[bm].name);
     }
     segRows.forEach(function(sr){
       var d=0, visN=0, btns=sr.box.querySelectorAll('.fp');
@@ -2257,24 +2493,28 @@ body.task-focus .focus-actions{display:flex}
     if(totalFill){ totalFill.style.width=pct+'%'; }
     if(countEl2){ countEl2.textContent='已走 '+done+' 步 · 一共 '+total+' 步 · 收集了 '+done+' 颗星星 ⭐'; }
     if(goBtn){
-      if(cur===-1){ goBtn.textContent='🎉 全部走完啦 · 去看毕业证书'; }
+      if(allDone()){ goBtn.textContent='🎉 全部走完啦 · 去看毕业证书'; }
+      else if(pb>-1){ goBtn.textContent='🪄 去挑战魔法大挑战：'+MODS[pb].name+'（通过得到'+BOSS_DEFS[pb].icon+' '+BOSS_DEFS[pb].name+'）'; }
+      else if(cur===-1){ goBtn.textContent='🪄 去挑战魔法大挑战'; }
       else if(done===0){ goBtn.textContent='▶ 开始走第一步：'+steps[cur].title; }
       else { goBtn.textContent='▶ 继续走：'+steps[cur].mod.name+' · '+steps[cur].title; }
     }
     if(finishBox&&finishTxt){
-      var allDone=(cur===-1&&total>0);
-      finishBox.classList.toggle('is-done',allDone);
-      finishTxt.textContent=allDone?('🎉 全部 '+total+' 步都走完啦，一共收集了 '+total+' 颗星星！点这里去看毕业证书 🎓'):('终点在这里：走完所有脚印，就能拿到毕业证书啦！还剩 '+(total-done)+' 步，加油！');
+      var finDone=allDone()&&total>0;
+      finishBox.classList.toggle('is-done',finDone);
+      finishTxt.textContent=finDone?('🎉 全部 '+total+' 步都走完啦，8 个魔法奖励也都收进宝盒啦！点这里去看毕业证书 🎓'):('终点在这里：走完所有脚印、通过 8 个魔法大挑战，就能拿到毕业证书啦！还剩 '+(total-done)+' 步、'+(MODS.length-bossGotCount())+' 个魔法大挑战，加油！');
     }
     if(trailLine){
       if(total===0){ trailLine.textContent='学习足迹：还没开始'; }
-      else if(cur===-1){ trailLine.textContent='学习足迹：全部 '+total+' 步都走完啦 🎉'; }
+      else if(allDone()){ trailLine.textContent='学习足迹：全部 '+total+' 步都走完啦，8 个魔法奖励集满啦 🎉'; }
+      else if(pb>-1){ trailLine.textContent='学习足迹：已完成 '+done+' 步，下一步是《'+MODS[pb].name+'》的 🏰 魔法大挑战'; }
       else { trailLine.textContent='学习足迹：已走到第 '+(cur+1)+' 步 / 共 '+total+' 步（已完成 '+done+' 步），下一步是《'+steps[cur].mod.name+' · '+steps[cur].title+'》'; }
     }
     var unlockLine=document.getElementById('unlockLine');
     if(unlockLine){
       if(total===0){ unlockLine.textContent='当前解锁：还没开始'; }
-      else if(cur===-1){ unlockLine.textContent='当前解锁：8 个模块全部解锁、全册 '+total+' 步都做完啦 🎉'; }
+      else if(allDone()){ unlockLine.textContent='当前解锁：8 个模块全部解锁、全册 '+total+' 步和 8 个魔法大挑战都完成啦 🎉'; }
+      else if(pb>-1){ unlockLine.textContent='当前解锁到第 '+(pb+1)+' 个模块《'+MODS[pb].name+'》的 🏰 魔法大挑战：通过它，下一个模块《'+(MODS[pb+1]?MODS[pb+1].name:'毕业证书')+'》就会解锁'; }
       else{
         var cm=steps[cur].mod, mno=MODS.indexOf(cm)+1, inMod=0, modTotal=0;
         for(var u=0;u<steps.length;u++){
@@ -2283,20 +2523,64 @@ body.task-focus .focus-actions{display:flex}
         unlockLine.textContent='当前解锁到第 '+mno+' 个模块《'+cm.name+'》 · 全册第 '+(cur+1)+' 步 / 共 '+total+' 步（这个模块第 '+(inMod+1)+' 题 / 共 '+modTotal+' 题），下一个要做的是《'+cm.name+' · '+steps[cur].title+'》';
       }
     }
+    renderMagicBoxes();
     applyUnlockUI();
     layoutTrail();
   }
   if(goBtn){
     goBtn.addEventListener('click',function(){
+      if(allDone()){ if(window.__showView){ window.__showView('cert'); } return; }
+      var pb2=pendingBoss();
+      if(pb2>-1){ enterBoss(pb2); return; }
       var cur=currentStep();
-      if(cur===-1){ if(window.__showView){ window.__showView('cert'); } return; }
+      if(cur===-1){ return; }
       enterStep(cur);
     });
   }
   if(finishBox){
     finishBox.addEventListener('click',function(){
-      if(currentStep()===-1&&window.__showView){ window.__showView('cert'); }
+      if(allDone()&&window.__showView){ window.__showView('cert'); }
     });
+  }
+
+  /* ---- 我的魔法宝盒：足迹图和家长报告各一份，内容由 Boss 通过状态算出来 ---- */
+  function fillBoxGrid(grid){
+    if(!grid){ return; }
+    if(!grid.children.length){
+      MODS.forEach(function(m,mi){
+        var slot=document.createElement('div'); slot.className='magic-slot';
+        slot.innerHTML='<span class="ms-ico" aria-hidden="true"></span><span class="ms-name"></span><span class="ms-mod"></span>';
+        slot.querySelector('.ms-mod').textContent=m.icon+' '+m.name;
+        grid.appendChild(slot);
+      });
+    }
+    for(var mi=0;mi<MODS.length&&mi<grid.children.length;mi++){
+      var got=!!tstate.bossDone[mi], slot=grid.children[mi];
+      slot.classList.toggle('is-got',got);
+      slot.querySelector('.ms-ico').textContent=got?BOSS_DEFS[mi].icon:'🔮';
+      slot.querySelector('.ms-name').textContent=got?BOSS_DEFS[mi].name:'还没拿到';
+    }
+  }
+  function renderMagicBoxes(){
+    fillBoxGrid(document.getElementById('magicBoxGrid'));
+    fillBoxGrid(document.getElementById('reportBoxGrid'));
+    var got=bossGotCount();
+    var sub=document.getElementById('magicBoxSub');
+    if(sub){ sub.textContent=got>=MODS.length?'8 个魔法奖励全都收进宝盒啦，你太厉害了！':'通过每个模块的魔法大挑战，就能把魔法奖励收进宝盒。已收进 '+got+' / 8 个。'; }
+    var full=document.getElementById('magicBoxFull');
+    if(full){ full.hidden=got<MODS.length; }
+    var bl=document.getElementById('bossLine');
+    if(bl){
+      if(got>=MODS.length){ bl.textContent='魔法奖励：8 个全都拿到啦，宝盒集满了 🎉'; }
+      else{
+        var pb=pendingBoss();
+        var nextMi=pb>-1?pb:-1;
+        if(nextMi<0){
+          for(var m=0;m<MODS.length;m++){ if(!tstate.bossDone[m]){ nextMi=m; break; } }
+        }
+        bl.textContent='魔法奖励：已拿到 '+got+' / 8 个，下一个魔法大挑战在《'+MODS[nextMi].name+'》模块的最后（奖励是'+BOSS_DEFS[nextMi].icon+' '+BOSS_DEFS[nextMi].name+'），做完这个模块的题就会出现。';
+      }
+    }
   }
 
   /* ---- 小提示（点未解锁的脚印） ---- */
@@ -2386,7 +2670,7 @@ body.task-focus .focus-actions{display:flex}
   document.body.appendChild(modal);
   var tmDone=modal.querySelector('#tmDone'), tmNextLine=modal.querySelector('#tmNextLine'),
       tmNext=modal.querySelector('#tmNext'), tmBack=modal.querySelector('#tmBack');
-  var modalNext=-1, modalDoneIdx=-1, modalToCert=false;
+  var modalNext=-1, modalDoneIdx=-1, modalToCert=false, modalBoss=-1;
   faDone.addEventListener('click',function(){
     if(activeStep<0){ return; }
     var i=activeStep;
@@ -2397,29 +2681,33 @@ body.task-focus .focus-actions{display:flex}
     saveTrail();
     clearFocus();
     refreshTrail();
-    modalDoneIdx=i; modalToCert=false; modalNext=-1;
-    var isModEnd=(i<steps.length-1&&steps[i+1].mod!==steps[i].mod);
-    if(i>=steps.length-1){
+    modalDoneIdx=i; modalToCert=false; modalNext=-1; modalBoss=-1;
+    var mi=MODS.indexOf(steps[i].mod);
+    var idxs=modStepIdx(mi);
+    var isModLastStep=(idxs.length&&idxs[idxs.length-1]===i);
+    if(isModLastStep&&!tstate.bossDone[mi]){
+      /* 做完一个模块的最后一步：模块城堡的魔法大挑战出现啦，通过它才解锁下一个模块 */
+      modalBoss=mi;
+      tmDone.textContent='🎉 '+steps[i].mod.name+'的题都做完啦，得到一颗星星 ⭐';
+      tmNextLine.textContent='🏰 魔法大挑战出现了！完成 3 个魔法任务打开宝箱，就能得到'+BOSS_DEFS[mi].icon+'「'+BOSS_DEFS[mi].name+'」，下一个模块也会解锁哦！';
+      tmNext.textContent='🪄 进入魔法大挑战';
+    }else if(allDone()){
       tmDone.textContent='你完成了《'+steps[i].title+'》，得到一颗星星 ⭐';
       modalToCert=true;
       tmNextLine.textContent='你把所有脚印都走完啦，太厉害了！毕业证书在等你哦 🎓';
       tmNext.textContent='🎓 去看毕业证书';
-    }else if(isModEnd){
-      /* 做完一个模块的最后一步：先庆祝这个模块完成，再出现下一个模块的第一只脚印 */
-      modalNext=i+1;
-      tmDone.textContent='🎉 '+steps[i].mod.name+'完成！这个模块的题你都做完啦，得到一颗星星 ⭐';
-      tmNextLine.textContent='下一个模块是《'+steps[i+1].mod.name+'》，第一题是《'+steps[i+1].title+'》，它的第一只脚印已经出现啦！';
-      tmNext.textContent='进入下一题 →';
     }else{
+      var nx=currentStep();
       tmDone.textContent='你完成了《'+steps[i].title+'》，得到一颗星星 ⭐';
-      modalNext=i+1;
-      tmNextLine.textContent='下一题是：《'+steps[i+1].mod.name+' · '+steps[i+1].title+'》';
+      modalNext=nx;
+      tmNextLine.textContent=nx>=0?('下一题是：《'+steps[nx].mod.name+' · '+steps[nx].title+'》'):'';
       tmNext.textContent='进入下一题 →';
     }
     modal.classList.add('open');
   });
   tmNext.addEventListener('click',function(){
     modal.classList.remove('open');
+    if(modalBoss>=0){ var mb=modalBoss; modalBoss=-1; enterBoss(mb); return; }
     if(modalToCert){ if(window.__showView){ window.__showView('cert'); } return; }
     if(modalNext>=0){ enterStep(modalNext); }
   });
@@ -2447,6 +2735,143 @@ body.task-focus .focus-actions{display:flex}
     };
   }
 
+  /* ---- Boss 魔法大挑战玩法：3 个魔法任务都完成 → 庆祝动画 → 奖励进宝盒 ----
+     任务就是本模块已做过的原题（克隆出来显示，内容一字不改）；
+     答错不罚：点“有点难”显示正确答案小提示，可以再试，直到点“我做对啦”。 */
+  var bossOverlay=document.getElementById('bossOverlay');
+  var bossPlay=document.getElementById('bossPlay');
+  var bossCelebrate=document.getElementById('bossCelebrate');
+  var bossTitle=document.getElementById('bossTitle');
+  var bossIntro=document.getElementById('bossIntro');
+  var bossRewardChip=document.getElementById('bossRewardChip');
+  var bossDots=document.getElementById('bossDots');
+  var bossMission=document.getElementById('bossMission');
+  var bossTaskBox=document.getElementById('bossTaskBox');
+  var bossHint=document.getElementById('bossHint');
+  var bossPassMsg=document.getElementById('bossPassMsg');
+  var bossYes=document.getElementById('bossYes');
+  var bossRetry=document.getElementById('bossRetry');
+  var bossNextBtn=document.getElementById('bossNext');
+  var bossExit=document.getElementById('bossExit');
+  var bossConfetti=document.getElementById('bossConfetti');
+  var bossRewardIco=document.getElementById('bossRewardIco');
+  var bossRewardName=document.getElementById('bossRewardName');
+  var bossRewardDesc=document.getElementById('bossRewardDesc');
+  var bossCelebrateLine=document.getElementById('bossCelebrateLine');
+  var bossGoNext=document.getElementById('bossGoNext');
+  var bossGoTrail=document.getElementById('bossGoTrail');
+  var bossMi=-1, bossTasks=[], bossPos=0, bossPassed=false;
+  function enterBoss(mi){
+    if(mi<0||mi>=MODS.length||!bossOverlay){ return; }
+    if(!previewAll&&!isBossVisible(mi)){ showToast(); return; }
+    bossMi=mi; bossTasks=bossPicks(mi); bossPos=0;
+    if(document.body.classList.contains('task-focus')){ clearFocus(); }
+    if(window.__showView){ window.__showView(MODS[mi].key,{keepTop:true}); }
+    bossPlay.hidden=false; bossCelebrate.hidden=true;
+    bossOverlay.hidden=false;
+    bossOverlay.scrollTop=0;
+    renderBossTask();
+  }
+  function closeBoss(){
+    if(bossOverlay){ bossOverlay.hidden=true; }
+    bossMi=-1;
+    if(window.__showView){ window.__showView('trail'); }
+    refreshTrail();
+    if(window.requestAnimationFrame){ window.requestAnimationFrame(layoutTrail); }
+  }
+  function renderBossTask(){
+    var m=MODS[bossMi], def=BOSS_DEFS[bossMi];
+    var st=steps[bossTasks[bossPos]];
+    bossTitle.textContent=m.icon+' '+m.name+' · 魔法大挑战';
+    bossIntro.textContent='欢迎来到'+m.name+'魔法城堡！这里有 3 个魔法任务，都是你刚刚做过的题，再做一次给魔法小精灵看。答错了没关系，看小提示、再试一次就行。';
+    bossRewardChip.textContent='🎁 通过奖励：'+def.icon+' '+def.name;
+    var dots=bossDots.children;
+    for(var d=0;d<dots.length;d++){ dots[d].className=(d<bossPos?'on':(d===bossPos?'now':'')); }
+    bossMission.textContent=BOSS_MISSIONS[bossPos]+'（第 '+(bossPos+1)+' 个魔法任务：一共 3 个）';
+    bossTaskBox.innerHTML='';
+    var clone=st.el.cloneNode(true);
+    clone.classList.remove('step-on','step-locked-hide');
+    if(clone.removeAttribute){ clone.removeAttribute('contenteditable'); }
+    var eds=clone.querySelectorAll?clone.querySelectorAll('[contenteditable]'):[];
+    for(var e=0;e<eds.length;e++){ eds[e].removeAttribute('contenteditable'); }
+    bossTaskBox.appendChild(clone);
+    bossTaskBox.scrollTop=0;
+    bossHint.classList.remove('show'); bossHint.textContent='';
+    bossPassMsg.classList.remove('show');
+    bossYes.style.display=''; bossRetry.style.display='';
+    bossNextBtn.classList.remove('show');
+    bossPassed=false;
+  }
+  if(bossYes){
+    bossYes.addEventListener('click',function(){
+      if(bossMi<0||bossPassed){ return; }
+      bossPassed=true;
+      bossYes.style.display='none'; bossRetry.style.display='none';
+      bossHint.classList.remove('show');
+      bossPassMsg.textContent=bossPos>=2?'⭐⭐⭐ 三个魔法任务都完成啦！宝箱要打开啦！':'⭐ 太棒了！魔法星星亮起来啦，这一关过啦！';
+      bossPassMsg.classList.add('show');
+      bossNextBtn.textContent=bossPos>=2?'🎁 打开宝箱！':'下一个魔法任务 →';
+      bossNextBtn.classList.add('show');
+    });
+  }
+  if(bossRetry){
+    bossRetry.addEventListener('click',function(){
+      if(bossMi<0){ return; }
+      bossHint.textContent='💡 '+BOSS_HINTS[MODS[bossMi].key]+' 答错一点关系都没有，魔法小精灵陪着你，慢慢来、再试一次！';
+      bossHint.classList.add('show');
+    });
+  }
+  if(bossNextBtn){
+    bossNextBtn.addEventListener('click',function(){
+      if(bossMi<0){ return; }
+      if(bossPos<2){ bossPos++; renderBossTask(); bossOverlay.scrollTop=0; }
+      else { finishBoss(); }
+    });
+  }
+  function finishBoss(){
+    var m=MODS[bossMi], def=BOSS_DEFS[bossMi];
+    var wasPreview=previewAll;
+    if(!wasPreview){ tstate.bossDone[bossMi]=true; saveTrail(); }
+    bossPlay.hidden=true; bossCelebrate.hidden=false;
+    bossOverlay.scrollTop=0;
+    bossRewardIco.textContent=def.icon;
+    bossRewardName.textContent=def.icon+' '+def.name;
+    bossRewardDesc.textContent=def.desc;
+    bossConfetti.innerHTML='';
+    var colors=['#ffb020','#ef5da8','#2f9be8','#5cb531','#ff6b4a','#c9a7eb'];
+    for(var c=0;c<26;c++){
+      var piece=document.createElement('i');
+      piece.style.left=((c*37)%100)+'%';
+      piece.style.background=colors[c%colors.length];
+      piece.style.animationDelay=((c%9)*0.16)+'s';
+      bossConfetti.appendChild(piece);
+    }
+    var got=bossGotCount();
+    if(wasPreview){ bossCelebrateLine.textContent='👀 这是家长预览：奖励没有真的收进宝盒，孩子的进度一点没变。'; }
+    else if(bossMi>=MODS.length-1){ bossCelebrateLine.textContent='这是最后一个魔法奖励！8 个奖励全都集满啦——宝盒满满的，你太了不起了！毕业证书在等你 🎓'; }
+    else { bossCelebrateLine.textContent='奖励已经收进你的魔法宝盒啦（已收进 '+got+' / 8 个）！下一个模块《'+MODS[bossMi+1].name+'》也解锁啦！'; }
+    bossGoNext.textContent=wasPreview?'👀 看完了，回到足迹图':(bossMi>=MODS.length-1?'🎓 去看毕业证书':'进入下一个模块：'+MODS[bossMi+1].name+' →');
+    refreshTrail();
+  }
+  if(bossGoNext){
+    bossGoNext.addEventListener('click',function(){
+      var mi=bossMi, wasPreview=previewAll;
+      if(bossOverlay){ bossOverlay.hidden=true; }
+      bossMi=-1;
+      refreshTrail();
+      if(wasPreview){ if(window.__showView){ window.__showView('trail'); } return; }
+      if(mi>=MODS.length-1){ if(window.__showView){ window.__showView('cert'); } return; }
+      var nx=modStepIdx(mi+1);
+      if(nx.length){ enterStep(nx[0]); }
+      else if(window.__showView){ window.__showView('trail'); }
+    });
+  }
+  if(bossGoTrail){ bossGoTrail.addEventListener('click',closeBoss); }
+  if(bossExit){ bossExit.addEventListener('click',closeBoss); }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&bossOverlay&&!bossOverlay.hidden){ closeBoss(); }
+  });
+
   /* 家长在报告里点“清空进度”确认后，足迹也一起从头开始 */
   var btnClear=document.getElementById('btnClearProgress');
   if(btnClear){
@@ -2454,7 +2879,7 @@ body.task-focus .focus-actions{display:flex}
     btnClear.addEventListener('click',function(){
       var nowArmed=btnClear.classList.contains('armed');
       if(wasArmed&&!nowArmed){
-        tstate={done:{}};
+        tstate={done:{},bossDone:{}};
         saveTrail();
         try{ localStorage.removeItem(TKEY); }catch(e){}
         refreshTrail();
