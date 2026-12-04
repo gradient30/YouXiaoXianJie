@@ -54,6 +54,8 @@ button,a{min-height:52px}
   .sheet.view-on{display:block}
   .report-panel{display:none}
   .report-panel.view-on{display:block}
+  .trail-panel{display:none}
+  .trail-panel.view-on{display:block}
   body.preview-on .sheet.sel-in{display:block}
 }
 .btn-print{background:var(--coral)!important;border-color:var(--coral-dark)!important;color:#fff!important;font-weight:900;font-size:16px!important;padding:12px 20px!important;box-shadow:0 4px 0 var(--coral-dark)}
@@ -308,7 +310,7 @@ button.btn-print{border:0;cursor:pointer;font-family:inherit;border-radius:999px
 body.preview-on .preview-bar{display:flex}
 .preview-bar button{margin-left:auto;background:var(--sun);border:0;border-radius:999px;padding:10px 18px;font-weight:900;font-size:15px;cursor:pointer;min-height:48px;color:#4a3200;font-family:inherit}
 body.preview-on .sheet:not(.sel-in){display:none}
-body.preview-on .report-panel,body.preview-on .print-panel{display:none}
+body.preview-on .report-panel,body.preview-on .print-panel,body.preview-on .trail-panel{display:none}
 /* 打印预览（屏幕）：每页按 A4 比例整体等比缩小，和打印输出同一套逐页缩放 */
 @media screen{body.preview-on .sheet.sel-in{zoom:var(--pv,1)}}
 /* ===== 家长报告 ===== */
@@ -351,10 +353,90 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 .print-sec{border-top:3px dashed var(--line);margin-top:18px;padding-top:16px}
 @media(max-width:700px){.print-panel{padding:0 10px}.print-inner{padding:18px 16px}}
 @media print{
-  .report-panel,.print-panel,.preview-bar{display:none!important}
+  .report-panel,.print-panel,.preview-bar,.trail-panel{display:none!important}
   body.has-print-sel .sheet{display:none!important}
   body.has-print-sel .sheet.sel-in{display:block!important}
   body.has-print-sel .sheet.sel-in.sel-last{page-break-after:auto!important;break-after:auto!important}
+}
+/* ===== 学习足迹图：打开练习册的第一页，逐个解锁往前走 ===== */
+.trail-panel{max-width:920px;margin:18px auto 0;padding:0 12px}
+.trail-hero{background:#fff;border:3px solid var(--sun);border-radius:24px;padding:22px;text-align:center;box-shadow:0 6px 22px rgba(120,80,0,.10)}
+.trail-title{font-size:clamp(28px,6vw,36px);margin:0 0 6px}
+.trail-sub{color:var(--muted);font-size:15.5px;margin:0 0 14px;line-height:1.7}
+.trail-total{height:20px;background:#fdf3d7;border:2.5px solid #ffd97a;border-radius:999px;overflow:hidden;max-width:520px;margin:0 auto}
+.trail-total-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--sun),var(--coral));border-radius:999px;transition:width .35s ease}
+.trail-count{font-weight:900;font-size:16.5px;margin:10px 0 14px}
+.trail-go{font-size:17.5px;padding:14px 26px;max-width:100%}
+.trail-seg{background:#fff;border:3px solid #f3e9d2;border-radius:24px;padding:16px 12px 12px;margin:16px 0;box-shadow:0 6px 22px rgba(120,80,0,.08)}
+.trail-seg-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 4px 4px}
+.trail-seg-chip{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:900;font-size:17px;border-radius:999px;padding:8px 18px;min-height:44px;line-height:1.3}
+.trail-seg-prog{margin-left:auto;font-weight:900;font-size:15.5px;color:var(--muted);white-space:nowrap}
+.trail-steps{position:relative}
+.trail-path{position:absolute;left:0;top:0;pointer-events:none}
+.trail-path path{fill:none;stroke:#f2c14e;stroke-width:6;stroke-linecap:round;stroke-dasharray:.1 15;opacity:.8}
+.fp{position:absolute;width:116px;transform:translateX(-50%);background:none;border:0;padding:24px 0 0;cursor:pointer;font-family:inherit;color:var(--ink)}
+.fp-dot{position:relative;display:flex;align-items:center;justify-content:center;width:74px;height:74px;margin:0 auto;border-radius:50%;background:#e9e3d3;border:3px solid #fff;box-shadow:0 3px 0 rgba(120,80,0,.20)}
+.fp-ico{font-size:33px;line-height:1;filter:grayscale(1);opacity:.5}
+.fp-num{position:absolute;left:-7px;top:-7px;min-width:27px;height:27px;padding:0 5px;background:#fff;border:2.5px solid var(--line);border-radius:999px;font-size:13.5px;font-weight:900;display:flex;align-items:center;justify-content:center;color:var(--muted);z-index:2}
+.fp-badge-star,.fp-badge-lock{position:absolute;display:none;align-items:center;justify-content:center;line-height:1;z-index:2}
+.fp-badge-star{right:-10px;top:-10px;font-size:24px}
+.fp-badge-lock{right:-7px;bottom:-7px;width:30px;height:30px;font-size:15px;background:#fff;border:2.5px solid #cfc9ba;border-radius:50%}
+.fp.is-done .fp-dot{background:var(--modc,#0e9f8a)}
+.fp.is-done .fp-ico{filter:none;opacity:1}
+.fp.is-done .fp-badge-star{display:flex}
+.fp.is-locked .fp-badge-lock{display:flex}
+.fp.is-current .fp-dot{background:var(--modc,#0e9f8a);width:92px;height:92px;animation:fpBob 1.5s ease-in-out infinite}
+.fp.is-current .fp-ico{filter:none;opacity:1;font-size:43px}
+.fp.is-current .fp-dot::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3.5px solid var(--modc,#0e9f8a);opacity:.55;animation:fpRing 1.5s ease-out infinite}
+@keyframes fpBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fpRing{0%{transform:scale(.84);opacity:.7}100%{transform:scale(1.14);opacity:0}}
+.fp.shake .fp-dot{animation:fpShake .4s ease}
+@keyframes fpShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fp-bubble{display:none;position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-weight:900;font-size:14.5px;padding:5px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 0 var(--coral-dark);z-index:3;line-height:1.4}
+.fp.is-current .fp-bubble{display:block}
+.fp-label{display:block;margin-top:7px;font-size:14.5px;font-weight:900;color:var(--ink);line-height:1.35}
+.fp.is-locked .fp-label{color:#a29a89}
+.trail-finish{background:#fff;border:3px dashed #ffd97a;border-radius:24px;padding:18px 20px;margin:16px 0 6px;text-align:center;font-size:16.5px}
+.trail-finish .tf-flag{font-size:34px;line-height:1.2}
+.trail-finish p{margin:6px 0 0}
+.trail-finish.is-done{border:3px solid var(--sun);background:var(--sun-bg);cursor:pointer}
+@media (prefers-reduced-motion: reduce){
+  .fp.is-current .fp-dot,.fp.is-current .fp-dot::after,.fp.shake .fp-dot{animation:none}
+  .trail-total-fill{transition:none}
+}
+@media(max-width:700px){.trail-panel{padding:0 10px}.trail-hero{padding:18px 14px}}
+/* ===== 单题模式：只显示当前这一道题，大字大按钮 ===== */
+@media screen{
+  .sheet.in-focus>*:not(.step-on):not(.step-ctx):not(.focus-top){display:none!important}
+  .sheet.in-focus .task.step-on{border-color:var(--sun);box-shadow:0 0 0 3px #ffe1a8}
+  .sheet.in-focus .step-wrap.step-on{border:3px solid var(--sun);border-radius:20px;padding:14px 16px;background:#fffdf4}
+  .sheet.in-focus .box.step-on{border-color:var(--sun);box-shadow:0 0 0 3px #ffe1a8}
+  .sheet.in-focus .step-on p{font-size:18.5px}
+  .sheet.in-focus .task.step-on .num{width:54px;height:54px;font-size:25px}
+  body.task-focus{padding-bottom:118px}
+}
+.focus-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.focus-back{background:#fff;border:3px solid var(--teal);color:var(--teal-dark);border-radius:999px;padding:10px 20px;font-size:16px;font-weight:900;cursor:pointer;min-height:52px;font-family:inherit}
+.focus-title{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:20px;line-height:1.35}
+.focus-actions{position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(255,255,255,.97);border-top:3px solid #ffe1a8;box-shadow:0 -4px 18px rgba(120,80,0,.12);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:none;gap:10px;justify-content:center;align-items:stretch}
+body.task-focus .focus-actions{display:flex}
+.fa-back{flex:none;background:#fff;border:3px solid var(--line);color:var(--ink);border-radius:999px;padding:12px 18px;font-size:16px;font-weight:900;cursor:pointer;min-height:64px;font-family:inherit}
+.fa-done{flex:1 1 auto;max-width:430px;background:var(--teal);border:0;color:#fff;border-radius:999px;padding:12px 20px;font-size:20px;font-weight:900;cursor:pointer;min-height:64px;font-family:inherit;box-shadow:0 4px 0 var(--teal-dark)}
+.fa-done.is-review{background:#fff;color:var(--teal-dark);border:3px solid var(--teal);box-shadow:none}
+/* ===== 完成一题的庆祝提示框 + 未解锁小提示 ===== */
+.trail-modal{position:fixed;inset:0;z-index:120;background:rgba(43,43,43,.48);display:none;align-items:center;justify-content:center;padding:18px}
+.trail-modal.open{display:flex}
+.trail-modal-card{background:#fff;border-radius:26px;border:3px solid #ffe1a8;max-width:430px;width:100%;padding:28px 24px;text-align:center;box-shadow:0 18px 44px rgba(60,35,0,.28)}
+.tm-emoji{font-size:56px;line-height:1.15}
+.tm-title{font-size:30px;margin:6px 0 8px}
+.tm-text{font-size:17px;line-height:1.7;margin:6px 0}
+.tm-next{display:block;width:100%;background:var(--coral);color:#fff;border:0;border-radius:999px;padding:15px 20px;font-size:19px;font-weight:900;cursor:pointer;min-height:60px;font-family:inherit;box-shadow:0 4px 0 var(--coral-dark);margin-top:16px}
+.tm-back{display:block;width:100%;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:999px;padding:12px 20px;font-size:16px;font-weight:900;cursor:pointer;min-height:54px;font-family:inherit;margin-top:10px}
+.trail-toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(16px);background:#2f3a35;color:#fff;font-size:16.5px;font-weight:900;padding:13px 22px;border-radius:999px;z-index:130;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;white-space:nowrap;box-shadow:0 8px 22px rgba(30,30,20,.3)}
+.trail-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion: reduce){.trail-toast{transition:none}}
+@media print{
+  .focus-top,.focus-actions,.trail-modal,.trail-toast{display:none!important}
 }
 </style>
 </head>
@@ -374,6 +456,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
       </div>
     </div>
     <nav class="main-nav" aria-label="练习册导航">
+      <button type="button" class="nav-btn" data-view="trail">👣 学习足迹</button>
       <button type="button" class="nav-btn" data-view="cover">🏠 封面</button>
       <button type="button" class="nav-btn" data-view="report">📊 家长报告</button>
       <button type="button" class="nav-btn" data-view="checklist">✅ 40项清单</button>
@@ -435,6 +518,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
       </div>
       <div class="report-stats">
         <p>📍 <span id="progressLast">上次学到：还没开始</span></p>
+        <p>👣 <span id="trailLine">学习足迹：还没开始</span></p>
         <p>⭐ 完成一整页得 1 颗星，孩子已经得了 <b id="starCount">0</b> 颗星</p>
         <p>🗓️ <span id="weekLine">36 周计划：在第 3 页清单顶部填上这一周是第几周，这里就会显示走到哪了</span></p>
         <p>💡 <span id="weekTip">本周建议：坐姿握笔、听故事、整理自己的东西（筑基期）</span></p>
@@ -448,6 +532,22 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
     <h4 class="report-h">40 项清单 · 四组进度</h4>
     <div id="groupBars"></div>
     <p class="progress-note">怎么用：点清单里的小方框、圆圆的选项和打卡格子，就会打勾；名字和横线处点一下就能写字。<b>每做一步都会自动保存</b>——进度就存放在这台设备（这台 iPad / 电脑）的浏览器里，<b>刷新页面、关掉再打开都不会丢</b>，下次打开接着做就行。注意：换一台设备打开，进度不会跟着过去，请尽量一直在同一台设备上学；也不要用浏览器的“无痕 / 隐私模式”打开，无痕模式关掉窗口后进度会被清掉。另外提醒：<b>打印出来的纸不带打勾进度</b>，进度只保存在这台设备的浏览器里，打印出来的纸上请用笔打勾。<b>本册需家长陪同使用，孩子暂不能独立操作。</b></p>
+  </div>
+</div>
+
+<!-- ============ 学习足迹图（孩子做题入口 · 逐个解锁） ============ -->
+<div class="trail-panel" id="trail">
+  <div class="trail-hero">
+    <h2 class="trail-title">👣 学习足迹</h2>
+    <p class="trail-sub">顺着小脚印一步一步往前走：做完一题，脚印就会亮起来，还能得到一颗星星 ⭐<br>灰色的脚印有小锁，要先做完前面的题才能打开哦。</p>
+    <div class="trail-total"><div class="trail-total-fill" id="trailTotalFill"></div></div>
+    <p class="trail-count" id="trailCount">已走 0 步 · 一共 0 步</p>
+    <button type="button" class="btn-continue trail-go" id="trailGo">▶ 开始走第一步</button>
+  </div>
+  <div id="trailSegs"></div>
+  <div class="trail-finish" id="trailFinish">
+    <div class="tf-flag" aria-hidden="true">🏁</div>
+    <p id="trailFinishTxt">终点在这里：走完所有脚印，就能拿到毕业证书啦！</p>
   </div>
 </div>
 
@@ -1652,6 +1752,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
   var MODULES={lang:1,pinyin:1,math:1,science:1,focus:1,life:1,social:1,write:1};
   var sheets=document.querySelectorAll('.sheet');
   var report=document.getElementById('report');
+  var trail=document.getElementById('trail');
   var navBtns=document.querySelectorAll('.nav-btn[data-view]');
   var menuBtn=document.getElementById('navModBtn');
   var menu=document.getElementById('navMenu');
@@ -1676,6 +1777,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
       sheets[i].classList.toggle('view-on',sheets[i].getAttribute('data-view')===key);
     }
     if(report){ report.classList.toggle('view-on',key==='report'); }
+    if(trail){ trail.classList.toggle('view-on',key==='trail'); }
     for(var b=0;b<navBtns.length;b++){
       navBtns[b].classList.toggle('is-active',navBtns[b].getAttribute('data-view')===key);
     }
@@ -1706,8 +1808,8 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
   var navEl=document.querySelector('.main-nav');
   if(navEl){ navEl.addEventListener('scroll',function(){ if(menu&&!menu.hidden){ closeMenu(); } },{passive:true}); }
   window.__showView=showView;
-  /* 初始版块：默认封面；带 #锚点打开时直接落在对应版块 */
-  var startKey='cover', startEl=null;
+  /* 初始版块：默认学习足迹图（孩子做题入口）；带 #锚点打开时直接落在对应版块 */
+  var startKey='trail', startEl=null;
   if(location.hash&&location.hash.length>1){
     var h=document.getElementById(location.hash.slice(1));
     if(h){
@@ -1717,6 +1819,430 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
   }
   showView(startKey,{keepTop:true});
   if(startEl){ startEl.scrollIntoView(); }
+})();
+</script>
+<script>
+/* ===== 学习足迹图：8 个模块的题目排成一条解锁路径，逐个做、逐个亮 =====
+   题目就是书里现有的 .task 和模块内的练习块（顺序、内容一字不改）；
+   足迹进度存本机浏览器（youxiao-xianjie-trail-v1），和全册进度同一套保存方式。 */
+(function(){
+  var MODS=[
+    {key:'lang',name:'语言阅读',icon:'📖',color:'#2f9be8'},
+    {key:'pinyin',name:'拼音准备',icon:'👂',color:'#ef5da8'},
+    {key:'math',name:'数感逻辑',icon:'🔢',color:'#ff6b4a'},
+    {key:'science',name:'科学探究',icon:'🔍',color:'#5cb531'},
+    {key:'focus',name:'专注习惯',icon:'⏰',color:'#0e9f8a'},
+    {key:'life',name:'生活自理',icon:'🎒',color:'#ffb020'},
+    {key:'social',name:'社会情绪',icon:'💬',color:'#b83a7d'},
+    {key:'write',name:'书写准备',icon:'✏️',color:'#d94f2e'}
+  ];
+  var SOCIAL_TITLES=['秋千被占着','被老师批评','上课想妈妈','橡皮弄丢了','情绪小脸谱'];
+
+  /* ---- 把书里不是 .task 的练习块圈成“一步”（只包一层，不改内容） ---- */
+  function wrapRange(first,last){
+    if(!first||!last||!first.parentNode){ return null; }
+    var w=document.createElement('div');
+    w.className='step-wrap trail-extra';
+    first.parentNode.insertBefore(w,first);
+    var n=first;
+    while(n){
+      var nx=n.nextSibling;
+      w.appendChild(n);
+      if(n===last){ break; }
+      n=nx;
+    }
+    return w;
+  }
+  function lastContentChild(sheet){
+    var ch=sheet.children, out=null;
+    for(var i=0;i<ch.length;i++){
+      if(!ch[i].classList.contains('foot')&&!ch[i].classList.contains('page-done')){ out=ch[i]; }
+    }
+    return out;
+  }
+  /* 语言与阅读（2）：最后的“认一认，写一写：我的名字”是一步 */
+  var langSheets=document.querySelectorAll('.sheet[data-view="lang"]');
+  if(langSheets.length>1){
+    var ls2=langSheets[1], lh=ls2.querySelectorAll('h3.sec');
+    for(var li2=0;li2<lh.length;li2++){
+      if(lh[li2].textContent.indexOf('认一认')>-1){
+        var wLang=wrapRange(lh[li2],lastContentChild(ls2));
+        if(wLang){ wLang.setAttribute('data-step-title','认一认，写一写：我的名字'); }
+        break;
+      }
+    }
+  }
+  /* 科学探究：本周科学任务卡是一步 */
+  var sciBox=document.querySelector('#science .box.green');
+  if(sciBox){ sciBox.classList.add('trail-extra'); sciBox.setAttribute('data-step-title','本周科学任务卡'); }
+  /* 书写准备：本周身体任务是一步 */
+  var wrBox=document.querySelector('#write .box.coral');
+  if(wrBox){ wrBox.classList.add('trail-extra'); wrBox.setAttribute('data-step-title','本周身体任务'); }
+  /* 生活自理没有 .task：打卡表、整理书包、时间表就是它的三步 */
+  var lifeSheet=document.getElementById('life');
+  if(lifeSheet){
+    var lifeTable=lifeSheet.querySelector('table');
+    if(lifeTable){ lifeTable.classList.add('trail-extra'); lifeTable.setAttribute('data-step-title','一周自理打卡'); }
+    var lifeH3=lifeSheet.querySelectorAll('h3.sec');
+    if(lifeH3.length>1){
+      var wLifeB=wrapRange(lifeH3[0],lifeH3[1].previousElementSibling);
+      if(wLifeB){ wLifeB.setAttribute('data-step-title','整理书包实战'); }
+      var wLifeC=wrapRange(lifeH3[1],lastContentChild(lifeSheet));
+      if(wLifeC){ wLifeC.setAttribute('data-step-title','认识我的时间表'); }
+    }
+  }
+
+  /* ---- 按书里的顺序收集全部步骤 ---- */
+  function taskTitle(task){
+    var b=task.querySelector('p b');
+    var t=b?b.textContent:task.textContent;
+    t=(t||'').replace(/\s+/g,' ').replace(/^\s+|\s+$/g,'').replace(/[：:]$/,'');
+    var cut=t.split('（')[0];
+    if(cut.length>=4){ t=cut; }
+    return t||'做一做';
+  }
+  var steps=[];
+  MODS.forEach(function(m){
+    var shs=document.querySelectorAll('.sheet[data-view="'+m.key+'"]');
+    var inMod=0;
+    for(var si=0;si<shs.length;si++){
+      var els=shs[si].querySelectorAll('.task,.trail-extra');
+      for(var ei=0;ei<els.length;ei++){
+        var el=els[ei];
+        var title=el.getAttribute('data-step-title');
+        if(!title){
+          title=(m.key==='social'&&SOCIAL_TITLES[inMod])?SOCIAL_TITLES[inMod]:taskTitle(el);
+        }
+        steps.push({mod:m,sheet:shs[si],el:el,title:title,num:inMod+1});
+        inMod++;
+      }
+    }
+  });
+  /* 每页第一步之前的内容（标题、故事、图）是这页题目的“背景”，单题模式里保留显示 */
+  MODS.forEach(function(m){
+    var shs=document.querySelectorAll('.sheet[data-view="'+m.key+'"]');
+    for(var si=0;si<shs.length;si++){
+      var ch=shs[si].children;
+      for(var ci=0;ci<ch.length;ci++){
+        if(ch[ci].classList.contains('task')||ch[ci].classList.contains('trail-extra')){ break; }
+        if(!ch[ci].classList.contains('sheet-head')){ ch[ci].classList.add('step-ctx'); }
+      }
+    }
+  });
+
+  /* ---- 足迹进度：存本机，刷新不丢 ---- */
+  var TKEY='youxiao-xianjie-trail-v1';
+  var tstate={done:{}};
+  try{
+    var traw=localStorage.getItem(TKEY);
+    if(traw){ var tp=JSON.parse(traw); if(tp&&tp.done&&typeof tp.done==='object'){ tstate.done=tp.done; } }
+  }catch(e){}
+  function saveTrail(){
+    try{ localStorage.setItem(TKEY,JSON.stringify(tstate)); }catch(e){}
+  }
+  function doneCount(){
+    var n=0;
+    for(var i=0;i<steps.length;i++){ if(tstate.done[i]){ n++; } }
+    return n;
+  }
+  function currentStep(){
+    for(var i=0;i<steps.length;i++){ if(!tstate.done[i]){ return i; } }
+    return -1;
+  }
+
+  /* ---- 生成足迹图 ---- */
+  var ROW=128;
+  var segsBox=document.getElementById('trailSegs');
+  var fpBtns=[], segRows=[];
+  function buildTrail(){
+    if(!segsBox){ return; }
+    var idx=0;
+    MODS.forEach(function(m,mi){
+      var mine=steps.filter(function(s){ return s.mod===m; });
+      if(!mine.length){ return; }
+      var seg=document.createElement('div'); seg.className='trail-seg';
+      var head=document.createElement('div'); head.className='trail-seg-head';
+      var chip=document.createElement('span'); chip.className='trail-seg-chip';
+      chip.style.background=m.color;
+      chip.textContent=m.icon+' '+m.name;
+      var prog=document.createElement('span'); prog.className='trail-seg-prog';
+      prog.innerHTML='⭐ <b class="seg-done">0</b> / '+mine.length+' 题';
+      head.appendChild(chip); head.appendChild(prog);
+      seg.appendChild(head);
+      var stepsBox=document.createElement('div'); stepsBox.className='trail-steps';
+      var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('class','trail-path');
+      svg.setAttribute('aria-hidden','true');
+      var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+      svg.appendChild(path);
+      stepsBox.appendChild(svg);
+      mine.forEach(function(st,li){
+        var gi=idx++;
+        var btn=document.createElement('button');
+        btn.type='button'; btn.className='fp';
+        btn.style.setProperty('--modc',m.color);
+        btn.setAttribute('data-step',gi);
+        btn.innerHTML='<span class="fp-bubble">到我啦！</span>'
+          +'<span class="fp-dot"><span class="fp-ico" aria-hidden="true">👣</span>'
+          +'<span class="fp-num">'+st.num+'</span>'
+          +'<span class="fp-badge-star" aria-hidden="true">⭐</span>'
+          +'<span class="fp-badge-lock" aria-hidden="true">🔒</span></span>'
+          +'<span class="fp-label"></span>';
+        btn.querySelector('.fp-label').textContent=st.title;
+        btn.addEventListener('click',function(){ onFootprint(gi); });
+        stepsBox.appendChild(btn);
+        fpBtns[gi]=btn;
+      });
+      seg.appendChild(stepsBox);
+      segsBox.appendChild(seg);
+      segRows.push({box:stepsBox,path:path,count:mine.length,segIdx:mi,prog:prog});
+    });
+  }
+  function fxOf(li,segIdx){ return 0.5+0.30*Math.sin(li*1.85+segIdx*0.9); }
+  function smoothPath(pts){
+    if(pts.length<2){ return ''; }
+    var d='M'+pts[0].x.toFixed(1)+' '+pts[0].y.toFixed(1);
+    for(var i=0;i<pts.length-1;i++){
+      var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+      var c1x=p1.x+(p2.x-p0.x)/6, c1y=p1.y+(p2.y-p0.y)/6;
+      var c2x=p2.x-(p3.x-p1.x)/6, c2y=p2.y-(p3.y-p1.y)/6;
+      d+='C'+c1x.toFixed(1)+' '+c1y.toFixed(1)+' '+c2x.toFixed(1)+' '+c2y.toFixed(1)+' '+p2.x.toFixed(1)+' '+p2.y.toFixed(1);
+    }
+    return d;
+  }
+  function layoutTrail(){
+    segRows.forEach(function(sr){
+      var W=sr.box.clientWidth;
+      if(!W){ return; }
+      var H=sr.count*ROW;
+      sr.box.style.height=H+'px';
+      var svg=sr.box.querySelector('.trail-path');
+      svg.setAttribute('width',W); svg.setAttribute('height',H);
+      svg.setAttribute('viewBox','0 0 '+W+' '+H);
+      var pts=[], btns=sr.box.querySelectorAll('.fp');
+      for(var i=0;i<btns.length;i++){
+        var fx=fxOf(i,sr.segIdx);
+        btns[i].style.left=(fx*100)+'%';
+        btns[i].style.top=(i*ROW)+'px';
+        pts.push({x:fx*W,y:i*ROW+61});
+      }
+      sr.path.setAttribute('d',smoothPath(pts));
+    });
+  }
+
+  /* ---- 状态刷新 ---- */
+  var totalFill=document.getElementById('trailTotalFill');
+  var countEl2=document.getElementById('trailCount');
+  var goBtn=document.getElementById('trailGo');
+  var finishBox=document.getElementById('trailFinish');
+  var finishTxt=document.getElementById('trailFinishTxt');
+  var trailLine=document.getElementById('trailLine');
+  function refreshTrail(){
+    var cur=currentStep(), done=doneCount(), total=steps.length;
+    for(var i=0;i<steps.length;i++){
+      var b=fpBtns[i]; if(!b){ continue; }
+      var isDone=!!tstate.done[i];
+      b.classList.toggle('is-done',isDone);
+      b.classList.toggle('is-current',i===cur);
+      b.classList.toggle('is-locked',cur>-1&&i>cur);
+      b.setAttribute('aria-label',(isDone?'已完成：':(i===cur?'轮到这一题：':'还没解锁：'))+steps[i].mod.name+' '+steps[i].title);
+    }
+    segRows.forEach(function(sr){
+      var d=0, btns=sr.box.querySelectorAll('.fp');
+      for(var j=0;j<btns.length;j++){ if(btns[j].classList.contains('is-done')){ d++; } }
+      var de=sr.prog.querySelector('.seg-done'); if(de){ de.textContent=d; }
+    });
+    var pct=total?Math.round(done/total*100):0;
+    if(totalFill){ totalFill.style.width=pct+'%'; }
+    if(countEl2){ countEl2.textContent='已走 '+done+' 步 · 一共 '+total+' 步 · 收集了 '+done+' 颗星星 ⭐'; }
+    if(goBtn){
+      if(cur===-1){ goBtn.textContent='🎉 全部走完啦 · 去看毕业证书'; }
+      else if(done===0){ goBtn.textContent='▶ 开始走第一步：'+steps[cur].title; }
+      else { goBtn.textContent='▶ 继续走：'+steps[cur].mod.name+' · '+steps[cur].title; }
+    }
+    if(finishBox&&finishTxt){
+      var allDone=(cur===-1&&total>0);
+      finishBox.classList.toggle('is-done',allDone);
+      finishTxt.textContent=allDone?('🎉 全部 '+total+' 步都走完啦，一共收集了 '+total+' 颗星星！点这里去看毕业证书 🎓'):('终点在这里：走完所有脚印，就能拿到毕业证书啦！还剩 '+(total-done)+' 步，加油！');
+    }
+    if(trailLine){
+      if(total===0){ trailLine.textContent='学习足迹：还没开始'; }
+      else if(cur===-1){ trailLine.textContent='学习足迹：全部 '+total+' 步都走完啦 🎉'; }
+      else { trailLine.textContent='学习足迹：已走到第 '+(cur+1)+' 步 / 共 '+total+' 步（已完成 '+done+' 步），下一步是《'+steps[cur].mod.name+' · '+steps[cur].title+'》'; }
+    }
+  }
+  if(goBtn){
+    goBtn.addEventListener('click',function(){
+      var cur=currentStep();
+      if(cur===-1){ if(window.__showView){ window.__showView('cert'); } return; }
+      enterStep(cur);
+    });
+  }
+  if(finishBox){
+    finishBox.addEventListener('click',function(){
+      if(currentStep()===-1&&window.__showView){ window.__showView('cert'); }
+    });
+  }
+
+  /* ---- 小提示（点未解锁的脚印） ---- */
+  var toast=document.createElement('div');
+  toast.className='trail-toast'; toast.textContent='🔒 先做完前面的题哦';
+  document.body.appendChild(toast);
+  var toastTimer=null;
+  function showToast(){
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toast.classList.remove('show'); },1900);
+  }
+  function onFootprint(i){
+    var cur=currentStep();
+    if(cur>-1&&i>cur){
+      var b=fpBtns[i];
+      if(b){ b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
+      showToast();
+      return;
+    }
+    enterStep(i);
+  }
+
+  /* ---- 单题模式：只显示这一道题 ---- */
+  var focusTop=document.createElement('div');
+  focusTop.className='focus-top';
+  focusTop.innerHTML='<button type="button" class="focus-back">← 回到足迹图</button><span class="focus-title"></span>';
+  var focusTitle=focusTop.querySelector('.focus-title');
+  var focusActions=document.createElement('div');
+  focusActions.className='focus-actions';
+  focusActions.innerHTML='<button type="button" class="fa-back">← 足迹图</button><button type="button" class="fa-done">✅ 我做完了</button>';
+  document.body.appendChild(focusActions);
+  var faBack=focusActions.querySelector('.fa-back');
+  var faDone=focusActions.querySelector('.fa-done');
+  var activeStep=-1, focusModKey='';
+  function clearFocus(){
+    var inf=document.querySelectorAll('.sheet.in-focus');
+    for(var i=0;i<inf.length;i++){ inf[i].classList.remove('in-focus'); }
+    var on=document.querySelectorAll('.step-on');
+    for(var j=0;j<on.length;j++){ on[j].classList.remove('step-on'); }
+    if(focusTop.parentNode){ focusTop.parentNode.removeChild(focusTop); }
+    document.body.classList.remove('task-focus');
+    activeStep=-1; focusModKey='';
+  }
+  function enterStep(i){
+    var st=steps[i]; if(!st){ return; }
+    focusModKey=st.mod.key;
+    if(window.__showView){ window.__showView(st.mod.key,{keepTop:true}); }
+    clearFocusClassesOnly();
+    focusModKey=st.mod.key; activeStep=i;
+    st.sheet.classList.add('in-focus');
+    st.el.classList.add('step-on');
+    st.sheet.insertBefore(focusTop,st.sheet.firstChild);
+    focusTitle.textContent=st.mod.icon+' '+st.mod.name+' · 第 '+st.num+' 题：'+st.title;
+    if(tstate.done[i]){ faDone.textContent='✓ 这一题做过啦'; faDone.classList.add('is-review'); }
+    else { faDone.textContent='✅ 我做完了'; faDone.classList.remove('is-review'); }
+    document.body.classList.add('task-focus');
+    st.sheet.scrollIntoView({block:'start'});
+  }
+  function clearFocusClassesOnly(){
+    var inf=document.querySelectorAll('.sheet.in-focus');
+    for(var i=0;i<inf.length;i++){ inf[i].classList.remove('in-focus'); }
+    var on=document.querySelectorAll('.step-on');
+    for(var j=0;j<on.length;j++){ on[j].classList.remove('step-on'); }
+    if(focusTop.parentNode){ focusTop.parentNode.removeChild(focusTop); }
+    document.body.classList.remove('task-focus');
+  }
+  function exitToTrail(i){
+    clearFocus();
+    if(window.__showView){ window.__showView('trail'); }
+    var target=(i>=0&&fpBtns[i])?fpBtns[i]:(currentStep()>=0?fpBtns[currentStep()]:null);
+    if(target){ setTimeout(function(){ target.scrollIntoView({block:'center',behavior:'smooth'}); },60); }
+  }
+  focusTop.querySelector('.focus-back').addEventListener('click',function(){ exitToTrail(activeStep); });
+  faBack.addEventListener('click',function(){ exitToTrail(activeStep); });
+
+  /* ---- 做完一题：庆祝框 + 进入下一题 ---- */
+  var modal=document.createElement('div');
+  modal.className='trail-modal';
+  modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true');
+  modal.innerHTML='<div class="trail-modal-card"><div class="tm-emoji" aria-hidden="true">🎉</div>'
+    +'<h3 class="tm-title fun">太棒了！</h3>'
+    +'<p class="tm-text" id="tmDone"></p><p class="tm-text" id="tmNextLine"></p>'
+    +'<button type="button" class="tm-next" id="tmNext">进入下一题 →</button>'
+    +'<button type="button" class="tm-back" id="tmBack">回到足迹图</button></div>';
+  document.body.appendChild(modal);
+  var tmDone=modal.querySelector('#tmDone'), tmNextLine=modal.querySelector('#tmNextLine'),
+      tmNext=modal.querySelector('#tmNext'), tmBack=modal.querySelector('#tmBack');
+  var modalNext=-1, modalDoneIdx=-1, modalToCert=false;
+  faDone.addEventListener('click',function(){
+    if(activeStep<0){ return; }
+    var i=activeStep;
+    if(tstate.done[i]){ exitToTrail(i); return; }
+    tstate.done[i]=true;
+    saveTrail();
+    clearFocus();
+    refreshTrail();
+    modalDoneIdx=i; modalToCert=false; modalNext=-1;
+    tmDone.textContent='你完成了《'+steps[i].title+'》，得到一颗星星 ⭐';
+    if(i>=steps.length-1){
+      modalToCert=true;
+      tmNextLine.textContent='你把所有脚印都走完啦，太厉害了！毕业证书在等你哦 🎓';
+      tmNext.textContent='🎓 去看毕业证书';
+    }else{
+      modalNext=i+1;
+      tmNextLine.textContent='下一题是：《'+steps[i+1].mod.name+' · '+steps[i+1].title+'》';
+      tmNext.textContent='进入下一题 →';
+    }
+    modal.classList.add('open');
+  });
+  tmNext.addEventListener('click',function(){
+    modal.classList.remove('open');
+    if(modalToCert){ if(window.__showView){ window.__showView('cert'); } return; }
+    if(modalNext>=0){ enterStep(modalNext); }
+  });
+  tmBack.addEventListener('click',function(){
+    modal.classList.remove('open');
+    exitToTrail(modalDoneIdx);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(modal.classList.contains('open')){ modal.classList.remove('open'); exitToTrail(modalDoneIdx); }
+      else if(activeStep>=0){ exitToTrail(activeStep); }
+    }
+  });
+
+  /* 从导航切走时退出单题模式；切到足迹图时重排路径 */
+  if(window.__showView){
+    var _sv=window.__showView;
+    window.__showView=function(k,o){
+      if(document.body.classList.contains('task-focus')&&k!==focusModKey){ clearFocus(); }
+      _sv(k,o);
+      if(k==='trail'&&window.requestAnimationFrame){ window.requestAnimationFrame(layoutTrail); }
+    };
+  }
+
+  /* 家长在报告里点“清空进度”确认后，足迹也一起从头开始 */
+  var btnClear=document.getElementById('btnClearProgress');
+  if(btnClear){
+    var wasArmed=false;
+    btnClear.addEventListener('click',function(){
+      var nowArmed=btnClear.classList.contains('armed');
+      if(wasArmed&&!nowArmed){
+        tstate={done:{}};
+        saveTrail();
+        try{ localStorage.removeItem(TKEY); }catch(e){}
+        refreshTrail();
+      }
+      wasArmed=nowArmed;
+    });
+  }
+
+  buildTrail();
+  refreshTrail();
+  if(window.requestAnimationFrame){ window.requestAnimationFrame(layoutTrail); }
+  window.addEventListener('load',layoutTrail);
+  var rszT=null;
+  window.addEventListener('resize',function(){
+    if(rszT){ clearTimeout(rszT); }
+    rszT=setTimeout(layoutTrail,180);
+  });
 })();
 </script>
 </body>
