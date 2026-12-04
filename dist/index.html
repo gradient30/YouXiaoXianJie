@@ -416,6 +416,18 @@ body.preview-on .report-panel,body.preview-on .print-panel,body.preview-on .trai
 .trail-finish .tf-flag{font-size:34px;line-height:1.2}
 .trail-finish p{margin:6px 0 0}
 .trail-finish.is-done{border:3px solid var(--sun);background:var(--sun-bg);cursor:pointer}
+/* ===== 三层顺序解锁：没解锁的内容不显示（仅屏幕；打印不受任何影响，照常印整本） ===== */
+@media screen{
+  body:not(.preview-on) .sheet.sheet-locked-hide{display:none!important}
+  body:not(.preview-on) .step-locked-hide{display:none!important}
+}
+/* ===== 家长预览提示条：开着预览时一直看得见，提醒这只是看一看 ===== */
+.preview-banner{max-width:920px;margin:14px auto 0;padding:0 12px}
+.preview-banner[hidden]{display:none}
+.preview-banner-inner{background:var(--sun-bg);border:3px solid var(--sun);border-radius:18px;padding:12px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:15.5px;line-height:1.6}
+.preview-banner-inner button{margin-left:auto;background:#fff;border:2.5px solid var(--sun-dark);color:#7a5200;border-radius:999px;padding:9px 18px;font-weight:900;font-size:15px;cursor:pointer;min-height:48px;font-family:inherit;white-space:nowrap}
+@media(max-width:700px){.preview-banner{padding:0 10px}}
+@media print{.preview-banner{display:none!important}}
 @media (prefers-reduced-motion: reduce){
   .fp.is-current .fp-dot,.fp.is-current .fp-dot::after,.fp.shake .fp-dot{animation:none}
   .trail-total-fill{transition:none}
@@ -468,6 +480,9 @@ body.task-focus .focus-actions{display:flex}
 .settings-menu button.sm-danger{border-color:#e8b4a6;color:#7a3b2e}
 .settings-menu button.sm-danger.armed{background:var(--coral);border-color:var(--coral-dark);color:#fff}
 .settings-menu button.sm-guide{border-color:#a8d8f8;background:var(--sky-bg)}
+.settings-menu button .pv-state{margin-left:auto;font-weight:900;color:var(--muted);flex:none}
+.settings-menu button.pv-on{border-color:var(--sun-dark);background:var(--sun-bg)}
+.settings-menu button.pv-on .pv-state{color:var(--sun-dark)}
 /* ===== 36 周计划：当前周提示条（和新手引导里填的周次同步） ===== */
 .plan-week-banner{background:var(--teal-bg);border:3px solid #9fe3d3;border-radius:18px;padding:14px 18px;font-size:16.5px;line-height:1.65;margin:0 0 16px}
 .plan-week-banner b{color:var(--teal-dark)}
@@ -530,6 +545,7 @@ body.task-focus .focus-actions{display:flex}
       <button type="button" data-settings-view="answers">🔑 答案页</button>
       <button type="button" data-settings-view="cert">🎓 毕业证书</button>
       <div class="sm-sep"></div>
+      <button type="button" id="btnPreviewAll" aria-pressed="false">👀 家长预览全部内容 <span class="pv-state">已关</span></button>
       <button type="button" class="sm-guide" id="btnReGuide">🧭 重新看新手引导</button>
       <button type="button" class="sm-danger" id="btnSettingsClear">🗑 清空学习进度</button>
     </div>
@@ -549,6 +565,10 @@ body.task-focus .focus-actions{display:flex}
 <div class="preview-bar" id="previewBar">
   <span>🖨 <b>打印预览中：</b>现在只显示要打印的页面。电脑按 <b>Ctrl+P</b> 打印；手机 / iPad 在浏览器菜单里选「打印」（iPad 点顶部的「分享」按钮）。</span>
   <button type="button" id="btnExitPreview">退出预览</button>
+</div>
+
+<div class="preview-banner" id="previewBanner" hidden>
+  <div class="preview-banner-inner"><span>👀 <b>家长预览中：</b>正在查看全部内容，只是看一看，不会改变孩子的解锁进度和星星。</span><button type="button" id="btnPreviewOff">关闭预览</button></div>
 </div>
 
 <div class="print-panel" id="printPanel" hidden>
@@ -587,6 +607,7 @@ body.task-focus .focus-actions{display:flex}
       <div class="report-stats">
         <p>📍 <span id="progressLast">上次学到：还没开始</span></p>
         <p>👣 <span id="trailLine">学习足迹：还没开始</span></p>
+        <p>🔓 <span id="unlockLine">当前解锁：还没开始</span></p>
         <p>⭐ 完成一整页得 1 颗星，孩子已经得了 <b id="starCount">0</b> 颗星</p>
         <p>🗓️ <span id="weekLine">36 周计划：在第 3 页清单顶部填上这一周是第几周，这里就会显示走到哪了</span></p>
         <p>💡 <span id="weekTip">本周建议：坐姿握笔、听故事、整理自己的东西（筑基期）</span></p>
@@ -607,7 +628,7 @@ body.task-focus .focus-actions{display:flex}
 <div class="trail-panel" id="trail">
   <div class="trail-hero">
     <h2 class="trail-title">👣 学习足迹</h2>
-    <p class="trail-sub">顺着小脚印一步一步往前走：做完一题，脚印就会亮起来，还能得到一颗星星 ⭐<br>灰色的脚印有小锁，要先做完前面的题才能打开哦。</p>
+    <p class="trail-sub">顺着小脚印一步一步往前走：做完一题，脚印就会亮起来，还能得到一颗星星 ⭐<br>做完现在这一题，下一只脚印才会出现，一次只看一题，不用着急。</p>
     <div class="trail-total"><div class="trail-total-fill" id="trailTotalFill"></div></div>
     <p class="trail-count" id="trailCount">已走 0 步 · 一共 0 步</p>
     <button type="button" class="btn-continue trail-go" id="trailGo">▶ 开始走第一步</button>
@@ -1268,7 +1289,7 @@ body.task-focus .focus-actions{display:flex}
       <h3>👣 学习足迹这样玩</h3>
       <p class="ob-sub">孩子每天就从这里开始，不用翻整本书找题。</p>
       <div class="ob-dots" aria-hidden="true"><span></span><span class="on"></span></div>
-      <p class="ob-how">顺着小脚印一步一步往前走：<b>点亮着的脚印</b>进去做题，做完点「我做完了」就会<b>亮起来、得一颗星 ⭐</b>，还会弹出提示带你<b>进入下一题</b>。灰色的脚印有小锁，做完前面的题就自动打开。</p>
+      <p class="ob-how">顺着小脚印一步一步往前走：<b>点亮着的脚印</b>进去做题，做完点「我做完了」就会<b>亮起来、得一颗星 ⭐</b>，还会弹出提示带你<b>进入下一题</b>。做完一题，下一只脚印才会出现，一次只看一题。</p>
       <p class="ob-stage" id="obSummary"></p>
       <button type="button" class="ob-primary" id="obStart">▶ 开始学习</button>
       <button type="button" class="ob-skip" id="obBack">← 返回改周次</button>
@@ -2049,6 +2070,77 @@ body.task-focus .focus-actions{display:flex}
     return -1;
   }
 
+  /* ---- 三层顺序解锁 + 家长预览 ----
+     解锁状态不另存一份：直接由上面的足迹进度算出来——
+     已完成的步、当前这一步是“已解锁”，后面的步和后面的模块都是锁着的。
+     家长预览开关存在设置用的同一份本机配置里（youxiao-xianjie-config-v1），
+     打开只改变“看得见什么”，不写足迹进度、不给星星。 */
+  var previewAll=false;
+  try{
+    var pvRaw=localStorage.getItem('youxiao-xianjie-config-v1');
+    if(pvRaw){ var pvCfg=JSON.parse(pvRaw); if(pvCfg&&pvCfg.previewAll){ previewAll=true; } }
+  }catch(e){}
+  var navMenuBtns=document.querySelectorAll('#navMenu button[data-view]');
+  function moduleStatus(m){
+    var first=-1,last=-1;
+    for(var i=0;i<steps.length;i++){
+      if(steps[i].mod===m){ if(first<0){ first=i; } last=i; }
+    }
+    if(first<0){ return 'done'; }
+    var cur=currentStep();
+    if(cur===-1||cur>last){ return 'done'; }
+    if(cur>=first&&cur<=last){ return 'current'; }
+    return 'locked';
+  }
+  function isModuleKey(key){
+    for(var i=0;i<MODS.length;i++){ if(MODS[i].key===key){ return MODS[i]; } }
+    return null;
+  }
+  function applyUnlockUI(){
+    var cur=currentStep();
+    /* 第 2 层：顶部导航“学习模块”二级菜单只显示已完成和当前模块，锁着的不出现 */
+    for(var b=0;b<navMenuBtns.length;b++){
+      var m=isModuleKey(navMenuBtns[b].getAttribute('data-view'));
+      var st=m?moduleStatus(m):'current';
+      navMenuBtns[b].style.display=(!previewAll&&st==='locked')?'none':'';
+    }
+    /* 第 3 层：模块页里只显示已完成和当前这一步，后面的题藏起来；
+       一页里一步都没解锁时，整页先藏起来（介绍、故事还留在能做的那一页里） */
+    for(var i=0;i<steps.length;i++){
+      var vis=previewAll||cur===-1||i<=cur;
+      steps[i].el.classList.toggle('step-locked-hide',!vis);
+    }
+    MODS.forEach(function(m){
+      var shs=document.querySelectorAll('.sheet[data-view="'+m.key+'"]');
+      for(var si=0;si<shs.length;si++){
+        var has=false,anyVis=false;
+        for(var j=0;j<steps.length;j++){
+          if(steps[j].sheet===shs[si]){
+            has=true;
+            if(previewAll||cur===-1||j<=cur){ anyVis=true; }
+          }
+        }
+        shs[si].classList.toggle('sheet-locked-hide',has&&!anyVis);
+      }
+    });
+  }
+  /* 设置菜单里的开关调用这里切换预览；关掉预览时如果正站在锁着的模块里，回到足迹图 */
+  window.__setPreviewAll=function(on){
+    previewAll=!!on;
+    var banner=document.getElementById('previewBanner');
+    if(banner){ banner.hidden=!previewAll; }
+    if(!previewAll&&document.body.classList.contains('task-focus')){ clearFocus(); }
+    refreshTrail();
+    if(!previewAll){
+      var onSheet=document.querySelector('.sheet.view-on');
+      if(onSheet){
+        var m2=isModuleKey(onSheet.getAttribute('data-view'));
+        if(m2&&moduleStatus(m2)==='locked'&&window.__showView){ window.__showView('trail'); }
+      }
+    }
+    if(window.requestAnimationFrame){ window.requestAnimationFrame(layoutTrail); }
+  };
+
   /* ---- 生成足迹图 ---- */
   var ROW=128;
   var segsBox=document.getElementById('trailSegs');
@@ -2094,7 +2186,7 @@ body.task-focus .focus-actions{display:flex}
       });
       seg.appendChild(stepsBox);
       segsBox.appendChild(seg);
-      segRows.push({box:stepsBox,path:path,count:mine.length,segIdx:mi,prog:prog});
+      segRows.push({seg:seg,box:stepsBox,path:path,count:mine.length,segIdx:mi,prog:prog});
     });
   }
   function fxOf(li,segIdx){ return 0.5+0.30*Math.sin(li*1.85+segIdx*0.9); }
@@ -2113,12 +2205,14 @@ body.task-focus .focus-actions{display:flex}
     segRows.forEach(function(sr){
       var W=sr.box.clientWidth;
       if(!W){ return; }
-      var H=sr.count*ROW;
+      var all=sr.box.querySelectorAll('.fp'), btns=[];
+      for(var q=0;q<all.length;q++){ if(all[q].style.display!=='none'){ btns.push(all[q]); } }
+      var H=btns.length*ROW;
       sr.box.style.height=H+'px';
       var svg=sr.box.querySelector('.trail-path');
       svg.setAttribute('width',W); svg.setAttribute('height',H);
       svg.setAttribute('viewBox','0 0 '+W+' '+H);
-      var pts=[], btns=sr.box.querySelectorAll('.fp');
+      var pts=[];
       for(var i=0;i<btns.length;i++){
         var fx=fxOf(i,sr.segIdx);
         btns[i].style.left=(fx*100)+'%';
@@ -2141,14 +2235,22 @@ body.task-focus .focus-actions{display:flex}
     for(var i=0;i<steps.length;i++){
       var b=fpBtns[i]; if(!b){ continue; }
       var isDone=!!tstate.done[i];
+      /* 第 1 层：足迹图只显示已解锁的脚印（做完的 + 当前这一步），没解锁的一个都不显示 */
+      var vis=previewAll||cur===-1||i<=cur;
+      b.style.display=vis?'':'none';
       b.classList.toggle('is-done',isDone);
       b.classList.toggle('is-current',i===cur);
       b.classList.toggle('is-locked',cur>-1&&i>cur);
       b.setAttribute('aria-label',(isDone?'已完成：':(i===cur?'轮到这一题：':'还没解锁：'))+steps[i].mod.name+' '+steps[i].title);
     }
     segRows.forEach(function(sr){
-      var d=0, btns=sr.box.querySelectorAll('.fp');
-      for(var j=0;j<btns.length;j++){ if(btns[j].classList.contains('is-done')){ d++; } }
+      var d=0, visN=0, btns=sr.box.querySelectorAll('.fp');
+      for(var j=0;j<btns.length;j++){
+        if(btns[j].classList.contains('is-done')){ d++; }
+        if(btns[j].style.display!=='none'){ visN++; }
+      }
+      /* 一只已解锁的脚印都没有的模块，整段不出现 */
+      if(sr.seg){ sr.seg.style.display=visN?'':'none'; }
       var de=sr.prog.querySelector('.seg-done'); if(de){ de.textContent=d; }
     });
     var pct=total?Math.round(done/total*100):0;
@@ -2169,6 +2271,20 @@ body.task-focus .focus-actions{display:flex}
       else if(cur===-1){ trailLine.textContent='学习足迹：全部 '+total+' 步都走完啦 🎉'; }
       else { trailLine.textContent='学习足迹：已走到第 '+(cur+1)+' 步 / 共 '+total+' 步（已完成 '+done+' 步），下一步是《'+steps[cur].mod.name+' · '+steps[cur].title+'》'; }
     }
+    var unlockLine=document.getElementById('unlockLine');
+    if(unlockLine){
+      if(total===0){ unlockLine.textContent='当前解锁：还没开始'; }
+      else if(cur===-1){ unlockLine.textContent='当前解锁：8 个模块全部解锁、全册 '+total+' 步都做完啦 🎉'; }
+      else{
+        var cm=steps[cur].mod, mno=MODS.indexOf(cm)+1, inMod=0, modTotal=0;
+        for(var u=0;u<steps.length;u++){
+          if(steps[u].mod===cm){ modTotal++; if(u<cur){ inMod++; } }
+        }
+        unlockLine.textContent='当前解锁到第 '+mno+' 个模块《'+cm.name+'》 · 全册第 '+(cur+1)+' 步 / 共 '+total+' 步（这个模块第 '+(inMod+1)+' 题 / 共 '+modTotal+' 题），下一个要做的是《'+cm.name+' · '+steps[cur].title+'》';
+      }
+    }
+    applyUnlockUI();
+    layoutTrail();
   }
   if(goBtn){
     goBtn.addEventListener('click',function(){
@@ -2195,7 +2311,7 @@ body.task-focus .focus-actions{display:flex}
   }
   function onFootprint(i){
     var cur=currentStep();
-    if(cur>-1&&i>cur){
+    if(cur>-1&&i>cur&&!previewAll){
       var b=fpBtns[i];
       if(b){ b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); }
       showToast();
@@ -2236,6 +2352,7 @@ body.task-focus .focus-actions{display:flex}
     st.sheet.insertBefore(focusTop,st.sheet.firstChild);
     focusTitle.textContent=st.mod.icon+' '+st.mod.name+' · 第 '+st.num+' 题：'+st.title;
     if(tstate.done[i]){ faDone.textContent='✓ 这一题做过啦'; faDone.classList.add('is-review'); }
+    else if(previewAll){ faDone.textContent='👀 预览中 · 看完回去'; faDone.classList.add('is-review'); }
     else { faDone.textContent='✅ 我做完了'; faDone.classList.remove('is-review'); }
     document.body.classList.add('task-focus');
     st.sheet.scrollIntoView({block:'start'});
@@ -2274,17 +2391,27 @@ body.task-focus .focus-actions{display:flex}
     if(activeStep<0){ return; }
     var i=activeStep;
     if(tstate.done[i]){ exitToTrail(i); return; }
+    /* 家长预览只是看内容：点底部按钮只返回足迹图，不写进度、不给星星 */
+    if(previewAll){ exitToTrail(i); return; }
     tstate.done[i]=true;
     saveTrail();
     clearFocus();
     refreshTrail();
     modalDoneIdx=i; modalToCert=false; modalNext=-1;
-    tmDone.textContent='你完成了《'+steps[i].title+'》，得到一颗星星 ⭐';
+    var isModEnd=(i<steps.length-1&&steps[i+1].mod!==steps[i].mod);
     if(i>=steps.length-1){
+      tmDone.textContent='你完成了《'+steps[i].title+'》，得到一颗星星 ⭐';
       modalToCert=true;
       tmNextLine.textContent='你把所有脚印都走完啦，太厉害了！毕业证书在等你哦 🎓';
       tmNext.textContent='🎓 去看毕业证书';
+    }else if(isModEnd){
+      /* 做完一个模块的最后一步：先庆祝这个模块完成，再出现下一个模块的第一只脚印 */
+      modalNext=i+1;
+      tmDone.textContent='🎉 '+steps[i].mod.name+'完成！这个模块的题你都做完啦，得到一颗星星 ⭐';
+      tmNextLine.textContent='下一个模块是《'+steps[i+1].mod.name+'》，第一题是《'+steps[i+1].title+'》，它的第一只脚印已经出现啦！';
+      tmNext.textContent='进入下一题 →';
     }else{
+      tmDone.textContent='你完成了《'+steps[i].title+'》，得到一颗星星 ⭐';
       modalNext=i+1;
       tmNextLine.textContent='下一题是：《'+steps[i+1].mod.name+' · '+steps[i+1].title+'》';
       tmNext.textContent='进入下一题 →';
@@ -2312,6 +2439,9 @@ body.task-focus .focus-actions{display:flex}
     var _sv=window.__showView;
     window.__showView=function(k,o){
       if(document.body.classList.contains('task-focus')&&k!==focusModKey){ clearFocus(); }
+      /* 锁着的模块没有入口能进去：万一从旧链接/继续学习跳过来，回到足迹图 */
+      var mk=isModuleKey(k);
+      if(mk&&!previewAll&&moduleStatus(mk)==='locked'){ showToast(); k='trail'; }
       _sv(k,o);
       if(k==='trail'&&window.requestAnimationFrame){ window.requestAnimationFrame(layoutTrail); }
     };
@@ -2335,6 +2465,16 @@ body.task-focus .focus-actions{display:flex}
 
   buildTrail();
   refreshTrail();
+  /* 打开页面时：家长预览开着就亮出提示条；正停在锁着的模块页（旧链接）就回到足迹图 */
+  var pvBanner0=document.getElementById('previewBanner');
+  if(pvBanner0){ pvBanner0.hidden=!previewAll; }
+  if(!previewAll){
+    var onSheet0=document.querySelector('.sheet.view-on');
+    if(onSheet0){
+      var m0=isModuleKey(onSheet0.getAttribute('data-view'));
+      if(m0&&moduleStatus(m0)==='locked'&&window.__showView){ window.__showView('trail'); }
+    }
+  }
   if(window.requestAnimationFrame){ window.requestAnimationFrame(layoutTrail); }
   window.addEventListener('load',layoutTrail);
   var rszT=null;
@@ -2351,10 +2491,10 @@ body.task-focus .focus-actions{display:flex}
    新手引导的配置（当前周次）存本机 localStorage，和学习进度同一套保存方式。 */
 (function(){
   var CKEY='youxiao-xianjie-config-v1';
-  var config={onboarded:false,week:1};
+  var config={onboarded:false,week:1,previewAll:false};
   try{
     var raw=localStorage.getItem(CKEY);
-    if(raw){ var p=JSON.parse(raw); if(p&&typeof p==='object'){ config.onboarded=!!p.onboarded; var w=parseInt(p.week,10); if(w>=1&&w<=36){ config.week=w; } } }
+    if(raw){ var p=JSON.parse(raw); if(p&&typeof p==='object'){ config.onboarded=!!p.onboarded; config.previewAll=!!p.previewAll; var w=parseInt(p.week,10); if(w>=1&&w<=36){ config.week=w; } } }
   }catch(e){}
   function saveConfig(){
     try{ localStorage.setItem(CKEY,JSON.stringify(config)); }catch(e){}
@@ -2474,6 +2614,33 @@ body.task-focus .focus-actions{display:flex}
       if(orig){ orig.click(); orig.click(); }
     });
   }
+
+  /* ---------- 家长预览全部内容：默认关；打开只看内容，不改孩子的解锁进度和星星 ---------- */
+  var pvBtn=document.getElementById('btnPreviewAll');
+  function paintPreview(){
+    if(!pvBtn){ return; }
+    var on=!!config.previewAll;
+    pvBtn.classList.toggle('pv-on',on);
+    pvBtn.setAttribute('aria-pressed',on?'true':'false');
+    var st=pvBtn.querySelector('.pv-state');
+    if(st){ st.textContent=on?'已开':'已关'; }
+  }
+  function setPreview(on){
+    config.previewAll=!!on;
+    saveConfig();
+    paintPreview();
+    if(window.__setPreviewAll){ window.__setPreviewAll(config.previewAll); }
+  }
+  if(pvBtn){
+    pvBtn.addEventListener('click',function(){
+      setPreview(!config.previewAll);
+      if(config.previewAll){ closeSettings(); }
+    });
+  }
+  var pvOff=document.getElementById('btnPreviewOff');
+  if(pvOff){ pvOff.addEventListener('click',function(){ setPreview(false); }); }
+  paintPreview();
+  if(config.previewAll&&window.__setPreviewAll){ window.__setPreviewAll(true); }
 
   /* ---------- 新手引导 ---------- */
   var modal=document.getElementById('onboardModal');
