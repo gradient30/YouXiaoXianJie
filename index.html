@@ -3270,24 +3270,27 @@ body.task-focus .focus-actions{display:flex}
 })();
 </script>
 <script>
-/* ===== 全册朗读（TTS）：和数字探险岛同一套规则 =====
-   每道题一个「🔊 听一听」：把题干的故事和问题一起读出来（孩子可能不认字），
-   中文朗读，语速 0.9、音调 1.05；点一下开始、再点一下停止；换题 / 换页自动停；
-   读的时候按钮变「⏹ 停止」，正在读的题高亮。
+/* ===== 全册朗读（TTS）：云端 TTS 优先，直接借用数字探险岛那套实现方案 =====
+   每道题一个「🔊 听一听」：把题干的故事和问题一起读出来（孩子可能不认字）；
+   点一下开始、再点一下停止；换题 / 换页自动停；读的时候按钮变「⏹ 停止」，正在读的题高亮。
    答完自动读反馈：单题模式的完成提示、Boss 的通过语 / 小提示 / 奖励都读出来。
-   设置里可选朗读声音（试听 + 切换，只存本机这台设备），默认系统中文语音；
-   选中的声音播不出来时，自动换下一个可用的中文声音，最后用系统默认兜底，不静默。 */
+   声音先播云端预生成音频（晓晓 / 云扬 / marin 三个云端声音，和数字游戏存在同一个 R2 桶里），
+   播不出按兜底链换下一个云声音，最后用本机系统语音兜底（中文、语速 0.9、音调 1.05）。
+   设置里可选朗读声音（试听 + 切换，只存本机这台设备）。 */
 (function(){
   var synth=window.speechSynthesis;
   var MODKEYS={lang:1,pinyin:1,math:1,science:1,focus:1,life:1,social:1,write:1};
   var VKEY='youxiao-xianjie-voice-v1';
   var savedURI='';
   try{ savedURI=localStorage.getItem(VKEY)||''; }catch(e){}
+  /* 云声音的选择存新键，和系统语音的旧键分开存、互不干扰；默认晓晓 */
+  var CKEY='youxiao-xianjie-cloud-voice-v1';
+  var cloudPref='xiaoxiao';
+  try{ var cpv=localStorage.getItem(CKEY); if(cpv==='xiaoxiao'||cpv==='yunyang'||cpv==='marin'||cpv==='system'){ cloudPref=cpv; } }catch(e){}
   var listBox=document.getElementById('ttsVoiceList');
   var noteEl=document.getElementById('ttsVoiceNote');
-  if(!synth){
-    if(noteEl){ noteEl.textContent='这台设备的浏览器不支持朗读功能，换一个浏览器试试。'; }
-    return;
+  if(!synth&&noteEl){
+    noteEl.textContent='这台设备的浏览器没有自带朗读声音，会优先用云端声音朗读。';
   }
 
   /* ---------- 把页面上的文字整理成能读的话 ---------- */
@@ -3338,9 +3341,38 @@ body.task-focus .focus-actions{display:flex}
     return own;
   }
 
-  /* ---------- 朗读引擎：选中的声音 → 其他中文声音 → 系统默认，逐个兜底 ---------- */
+  /* ---------- 朗读引擎：云端声音优先（按数字游戏 src/voice.ts 的设计） ----------
+     音频是预先生成好、存在云端的录音；本册是纯静态站、没有自己的 Worker，
+     地址用绝对地址 https://math.996fb.cn/audio/<hash>.mp3 —— 数字游戏的 Worker
+     从同一个 R2 桶 numberlogicquest-tts 取音频，响应带 Access-Control-Allow-Origin: *，跨域可播。
+     hash 与数字游戏完全一致（规范文本固定键顺序 JSON 的 SHA-256）：
+       Edge-TTS：{"provider":"edge-tts","voice":"<音色>","rate":"-10%","schema":"v1","text":"<文本>"}
+       marin：{"provider":"openai-realtime","voice":"marin","model":"gpt-realtime-2.1-mini","schema":"v1","text":"<文本>"}
+     marin 先试 <hash>.mp3 再试 <hash>.wav；缓存未命中且文本不超过 300 字时，
+     再 POST https://math.996fb.cn/api/tts 按需合成（只有 marin 有这个入口）。
+     播之前先 fetch 校验：HTTP 200 且 Content-Type 以 audio/ 开头才算命中；
+     网络错、解码错都按失败处理并继续兜底。播放用 Audio 元素 + blob URL；
+     15 秒只是「开始播放」的预算：从 fetch 起到音频真正开始出声（playing 事件或
+     currentTime 开始走），超过 15 秒没开始才判失败；一旦开始播放就允许播到自然
+     结束，不再按固定时间切断，只留一个停滞保护——播放中 currentTime 超过 20 秒
+     不前进判失败。另外 loadedmetadata 时做时长合理性检查：音频时长超过
+     max(30, 文本字数 / 1.5) 秒或超过 600 秒，视为异常渲染直接判失败走兜底。
+     兜底链：设置里选中的云声音 → 其余云声音（晓晓、云扬、marin 的顺序）→ 系统语音；
+     选「系统默认」时只走系统语音。 */
+  var CLOUD_DEFS=[
+    {id:'xiaoxiao',provider:'edge-tts',voice:'zh-CN-XiaoxiaoNeural',rate:'-10%'},
+    {id:'yunyang',provider:'edge-tts',voice:'zh-CN-YunyangNeural',rate:'-10%'},
+    {id:'marin',provider:'openai-realtime',voice:'marin',model:'gpt-realtime-2.1-mini'}
+  ];
+  var CLOUD_BY_ID={};
+  for(var cdi=0;cdi<CLOUD_DEFS.length;cdi++){ CLOUD_BY_ID[CLOUD_DEFS[cdi].id]=CLOUD_DEFS[cdi]; }
+  var AUDIO_BASE='https://math.996fb.cn';
+  var SEG_TIMEOUT=15000;
+  var PREVIEW_TEXT='阿宝在宝石洞清点宝石，红箱有 43 颗。';
+
   var curBtn=null, curAnchor=null, curUtter=null, speaking=false;
   function zhVoices(){
+    if(!synth){ return []; }
     var vs=[];
     try{ vs=synth.getVoices()||[]; }catch(e){}
     var out=[];
@@ -3365,32 +3397,275 @@ body.task-focus .focus-actions{display:flex}
     if(curAnchor){ curAnchor.classList.remove('tts-reading'); }
     curBtn=null; curAnchor=null; curUtter=null; speaking=false;
   }
+  /* 代际令牌：每次开始 / 停止朗读都递增；在途的 fetch / Audio / 系统语音
+     检测到代际变化就立即收尾、不再出声（和数字游戏 voice.ts 同一套做法） */
+  var generation=0;
+  var genListeners=[];
+  function onGenChange(fn){
+    genListeners.push(fn);
+    return function(){
+      var i=genListeners.indexOf(fn);
+      if(i>-1){ genListeners.splice(i,1); }
+    };
+  }
+  var curAudio=null;
+  function haltEngine(){
+    generation++;
+    var fns=genListeners.slice();
+    for(var i=0;i<fns.length;i++){ try{ fns[i](); }catch(e){} }
+    if(curAudio){
+      var a=curAudio; curAudio=null;
+      try{ a.pause(); }catch(e){}
+      try{ a.removeAttribute('src'); }catch(e){}
+      try{ a.load(); }catch(e){}
+    }
+    if(synth){ try{ synth.cancel(); }catch(e){} }
+  }
   function stopSpeak(){
-    try{ synth.cancel(); }catch(e){}
+    haltEngine();
     resetSpeak();
   }
-  function startUtter(text,btn,anchor,fi){
-    var zh=zhVoices();
-    var u=new SpeechSynthesisUtterance(text);
-    u.lang='zh-CN'; u.rate=0.9; u.pitch=1.05;
-    var v=null;
-    if(fi===0){ v=chosenVoice(); }
-    else if(fi-1<zh.length){ v=zh[fi-1]; }
-    if(v){ try{ u.voice=v; }catch(e){} }
-    curUtter=u; speaking=true; curBtn=btn; curAnchor=anchor;
-    if(btn){ paintBtn(btn,true); }
-    if(anchor){ anchor.classList.add('tts-reading'); }
-    u.onend=function(){ if(curUtter===u){ resetSpeak(); } };
-    u.onerror=function(ev){
-      if(curUtter!==u){ return; }
-      if(ev&&(ev.error==='interrupted'||ev.error==='canceled')){ resetSpeak(); return; }
-      if(fi<=zh.length){ startUtter(text,btn,anchor,fi+1); }
-      else{ resetSpeak(); }
-    };
-    try{ synth.speak(u); }catch(e){ resetSpeak(); }
+  function fallbackChain(pref){
+    if(pref==='system'){ return ['system']; }
+    var chain=[pref];
+    for(var i=0;i<CLOUD_DEFS.length;i++){ if(CLOUD_DEFS[i].id!==pref){ chain.push(CLOUD_DEFS[i].id); } }
+    chain.push('system');
+    return chain;
   }
-  /* 没有可用中文语音（或声音列表还是空的）时，点朗读给一句友好提示，按钮保持原样，
-     免得点了没声、按钮也不变，孩子以为按钮坏了；自动朗读不弹提示，不打扰做题 */
+  /* 规范文本：键顺序就是缓存 key 的一部分，必须和预生成线一字不差 */
+  function canonicalKey(def,text){
+    if(def.provider==='edge-tts'){
+      return JSON.stringify({provider:'edge-tts',voice:def.voice,rate:def.rate||'-10%',schema:'v1',text:text});
+    }
+    return JSON.stringify({provider:'openai-realtime',voice:def.voice,model:def.model||'gpt-realtime-2.1-mini',schema:'v1',text:text});
+  }
+  function sha256Hex(text){
+    return new Promise(function(resolve){
+      try{
+        if(!window.crypto||!window.crypto.subtle||!window.TextEncoder){ resolve(null); return; }
+        window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(function(buf){
+          var bytes=new Uint8Array(buf), hex='';
+          for(var i=0;i<bytes.length;i++){ hex+=('0'+bytes[i].toString(16)).slice(-2); }
+          resolve(hex);
+        },function(){ resolve(null); });
+      }catch(e){ resolve(null); }
+    });
+  }
+  function cacheUrlsFor(def,text){
+    return sha256Hex(canonicalKey(def,text)).then(function(hash){
+      if(!hash){ return []; }
+      if(def.id==='marin'){ return [AUDIO_BASE+'/audio/'+hash+'.mp3',AUDIO_BASE+'/audio/'+hash+'.wav']; }
+      return [AUDIO_BASE+'/audio/'+hash+'.mp3'];
+    });
+  }
+  /* 取一段音频 blob：HTTP 200 且 Content-Type 以 audio/ 开头才算命中；
+     网络错、超时、被停掉都按失败处理 */
+  function fetchAudioBlob(url,gen,init){
+    return new Promise(function(resolve){
+      if(!window.fetch){ resolve(null); return; }
+      var ctrl=null;
+      try{ ctrl=new AbortController(); }catch(e){}
+      var settled=false;
+      function done(blob){
+        if(settled){ return; }
+        settled=true;
+        clearTimeout(timer);
+        offGen();
+        resolve(blob);
+      }
+      var timer=setTimeout(function(){
+        if(ctrl){ try{ ctrl.abort(); }catch(e){} }
+        done(null);
+      },SEG_TIMEOUT);
+      var offGen=onGenChange(function(){
+        if(ctrl){ try{ ctrl.abort(); }catch(e){} }
+        done(null);
+      });
+      var opts={};
+      if(init){ for(var k in init){ opts[k]=init[k]; } }
+      if(ctrl){ opts.signal=ctrl.signal; }
+      fetch(url,opts).then(function(res){
+        if(gen!==generation){ done(null); return null; }
+        if(!res.ok){ done(null); return null; }
+        var ct='';
+        try{ ct=res.headers.get('Content-Type')||''; }catch(e){}
+        if(ct.indexOf('audio/')!==0){ done(null); return null; }
+        return res.blob();
+      }).then(function(blob){
+        if(blob){ done(gen===generation?blob:null); }
+      },function(){ done(null); });
+    });
+  }
+  /* 播放一段音频 blob：
+     - 开始预算：从 fetch 开始（fetchStart）算起，SEG_TIMEOUT 内没真正开始出声
+       （playing 事件或 currentTime 开始走）就判失败；
+     - 开始后不再按固定时间切断，播到 ended 为止；只留停滞保护：currentTime
+       连续 20 秒不前进判失败；
+     - loadedmetadata 时做时长合理性检查：时长超过 max(30, 文本字数/1.5) 秒
+       或超过 600 秒，视为异常渲染直接判失败。 */
+  function playBlob(blob,gen,textLen,fetchStart){
+    return new Promise(function(resolve){
+      var url;
+      try{ url=URL.createObjectURL(blob); }catch(e){ resolve(false); return; }
+      var audio=new Audio();
+      curAudio=audio;
+      var done=false, started=false;
+      var startTimer=null, stallTimer=null, lastTime=-1, stallFor=0;
+      function finish(ok){
+        if(done){ return; }
+        done=true;
+        clearTimeout(startTimer);
+        if(stallTimer){ clearInterval(stallTimer); stallTimer=null; }
+        offGen();
+        audio.removeEventListener('ended',onEnded);
+        audio.removeEventListener('error',onError);
+        audio.removeEventListener('playing',onStarted);
+        audio.removeEventListener('timeupdate',onTimeUpdate);
+        audio.removeEventListener('loadedmetadata',onMeta);
+        try{ audio.pause(); }catch(e){}
+        if(curAudio===audio){ curAudio=null; }
+        try{ URL.revokeObjectURL(url); }catch(e){}
+        resolve(ok&&gen===generation);
+      }
+      function onEnded(){ finish(true); }
+      function onError(){ finish(false); }
+      function onMeta(){
+        var d=audio.duration;
+        if(typeof d==='number'&&isFinite(d)){
+          var limit=Math.max(30,(textLen||0)/1.5);
+          if(d>limit||d>600){ finish(false); }
+        }
+      }
+      function onStarted(){
+        if(done||started){ return; }
+        started=true;
+        clearTimeout(startTimer);
+        lastTime=audio.currentTime;
+        stallFor=0;
+        stallTimer=setInterval(function(){
+          if(done){ return; }
+          var t=audio.currentTime;
+          if(t>lastTime){ lastTime=t; stallFor=0; return; }
+          stallFor+=2;
+          if(stallFor>=20){ finish(false); }
+        },2000);
+      }
+      function onTimeUpdate(){
+        if(!started&&audio.currentTime>0){ onStarted(); }
+      }
+      var offGen=onGenChange(function(){ finish(false); });
+      var remain=SEG_TIMEOUT-(Date.now()-(fetchStart||Date.now()));
+      if(remain<0){ remain=0; }
+      startTimer=setTimeout(function(){ finish(false); },remain);
+      audio.addEventListener('ended',onEnded);
+      audio.addEventListener('error',onError);
+      audio.addEventListener('playing',onStarted);
+      audio.addEventListener('timeupdate',onTimeUpdate);
+      audio.addEventListener('loadedmetadata',onMeta);
+      audio.src=url;
+      var p=null;
+      try{ p=audio.play(); }catch(e){ finish(false); return; }
+      /* play() 被拒（如自动播放策略）：按失败处理，交给下一环兜底，不静默 */
+      if(p&&typeof p.catch==='function'){ p.catch(function(){ finish(false); }); }
+    });
+  }
+  /* 一个云声音读一段：先查缓存音频（marin 先 .mp3 再 .wav），
+     marin 缓存未命中且文本不超过 300 字时再按需合成（接口限 300 字） */
+  function playCachedAudio(def,text,gen){
+    return cacheUrlsFor(def,text).then(function(urls){
+      var i=0;
+      function next(){
+        if(gen!==generation){ return false; }
+        if(i>=urls.length){
+          if(def.id==='marin'&&text.length<=300){
+            var postStart=Date.now();
+            return fetchAudioBlob(AUDIO_BASE+'/api/tts',gen,{
+              method:'POST',
+              headers:{'Content-Type':'application/json'},
+              body:JSON.stringify({voice:'marin',text:text})
+            }).then(function(blob){
+              if(blob&&gen===generation){ return playBlob(blob,gen,text.length,postStart); }
+              return false;
+            });
+          }
+          return false;
+        }
+        var url=urls[i++];
+        var fetchStart=Date.now();
+        return fetchAudioBlob(url,gen).then(function(blob){
+          if(blob){
+            if(gen!==generation){ return false; }
+            return playBlob(blob,gen,text.length,fetchStart);
+          }
+          if(gen!==generation){ return false; }
+          return next();
+        });
+      }
+      return next();
+    });
+  }
+  /* 系统语音（最后兜底）：沿用原来的做法——选中的声音 → 其他中文声音 → 系统默认，
+     中文、语速 0.9、音调 1.05；选中的系统声音仍读旧键 youxiao-xianjie-voice-v1 */
+  function playSystemText(text,gen){
+    return new Promise(function(resolve){
+      if(!synth){ resolve(false); return; }
+      var zh=zhVoices();
+      var attempts=[chosenVoice()];
+      for(var i=0;i<zh.length;i++){ attempts.push(zh[i]); }
+      attempts.push(null);
+      var idx=0, done=false;
+      function finish(ok){
+        if(done){ return; }
+        done=true;
+        offGen();
+        resolve(ok&&gen===generation);
+      }
+      var offGen=onGenChange(function(){ finish(false); });
+      function attempt(){
+        if(done){ return; }
+        if(gen!==generation){ finish(false); return; }
+        if(idx>=attempts.length){ finish(false); return; }
+        var v=attempts[idx++];
+        var u=new SpeechSynthesisUtterance(text);
+        u.lang='zh-CN'; u.rate=0.9; u.pitch=1.05;
+        if(v){ try{ u.voice=v; }catch(e){} }
+        curUtter=u;
+        u.onend=function(){ if(curUtter===u){ finish(true); } };
+        u.onerror=function(ev){
+          if(curUtter!==u){ return; }
+          if(ev&&(ev.error==='interrupted'||ev.error==='canceled')){ finish(false); return; }
+          attempt();
+        };
+        try{ synth.speak(u); }catch(e){ attempt(); }
+      }
+      attempt();
+    });
+  }
+  /* 一段文本按兜底链逐个试，命中即停；全链失败返回 'none'，调用方跳过这段继续下一段 */
+  function speakOne(text,gen){
+    var chain=fallbackChain(cloudPref);
+    var i=0;
+    function next(){
+      if(gen!==generation){ return Promise.resolve('none'); }
+      if(i>=chain.length){ return Promise.resolve('none'); }
+      var id=chain[i++];
+      if(id==='system'){
+        /* 系统语音是最后兜底：无论成败都不再继续 */
+        return playSystemText(text,gen).then(function(ok){ return ok?'system':'none'; });
+      }
+      var def=CLOUD_BY_ID[id];
+      if(!def){ return next(); }
+      return playCachedAudio(def,text,gen).then(function(ok){
+        if(ok){ return 'cloud'; }
+        if(gen!==generation){ return 'none'; }
+        return next();
+      });
+    }
+    return next();
+  }
+  /* 点朗读先走云链；只有云音频全部失败、且本机也没有可用中文语音时，
+     才给一句友好提示，按钮保持原样，免得点了没声、孩子以为按钮坏了；
+     自动朗读不弹提示，不打扰做题 */
   var noVoiceToast=null, noVoiceTimer=null;
   function showNoVoiceTip(){
     if(!noVoiceToast){
@@ -3405,6 +3680,7 @@ body.task-focus .focus-actions{display:flex}
     noVoiceTimer=setTimeout(function(){ noVoiceToast.classList.remove('show'); },3400);
   }
   function hasUsableVoice(){
+    if(!synth){ return false; }
     var vs=[];
     try{ vs=synth.getVoices()||[]; }catch(e){}
     if(!vs.length){ return false; }
@@ -3414,10 +3690,18 @@ body.task-focus .focus-actions{display:flex}
     text=cleanText(text);
     if(!text){ return; }
     if(btn&&curBtn===btn&&speaking){ stopSpeak(); return; }
-    if(btn&&!hasUsableVoice()){ showNoVoiceTip(); return; }
-    try{ synth.cancel(); }catch(e){}
+    var manual=!!btn;
+    haltEngine();
     resetSpeak();
-    startUtter(text,btn,anchor,0);
+    var gen=generation;
+    speaking=true; curBtn=btn; curAnchor=anchor;
+    if(btn){ paintBtn(btn,true); }
+    if(anchor){ anchor.classList.add('tts-reading'); }
+    speakOne(text,gen).then(function(result){
+      if(gen!==generation){ return; }
+      resetSpeak();
+      if(manual&&result==='none'&&!hasUsableVoice()){ showNoVoiceTip(); }
+    });
   }
 
   /* ---------- 按钮 ---------- */
@@ -3558,50 +3842,57 @@ body.task-focus .focus-actions{display:flex}
     }
   })();
 
-  /* ---------- 设置里的「朗读声音」：试听 + 切换，只存本机 ---------- */
-  function audition(uri){
-    var zh=zhVoices(), v=null, i;
-    if(uri){ for(i=0;i<zh.length;i++){ if(zh[i].voiceURI===uri){ v=zh[i]; } } }
-    if(!v){ v=chosenVoice(); }
-    stopSpeak();
-    var u=new SpeechSynthesisUtterance('你好，我是朗读小伙伴，我们一起读书吧！');
-    u.lang='zh-CN'; u.rate=0.9; u.pitch=1.05;
-    if(v){ try{ u.voice=v; }catch(e){} }
-    curUtter=u; speaking=true;
-    u.onend=function(){ if(curUtter===u){ resetSpeak(); } };
-    u.onerror=function(){ if(curUtter===u){ resetSpeak(); } };
-    try{ synth.speak(u); }catch(e){ resetSpeak(); }
+  /* ---------- 设置里的「朗读声音」：三个云端声音 + 系统默认，点选即试听并保存 ----------
+     选择只存本机新键 youxiao-xianjie-cloud-voice-v1（默认晓晓），
+     和系统语音的旧键 youxiao-xianjie-voice-v1 分开存、互不干扰。
+     云声音试听用固定样例句，只播该声音自己的缓存音频，播不出回落系统语音试听
+     （不走整条云链，免得试听一个声音却听到另一个）。 */
+  function auditionCloud(id){
+    haltEngine();
+    resetSpeak();
+    var gen=generation;
+    speaking=true;
+    if(id==='system'){
+      playSystemText(PREVIEW_TEXT,gen).then(function(){
+        if(gen===generation){ resetSpeak(); }
+      });
+      return;
+    }
+    var def=CLOUD_BY_ID[id];
+    if(!def){ resetSpeak(); return; }
+    playCachedAudio(def,PREVIEW_TEXT,gen).then(function(ok){
+      if(gen!==generation){ return; }
+      if(ok){ resetSpeak(); return; }
+      playSystemText(PREVIEW_TEXT,gen).then(function(){
+        if(gen===generation){ resetSpeak(); }
+      });
+    });
   }
   function renderVoices(){
     if(!listBox){ return; }
     listBox.innerHTML='';
-    var zh=zhVoices();
-    function row(uri,name){
+    function row(id,name){
       var b=document.createElement('button');
       b.type='button'; b.className='tts-voice-btn';
-      var on=(savedURI===uri);
+      var on=(cloudPref===id);
       if(on){ b.classList.add('is-active'); }
       var nm=document.createElement('span'); nm.textContent=name;
       var st=document.createElement('span'); st.className='pv-state'; st.textContent=on?'使用中':'试听';
       b.appendChild(nm); b.appendChild(st);
       b.addEventListener('click',function(){
-        savedURI=uri;
-        try{ localStorage.setItem(VKEY,uri); }catch(e){}
+        cloudPref=id;
+        try{ localStorage.setItem(CKEY,id); }catch(e){}
         renderVoices();
-        audition(uri);
+        auditionCloud(id);
       });
       listBox.appendChild(b);
     }
-    row('','🔊 系统默认声音');
-    for(var i=0;i<zh.length;i++){
-      (function(v){ row(v.voiceURI,'🔊 '+v.name); })(zh[i]);
-    }
-    if(!zh.length&&noteEl){
-      noteEl.textContent='这台设备没有列出中文语音，会先用系统默认声音读中文；点上面的按钮可以试听。选择只保存在这台设备上。';
-    }
+    row('xiaoxiao','🔊 晓晓（云端·主用）');
+    row('yunyang','🔊 云扬（云端·备用）');
+    row('marin','🔊 marin（云端·备用）');
+    row('system','🔊 系统默认声音');
   }
-  try{ synth.getVoices(); }catch(e){}
-  if(synth.addEventListener){ synth.addEventListener('voiceschanged',renderVoices); }
+  if(synth){ try{ synth.getVoices(); }catch(e){} }
   renderVoices();
 
   /* ---------- Boss 魔法关卡：任务题也要有「听一听」，答完自动读反馈 ---------- */
