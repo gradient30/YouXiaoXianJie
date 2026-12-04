@@ -600,6 +600,8 @@ body.task-focus .focus-actions{display:flex}
 /* Boss 克隆题里的格子只是看的：去掉可点样子，避免孩子点了没反应、或以为原题已打勾 */
 .boss-taskbox .sq,.boss-taskbox .circle-opt span,.boss-taskbox .kv span,.boss-taskbox .lv-opt{cursor:default;pointer-events:none}
 .tts-voice-note{font-size:13.5px;color:var(--muted);line-height:1.65;margin:2px 6px 6px}
+/* 没有可用中文语音时的友好提示条：借用 .trail-toast 的样子，但可以换行、层级盖过 Boss 弹层 */
+.tts-toast{white-space:normal;text-align:center;line-height:1.55;max-width:min(92vw,540px);z-index:160}
 .settings-menu .tts-voice-btn .pv-state{color:var(--sky-dark);font-weight:900}
 @media print{.tts-btn,.tts-page-btn,.tts-boss-bar{display:none!important}}
 </style>
@@ -2564,7 +2566,8 @@ body.task-focus .focus-actions{display:flex}
     segRows.forEach(function(sr){
       var d=0, visN=0, btns=sr.box.querySelectorAll('.fp');
       for(var j=0;j<btns.length;j++){
-        if(btns[j].classList.contains('is-done')){ d++; }
+        /* 模块星数只按本模块已完成的步数计：Boss 大脚印通过不算星（它的奖励进宝盒），上限就是本模块步数 */
+        if(btns[j].classList.contains('is-done')&&!btns[j].classList.contains('fp-boss')){ d++; }
         if(btns[j].style.display!=='none'){ visN++; }
       }
       /* 一只已解锁的脚印都没有的模块，整段不出现 */
@@ -3386,10 +3389,32 @@ body.task-focus .focus-actions{display:flex}
     };
     try{ synth.speak(u); }catch(e){ resetSpeak(); }
   }
+  /* 没有可用中文语音（或声音列表还是空的）时，点朗读给一句友好提示，按钮保持原样，
+     免得点了没声、按钮也不变，孩子以为按钮坏了；自动朗读不弹提示，不打扰做题 */
+  var noVoiceToast=null, noVoiceTimer=null;
+  function showNoVoiceTip(){
+    if(!noVoiceToast){
+      noVoiceToast=document.createElement('div');
+      noVoiceToast.className='trail-toast tts-toast';
+      noVoiceToast.setAttribute('role','status');
+      document.body.appendChild(noVoiceToast);
+    }
+    noVoiceToast.textContent='🔇 这台设备没有中文语音，换台设备或在设置里试听一下吧';
+    noVoiceToast.classList.add('show');
+    clearTimeout(noVoiceTimer);
+    noVoiceTimer=setTimeout(function(){ noVoiceToast.classList.remove('show'); },3400);
+  }
+  function hasUsableVoice(){
+    var vs=[];
+    try{ vs=synth.getVoices()||[]; }catch(e){}
+    if(!vs.length){ return false; }
+    return zhVoices().length>0;
+  }
   function speak(text,btn,anchor){
     text=cleanText(text);
     if(!text){ return; }
     if(btn&&curBtn===btn&&speaking){ stopSpeak(); return; }
+    if(btn&&!hasUsableVoice()){ showNoVoiceTip(); return; }
     try{ synth.cancel(); }catch(e){}
     resetSpeak();
     startUtter(text,btn,anchor,0);
