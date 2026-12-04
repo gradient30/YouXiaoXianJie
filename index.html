@@ -35,12 +35,27 @@ button,a{min-height:52px}
 .brand{display:flex;align-items:center;gap:10px;font-family:"ZCOOL KuaiLe",sans-serif;font-size:21px;color:var(--ink);line-height:1.2}
 .brand .brand-ico{font-size:30px;line-height:1}
 .brand small{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
-.toolbar .nav{display:flex;flex-wrap:wrap;gap:8px}
-.toolbar a{color:var(--ink);text-decoration:none;font-size:15.5px;font-weight:700;padding:10px 14px;border:2.5px solid var(--line);border-radius:999px;display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:#fff;line-height:1.3;text-align:center}
-.toolbar a:nth-child(3n+1){background:var(--teal-bg);border-color:#9fe3d3}
-.toolbar a:nth-child(3n+2){background:var(--sun-bg);border-color:#ffd97a}
-.toolbar a:nth-child(3n){background:var(--pink-bg);border-color:#f9b8d8}
-.toolbar a:active{transform:scale(.97)}
+/* 主导航：一条可横向滑动的按钮栏 + 学习模块二级菜单；屏幕上一次只显示一个版块 */
+.main-nav{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 4px}
+.main-nav::-webkit-scrollbar{display:none}
+.nav-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:10px 18px;background:#fff;border:2.5px solid var(--line);border-radius:999px;color:var(--ink);font-family:inherit;font-size:15.5px;font-weight:700;line-height:1.3;white-space:nowrap;cursor:pointer}
+.nav-btn:active{transform:scale(.97)}
+.nav-btn.is-active{background:var(--teal);border-color:var(--teal-dark);color:#fff;box-shadow:0 3px 0 var(--teal-dark)}
+.nav-menu{position:fixed;z-index:60;width:min(348px,calc(100vw - 16px));background:#fff;border:3px solid #ffe1a8;border-radius:20px;box-shadow:0 14px 34px rgba(120,80,0,.20);padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nav-menu[hidden]{display:none}
+.nav-menu button{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:10px 12px;background:var(--teal-bg);border:2.5px solid #9fe3d3;border-radius:14px;color:var(--ink);font-family:inherit;font-size:15px;font-weight:700;line-height:1.3;cursor:pointer;text-align:left}
+.nav-menu button:nth-child(3n+2){background:var(--sun-bg);border-color:#ffd97a}
+.nav-menu button:nth-child(3n){background:var(--pink-bg);border-color:#f9b8d8}
+.nav-menu button:active{transform:scale(.97)}
+.nav-menu button.is-active{background:var(--teal);border-color:var(--teal-dark);color:#fff}
+/* 版块切换只作用于屏幕：打印时全部页面照常输出，不受当前版块影响 */
+@media screen{
+  .sheet{display:none}
+  .sheet.view-on{display:block}
+  .report-panel{display:none}
+  .report-panel.view-on{display:block}
+  body.preview-on .sheet.sel-in{display:block}
+}
 .btn-print{background:var(--coral)!important;border-color:var(--coral-dark)!important;color:#fff!important;font-weight:900;font-size:16px!important;padding:12px 20px!important;box-shadow:0 4px 0 var(--coral-dark)}
 .tip{max-width:860px;margin:16px auto 0;padding:0 16px;font-size:15px;color:#5a4632;line-height:1.75}
 .tip b{color:var(--ink)}
@@ -115,8 +130,8 @@ figure.guide figcaption b{color:var(--ink)}
 @media(max-width:700px){
   table{font-size:13.5px}
   th,td{padding:9px 7px}
-  .toolbar a{flex:1 1 42%;font-size:15px}
-  .btn-print{flex:1 1 100%;text-align:center}
+  .toolbar-btns{flex:1 1 100%}
+  .toolbar-btns .btn-continue,.toolbar-btns .btn-print{flex:1 1 0}
   .sheet{border-radius:22px;margin:16px 10px;width:auto}
   .savebar,.tip{padding:0 10px}
 }
@@ -214,7 +229,7 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
 }
 /* 有鼠标/触控笔时才用悬停效果（Surface 触控笔、PC 鼠标） */
 @media (hover:hover) and (pointer:fine){
-  .toolbar a:hover{filter:brightness(.97);transform:translateY(-1px)}
+  .nav-btn:hover,.nav-menu button:hover{filter:brightness(.97)}
   .circle-opt span:hover,.kv span.tap-check:hover{border-color:var(--teal)}
   .page-done button:hover,.btn-continue:hover{filter:brightness(1.05)}
   .sq.tap-check:hover{border-color:var(--teal-dark)}
@@ -358,11 +373,24 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
         <button type="button" class="btn-print" id="btnPrintShare">🖨 打印 / 分享</button>
       </div>
     </div>
-    <div class="nav" aria-label="练习册目录">
-      <a href="#cover">🏠 封面</a><a href="#report">📊 家长报告</a><a href="#guide">👨‍👩‍👧 家长指南</a><a href="#checklist">✅ 40项清单</a>
-      <a href="#lang">📖 语言阅读</a><a href="#pinyin">👂 拼音准备</a><a href="#math">🔢 数感逻辑</a>
-      <a href="#science">🔍 科学探究</a><a href="#focus">⏰ 专注习惯</a><a href="#life">🎒 生活自理</a>
-      <a href="#social">💬 社会情绪</a><a href="#write">✏️ 书写准备</a><a href="#answers">🔑 答案页</a><a href="#plan">🗓️ 36周计划</a><a href="#cert">🎓 毕业证书</a>
+    <nav class="main-nav" aria-label="练习册导航">
+      <button type="button" class="nav-btn" data-view="cover">🏠 封面</button>
+      <button type="button" class="nav-btn" data-view="report">📊 家长报告</button>
+      <button type="button" class="nav-btn" data-view="checklist">✅ 40项清单</button>
+      <button type="button" class="nav-btn" id="navModBtn" aria-haspopup="true" aria-expanded="false">📚 学习模块 ▾</button>
+      <button type="button" class="nav-btn" data-view="plan">🗓️ 36周计划</button>
+      <button type="button" class="nav-btn" data-view="answers">🔑 答案页</button>
+      <button type="button" class="nav-btn" data-view="cert">🎓 毕业证书</button>
+    </nav>
+    <div class="nav-menu" id="navMenu" hidden role="menu" aria-label="学习模块">
+      <button type="button" data-view="lang">📖 语言阅读</button>
+      <button type="button" data-view="pinyin">👂 拼音准备</button>
+      <button type="button" data-view="math">🔢 数感逻辑</button>
+      <button type="button" data-view="science">🔍 科学探究</button>
+      <button type="button" data-view="focus">⏰ 专注习惯</button>
+      <button type="button" data-view="life">🎒 生活自理</button>
+      <button type="button" data-view="social">💬 社会情绪</button>
+      <button type="button" data-view="write">✏️ 书写准备</button>
     </div>
   </div>
 </div>
@@ -424,7 +452,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </div>
 
 <!-- ============ 封面 ============ -->
-<section class="sheet" id="cover">
+<section class="sheet" id="cover" data-view="cover">
   <div class="cover">
     <span class="badge">大班全年 · 36 周 · 精编导引版</span>
     <h1>幼小衔接练习册</h1>
@@ -451,7 +479,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 家长指南 ============ -->
-<section class="sheet" id="guide">
+<section class="sheet" id="guide" data-view="cover">
   <div class="sheet-head"><span class="tag" style="background:var(--teal-bg);color:var(--teal)">给家长看 · 先读这一页</span><span class="name-line">建议打印后贴在书房墙上</span></div>
   <h2 class="title">使用指南：一年三段走，每天一小步</h2>
   <p class="sub">衔接不是抢跑，是把“上小学要用的能力”提前练熟。这本册子按大班全年 36 周排了三个阶段，难度一格一格往上走，请不要跳级赶进度。</p>
@@ -482,7 +510,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 40项清单 ============ -->
-<section class="sheet" id="checklist">
+<section class="sheet" id="checklist" data-view="checklist">
   <div class="sheet-head"><span class="tag" style="background:var(--sun-bg);color:#8a6108">入学准备自查 · 每周勾一次</span><span class="name-line">姓名 <b></b> 第 <b style="min-width:36px"></b> 周</span></div>
   <h2 class="title">40 项入学准备清单</h2>
   <p class="sub">不用考试。每周日晚花 5–10 分钟，在方框里打勾，再点右边的小圆圈圈出这一周的等级：<b>萌芽</b>（刚开始）→ <b>发展</b>（有时能做到）→ <b>熟练</b>（不用提醒）。四组都到“熟练”过半，就是准备好了。</p>
@@ -543,7 +571,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 语言与阅读 1 ============ -->
-<section class="sheet" id="lang">
+<section class="sheet" id="lang" data-view="lang">
   <div class="sheet-head"><span class="tag" style="background:var(--sky-bg);color:var(--sky)">模块一 · 语言与阅读</span><span class="name-line">姓名 <b></b> 日期 <b></b></span></div>
   <h2 class="title">看图说话：小兔去上学</h2>
   <p class="sub">目标：从“说一个词”到“说 3–5 句连贯的话”。先指着图说，再把关键词写（画）在下面，最后连起来讲一遍给家长听。</p>
@@ -631,7 +659,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 语言与阅读 2 ============ -->
-<section class="sheet">
+<section class="sheet" data-view="lang">
   <div class="sheet-head"><span class="tag" style="background:var(--sky-bg);color:var(--sky)">模块一 · 语言与阅读</span><span class="name-line">姓名 <b></b> 日期 <b></b></span></div>
   <h2 class="title">听故事，记细节：复述大挑战</h2>
   <p class="sub">目标：听得准、记得住、说得清。家长读一遍短文（不要重复读），孩子回答问题。</p>
@@ -657,7 +685,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 拼音准备 ============ -->
-<section class="sheet" id="pinyin">
+<section class="sheet" id="pinyin" data-view="pinyin">
   <div class="sheet-head"><span class="tag" style="background:var(--pink-bg);color:var(--pink)">模块二 · 拼音准备（只练耳朵，不背拼音表）</span><span class="name-line">姓名 <b></b> 日期 <b></b></span></div>
   <h2 class="title">小耳朵听音游戏</h2>
   <p class="sub">拼音衔接练的不是背字母，是<b>语音意识</b>：听得准、拼得出。系统的拼音表留到小学再学，这里全部用游戏完成，家长读、孩子听和说，几乎不用写。</p>
@@ -684,7 +712,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 数学 1 ============ -->
-<section class="sheet" id="math">
+<section class="sheet" id="math" data-view="math">
   <div class="sheet-head"><span class="tag" style="background:var(--coral-bg);color:var(--coral)">模块三 · 数感与逻辑</span><span class="name-line">姓名 <b></b> 日期 <b></b></span></div>
   <h2 class="title">分糖果：10 以内的分与合</h2>
   <p class="sub">顺序不能反：先摆真糖果（或积木）分一分 → 再看图数 → 最后才写算式。这是理解加减法最重要的一步，不要跳过实物直接口算。</p>
@@ -708,7 +736,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 数学 2 ============ -->
-<section class="sheet">
+<section class="sheet" data-view="math">
   <div class="sheet-head"><span class="tag" style="background:var(--coral-bg);color:var(--coral)">模块三 · 数感与逻辑</span><span class="name-line">姓名 <b></b> 日期 <b></b></span></div>
   <h2 class="title">规律、方位、时间与钱币</h2>
   <p class="sub">一年级数学的“隐形难点”都在这一页：找规律、认方位、看钟表、用钱。全部藏在生活场景里练。</p>
@@ -737,7 +765,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 科学探究 ============ -->
-<section class="sheet" id="science">
+<section class="sheet" id="science" data-view="science">
   <div class="sheet-head"><span class="tag" style="background:var(--green-bg);color:var(--green)">模块四 · 科学探究</span><span class="name-line">姓名 <b></b> 日期 <b></b></span></div>
   <h2 class="title">小小观察家：影子的一天</h2>
   <p class="sub">科学衔接练的是方法，不是知识：<b>观察 → 猜想 → 记录 → 比较</b>。这一页要分 3 次完成（早上、中午、傍晚各一次），正好练耐心。</p>
@@ -808,7 +836,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 专注力 ============ -->
-<section class="sheet" id="focus">
+<section class="sheet" id="focus" data-view="focus">
   <div class="sheet-head"><span class="tag" style="background:var(--teal-bg);color:var(--teal)">模块五 · 专注力与学习习惯（核心线）</span><span class="name-line">姓名 <b></b> 日期 <b></b> 用时 <b style="min-width:40px"></b> 分钟</span></div>
   <h2 class="title">专注大闯关：从 10 分钟到 40 分钟</h2>
   <p class="sub">规则：开始前把玩具收好、去一次厕所、喝一口水；计时开始后不离开座位。筑基期目标连续 10–15 分钟，进阶期 20–25 分钟，模拟期 40 分钟（一节课，小学标准课时）。</p>
@@ -865,7 +893,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 生活自理 ============ -->
-<section class="sheet" id="life">
+<section class="sheet" id="life" data-view="life">
   <div class="sheet-head"><span class="tag" style="background:var(--sun-bg);color:#8a6108">模块六 · 生活自理</span><span class="name-line">姓名 <b></b> 本周日期 <b></b></span></div>
   <h2 class="title">我自己来：一周自理打卡</h2>
   <p class="sub">目标：开学第一周不用老师提醒。每天做到就在格子里涂色或贴贴纸；连续 5 天做到的项目，在右边画一面小红旗 🚩。</p>
@@ -901,7 +929,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 社会情绪 ============ -->
-<section class="sheet" id="social">
+<section class="sheet" id="social" data-view="social">
   <div class="sheet-head"><span class="tag" style="background:var(--pink-bg);color:var(--pink)">模块七 · 社会与情绪</span><span class="name-line">姓名 <b></b> 日期 <b></b></span></div>
   <h2 class="title">遇到这些事，我怎么办？</h2>
   <p class="sub">没有标准答案的对错，只有“更好的办法”。每题先让孩子自己说，再把他选的办法圈出来，最后和家长演一遍——角色扮演是这个年龄最有效的练法。</p>
@@ -927,7 +955,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 书写准备 ============ -->
-<section class="sheet" id="write">
+<section class="sheet" id="write" data-view="write">
   <div class="sheet-head"><span class="tag" style="background:var(--coral-bg);color:var(--coral)">模块八 · 身体与书写准备</span><span class="name-line">姓名 <b></b> 日期 <b></b></span></div>
   <h2 class="title">小手热身：运笔大冒险</h2>
   <p class="sub">先练运笔，再练写字。握笔口诀：<b>三指捏、笔尖朝前、手腕放松、纸放正</b>。描线时慢比快好，描出界了不用擦，重描一遍就行。</p>
@@ -972,7 +1000,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 36周计划 ============ -->
-<section class="sheet" id="plan">
+<section class="sheet" id="plan" data-view="plan">
   <div class="sheet-head"><span class="tag" style="background:var(--teal-bg);color:var(--teal)">全年路线图 · 贴墙版</span><span class="name-line">完成一周涂一行颜色</span></div>
   <h2 class="title">36 周进度表：一步一步来</h2>
   <p class="sub">本册正文是约 10 页样题，按复练节奏走：每周 3 次样题练习（同一页可重复打印、换素材再练）+ 1 次周末生活/户外任务，36 周共约 108 次；其余日子用家长另备的字卡、绘本和实物游戏补充。这一周没做完，下周接着做，不补双倍、不赶进度。</p>
@@ -1007,7 +1035,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 
 
 <!-- ============ 家长核对答案页 ============ -->
-<section class="sheet" id="answers">
+<section class="sheet" id="answers" data-view="answers">
   <div class="sheet-head"><span class="tag" style="background:var(--teal-bg);color:var(--teal)">家长专用 · 核对答案（不要和练习页一起发给孩子）</span><span class="name-line">单独放末页</span></div>
   <h2 class="title">家长核对答案页</h2>
   <p class="sub">全册客观题答案都在这一页，练习页上不印答案。开放题（讲故事、画画、情绪选择）没有唯一答案，只给核对要点。</p>
@@ -1027,7 +1055,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 </section>
 
 <!-- ============ 证书 ============ -->
-<section class="sheet" id="cert">
+<section class="sheet" id="cert" data-view="cert">
   <div class="sheet-head"><span class="tag" style="background:var(--sun-bg);color:#8a6108">最后一页 · 毕业留念</span><span class="name-line">完成 40 项清单后填写</span></div>
   <div class="cert">
     <p style="font-size:40px;margin:0">🎓</p>
@@ -1298,8 +1326,10 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
       var target=state.lastSection?document.getElementById(state.lastSection):null;
       /* 跳转途中暂时停用滚动记录，避免路过的页面改写“上次学到” */
       suppressObserveUntil=Date.now()+2000;
+      /* 先切到上次学到那一页所在的版块，再滚到那一页 */
+      if(target&&window.__showView){ window.__showView(target.getAttribute('data-view')||'cover',{keepTop:true}); }
       if(target){ target.scrollIntoView({behavior:'smooth',block:'start'}); }
-      else { var first=document.getElementById('checklist'); if(first){ first.scrollIntoView({behavior:'smooth',block:'start'}); } }
+      else { var first=document.getElementById('checklist'); if(first){ if(window.__showView){ window.__showView('checklist',{keepTop:true}); } first.scrollIntoView({behavior:'smooth',block:'start'}); } }
     });
   }
   /* ---- 清空进度：点两次确认，不用弹窗 ---- */
@@ -1606,12 +1636,87 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
   }
   var btnExit=document.getElementById('btnExitPreview');
   if(btnExit){ btnExit.addEventListener('click',clearPreview); }
+
   var rszT=null;
   window.addEventListener('resize',function(){
     if(!document.body.classList.contains('preview-on')){ return; }
     if(rszT){ window.clearTimeout(rszT); }
     rszT=window.setTimeout(fitPreview,180);
   });
+})();
+</script>
+<script>
+/* ===== 顶部导航：点导航切换版块，一次只显示一个；家长报告只从这里进入 =====
+   只切换屏幕显示（.view-on），打印走 @media print 的原有规则，不受当前版块影响。 */
+(function(){
+  var MODULES={lang:1,pinyin:1,math:1,science:1,focus:1,life:1,social:1,write:1};
+  var sheets=document.querySelectorAll('.sheet');
+  var report=document.getElementById('report');
+  var navBtns=document.querySelectorAll('.nav-btn[data-view]');
+  var menuBtn=document.getElementById('navModBtn');
+  var menu=document.getElementById('navMenu');
+  var menuBtns=menu?menu.querySelectorAll('button[data-view]'):[];
+  function closeMenu(){
+    if(menu){ menu.hidden=true; }
+    if(menuBtn){ menuBtn.setAttribute('aria-expanded','false'); }
+  }
+  function openMenu(){
+    if(!menu||!menuBtn){ return; }
+    menu.hidden=false;
+    menuBtn.setAttribute('aria-expanded','true');
+    var r=menuBtn.getBoundingClientRect();
+    var w=Math.min(348,window.innerWidth-16);
+    var left=Math.max(8,Math.min(r.left,window.innerWidth-w-8));
+    menu.style.left=left+'px';
+    menu.style.top=(r.bottom+8)+'px';
+  }
+  function showView(key,opts){
+    opts=opts||{};
+    for(var i=0;i<sheets.length;i++){
+      sheets[i].classList.toggle('view-on',sheets[i].getAttribute('data-view')===key);
+    }
+    if(report){ report.classList.toggle('view-on',key==='report'); }
+    for(var b=0;b<navBtns.length;b++){
+      navBtns[b].classList.toggle('is-active',navBtns[b].getAttribute('data-view')===key);
+    }
+    if(menuBtn){ menuBtn.classList.toggle('is-active',!!MODULES[key]); }
+    for(var m=0;m<menuBtns.length;m++){
+      menuBtns[m].classList.toggle('is-active',menuBtns[m].getAttribute('data-view')===key);
+    }
+    closeMenu();
+    if(!opts.keepTop){ window.scrollTo({top:0,behavior:'smooth'}); }
+  }
+  for(var b2=0;b2<navBtns.length;b2++){
+    (function(btn){ btn.addEventListener('click',function(){ showView(btn.getAttribute('data-view')); }); })(navBtns[b2]);
+  }
+  for(var m2=0;m2<menuBtns.length;m2++){
+    (function(btn){ btn.addEventListener('click',function(){ showView(btn.getAttribute('data-view')); }); })(menuBtns[m2]);
+  }
+  if(menuBtn){
+    menuBtn.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(menu&&menu.hidden){ openMenu(); } else { closeMenu(); }
+    });
+  }
+  document.addEventListener('click',function(e){
+    if(menu&&!menu.hidden&&e.target!==menuBtn&&!(menu.contains&&menu.contains(e.target))){ closeMenu(); }
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeMenu(); } });
+  window.addEventListener('resize',closeMenu);
+  var navEl=document.querySelector('.main-nav');
+  if(navEl){ navEl.addEventListener('scroll',function(){ if(menu&&!menu.hidden){ closeMenu(); } },{passive:true}); }
+  window.__showView=showView;
+  /* 初始版块：默认封面；带 #锚点打开时直接落在对应版块 */
+  var startKey='cover', startEl=null;
+  if(location.hash&&location.hash.length>1){
+    var h=document.getElementById(location.hash.slice(1));
+    if(h){
+      if(h.id==='report'){ startKey='report'; }
+      else if(h.getAttribute&&h.getAttribute('data-view')){ startKey=h.getAttribute('data-view'); startEl=h; }
+    }
+  }
+  showView(startKey,{keepTop:true});
+  if(startEl){ startEl.scrollIntoView(); }
 })();
 </script>
 </body>
