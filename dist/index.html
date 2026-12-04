@@ -126,20 +126,12 @@ figure.guide figcaption b{color:var(--ink)}
 .savebar-inner h3{margin:0 0 8px;font-size:23px}
 .savebar-inner ol{margin:10px 0;padding-left:24px;font-size:15.5px;line-height:1.8}
 .savebar-inner li{margin:8px 0}
-.save-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
 .btn-save{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:14px 24px;font-weight:900;font-size:16.5px;cursor:pointer;min-height:56px}
 .btn-save.alt{background:#2f3a35}
 .btn-save:disabled{opacity:.6;cursor:wait}
 a.btn-save,a.btn-print{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 a.btn-save[href="#"],a.btn-print[href="#"]{opacity:.75}
 .save-hint{font-size:15px;color:var(--teal-dark);font-weight:700;margin:12px 0 0;min-height:24px;line-height:1.6}
-.save-ready{margin-top:8px}
-.save-link{display:inline-flex;align-items:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:900;font-size:16px;border-radius:999px;padding:14px 22px;margin:0 10px 8px 0;min-height:56px}
-.save-link.alt{background:#fff;color:var(--teal-dark);border:2.5px solid var(--teal)}
-/* per-sheet save button (injected by script, screen only) */
-.sheet-tools{display:flex;justify-content:flex-end;margin-bottom:12px}
-.sheet-tools button{background:#fff;border:2.5px solid var(--teal);color:var(--teal-dark);border-radius:999px;padding:10px 20px;font-size:15px;font-weight:900;cursor:pointer;min-height:48px}
-.sheet-tools button:active{background:var(--teal-bg)}
 .cover{text-align:center;padding-top:20px}
 .cover .badge{display:inline-flex;align-items:center;min-height:44px;background:var(--coral);color:#fff;font-weight:900;border-radius:999px;padding:8px 22px;font-size:16px;letter-spacing:.04em;line-height:1.4}
 .cover h1{font-size:clamp(44px,9vw,64px);line-height:1.15;margin:20px 0 10px}
@@ -250,7 +242,7 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
 @media print{
   @page{size:A4;margin:0}
   body{background:#fff;background-image:none;font-size:14px;line-height:1.65}
-  .toolbar,.tip,.savebar,.sheet-tools,.progress-panel,.page-done{display:none!important}
+  .toolbar,.tip,.savebar,.progress-panel,.page-done{display:none!important}
   .sq.is-done{background:#fff!important}
   .sq.is-done::after{content:"";display:none}
   .circle-opt span.is-done,.kv span.is-done{background:#fff;box-shadow:none}
@@ -337,7 +329,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
 .print-pages{margin:6px 0 4px}
 .pp-group{font-weight:900;font-size:14.5px;color:var(--muted);margin:12px 0 4px}
 .pp-items{display:flex;flex-wrap:wrap;gap:8px}
-.pp-item{display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--line);border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer;min-height:48px;background:#fff;line-height:1.35}
+.pp-item{display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--line);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:52px;background:#fff;line-height:1.35;touch-action:manipulation}
 .pp-item input{width:22px;height:22px;accent-color:var(--teal);flex:none;margin:0}
 .pp-item:has(input:checked){border-color:var(--teal);background:var(--teal-bg)}
 .print-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
@@ -396,15 +388,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
       <span class="save-hint" id="printHint" style="margin:0"></span>
     </div>
     <div class="print-sec">
-      <h4>💾 下载全册，发给别人打印</h4>
-      <p class="small" style="margin:0">下载一个 .html 文件发给别人，对方用浏览器打开就能看、能打印，图片都打包在文件里，不连网也能打开。</p>
-      <div class="save-actions">
-        <a class="btn-save" id="btnDownload" href="#" download="幼小衔接练习册.html">⏳ 正在准备全册文件…</a>
-        <a class="save-link alt" id="btnOpenFull" href="#" target="_blank" rel="noopener" style="display:none">在新窗口打开整册（可直接打印）</a>
-      </div>
-      <p class="save-hint" id="saveHint"></p>
-      <div class="save-ready" id="saveReady"></div>
-      <p class="small" style="margin:6px 0 0">只想发某一页？翻到那一页，点它右上角的「⬇ 保存本页文件」，只下载那一页的文件。</p>
+      <p class="small" style="margin:0">直接用浏览器打开 <b>school.996fb.cn</b> 使用，或用浏览器打印成 PDF 分享。</p>
     </div>
   </div>
 </div>
@@ -435,7 +419,7 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
     <div id="moduleBars"></div>
     <h4 class="report-h">40 项清单 · 四组进度</h4>
     <div id="groupBars"></div>
-    <p class="progress-note">怎么用：点清单里的小方框、圆圆的选项和打卡格子，就会打勾；名字和横线处点一下就能写字。<b>每做一步都会自动保存</b>——进度就存放在这台设备（这台 iPad / 电脑）的浏览器里，<b>刷新页面、关掉再打开都不会丢</b>，下次打开接着做就行。注意：换一台设备打开，进度不会跟着过去，请尽量一直在同一台设备上学；也不要用浏览器的“无痕 / 隐私模式”打开，无痕模式关掉窗口后进度会被清掉。另外提醒：<b>打印或下载的文件不带打勾进度</b>，进度只保存在这台设备的浏览器里，打印出来的纸上请用笔打勾。<b>本册需家长陪同使用，孩子暂不能独立操作。</b></p>
+    <p class="progress-note">怎么用：点清单里的小方框、圆圆的选项和打卡格子，就会打勾；名字和横线处点一下就能写字。<b>每做一步都会自动保存</b>——进度就存放在这台设备（这台 iPad / 电脑）的浏览器里，<b>刷新页面、关掉再打开都不会丢</b>，下次打开接着做就行。注意：换一台设备打开，进度不会跟着过去，请尽量一直在同一台设备上学；也不要用浏览器的“无痕 / 隐私模式”打开，无痕模式关掉窗口后进度会被清掉。另外提醒：<b>打印出来的纸不带打勾进度</b>，进度只保存在这台设备的浏览器里，打印出来的纸上请用笔打勾。<b>本册需家长陪同使用，孩子暂不能独立操作。</b></p>
   </div>
 </div>
 
@@ -1065,198 +1049,6 @@ body.preview-on .report-panel,body.preview-on .print-panel{display:none}
   <div class="foot"><span>幼小衔接练习册 · 毕业证书</span><span>第 16 页 / 共 16 页</span></div>
 </section>
 
-<script>
-/* 下载成单个 .html 文件：把图片打包进文件里，发给别人双击就能打开、打印 */
-function blobToDataURL(blob){
-  return new Promise(function(resolve,reject){
-    var r=new FileReader();
-    r.onload=function(){ resolve(r.result); };
-    r.onerror=reject;
-    r.readAsDataURL(blob);
-  });
-}
-/* 图片只打包一次并缓存：页面打开后先在后台打包好，
-   这样点击下载时能立刻在点击动作内触发保存，不会被浏览器当成自动弹窗拦截 */
-var imgDataCache=null, imgDataPromise=null;
-function getImageData(){
-  if(imgDataCache){ return Promise.resolve(imgDataCache); }
-  if(imgDataPromise){ return imgDataPromise; }
-  imgDataPromise=(async function(){
-    var dataBySrc={};
-    var liveImgs=document.querySelectorAll('img');
-    for(var i=0;i<liveImgs.length;i++){
-      var src=liveImgs[i].getAttribute('src');
-      if(src && src.indexOf('data:')!==0 && !dataBySrc[src]){
-        try{
-          var resp=await fetch(src);
-          if(resp.ok){ dataBySrc[src]=await blobToDataURL(await resp.blob()); }
-        }catch(e){ /* 单张图片打包失败时保留原路径 */ }
-      }
-    }
-    imgDataCache=dataBySrc;
-    return dataBySrc;
-  })();
-  return imgDataPromise;
-}
-async function buildStandaloneHTML(onlySheetId){
-  var dataBySrc=await getImageData();
-  var clone=document.documentElement.cloneNode(true);
-  if(onlySheetId){
-    var sheets=clone.querySelectorAll('.sheet');
-    for(var k=0;k<sheets.length;k++){
-      if(sheets[k].id!==onlySheetId){ sheets[k].remove(); }
-    }
-    var chrome=clone.querySelectorAll('.toolbar,.savebar,.tip,.print-panel,.report-panel,.preview-bar');
-    for(var c=0;c<chrome.length;c++){ chrome[c].remove(); }
-  }
-  var tools=clone.querySelectorAll('.sheet-tools');
-  for(var j=0;j<tools.length;j++){ tools[j].remove(); }
-  var readyEl=clone.querySelector('#saveReady');
-  if(readyEl){ readyEl.innerHTML=''; }
-  var hintEl=clone.querySelector('#saveHint');
-  if(hintEl){ hintEl.textContent=''; }
-  /* 存下来的文件里不能带本次会话的 blob 地址：下载链接先复位，
-     文件打开后会重新打包并绑上它自己的新地址 */
-  var cDl=clone.querySelector('#btnDownload');
-  if(cDl){ cDl.setAttribute('href','#'); cDl.textContent='⏳ 正在准备全册文件…'; }
-  var cTop=clone.querySelector('#btnDownloadTop');
-  if(cTop){ cTop.setAttribute('href','#'); }
-  var cOpen=clone.querySelector('#btnOpenFull');
-  if(cOpen){ cOpen.setAttribute('href','#'); cOpen.style.display='none'; }
-  var cloneImgs=clone.querySelectorAll('img');
-  for(var m=0;m<cloneImgs.length;m++){
-    var cs=cloneImgs[m].getAttribute('src');
-    if(cs && dataBySrc[cs]){ cloneImgs[m].setAttribute('src', dataBySrc[cs]); }
-  }
-  return '<!doctype html>\n'+clone.outerHTML;
-}
-var fullHtmlCache=null, fullBuildPromise=null, fullBlobUrl=null;
-function buildFull(){
-  if(fullHtmlCache){ return Promise.resolve(fullHtmlCache); }
-  if(!fullBuildPromise){
-    fullBuildPromise=buildStandaloneHTML(null).then(function(h){
-      fullHtmlCache=h; return h;
-    }, function(e){ fullBuildPromise=null; throw e; });
-  }
-  return fullBuildPromise;
-}
-/* 全册文件一准备好，就把它的 Blob 地址直接绑到页面上真实的 <a download> 链接上。
-   之前的做法是点按钮后由脚本临时拼一个链接再模拟点击，在应用内页面里会被静默
-   拦掉（点了没反应）；现在用户点的是页面上真实存在的下载链接，由浏览器原生
-   触发保存。单页保存一直正常，正是因为它不依赖这条被拦的路径之外的东西。 */
-function publishFullLink(){
-  if(fullBlobUrl || !fullHtmlCache){ return; }
-  var blob=new Blob([fullHtmlCache],{type:'text/html;charset=utf-8'});
-  fullBlobUrl=URL.createObjectURL(blob);
-  var dl=document.getElementById('btnDownload');
-  if(dl){ dl.href=fullBlobUrl; dl.textContent='⬇ 下载全册文件（.html）'; }
-  var top=document.getElementById('btnDownloadTop');
-  if(top){ top.href=fullBlobUrl; }
-  var open=document.getElementById('btnOpenFull');
-  if(open){ open.href=fullBlobUrl; open.style.display=''; }
-  setHint('全册文件已准备好：点「⬇ 下载全册文件」即可保存到本地；如果点了没反应，点旁边的「在新窗口打开整册」，在新窗口里用浏览器菜单另存或打印。');
-}
-function prepareFull(){
-  return buildFull().then(function(){
-    publishFullLink();
-  }).catch(function(){
-    setHint('全册文件准备失败，请检查网络后刷新页面重试一次。');
-  });
-}
-function triggerSave(blob, filename){
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');
-  a.href=url; a.download=filename; a.rel='noopener';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(url); },60000);
-}
-/* 兜底：自动下载被页面环境拦住时，给出一个可直接点的保存链接（点它属于新的点击，不会被拦） */
-function showReadyLink(blob, filename, label){
-  var box=document.getElementById('saveReady');
-  if(!box){ return; }
-  box.innerHTML='';
-  var url=URL.createObjectURL(blob);
-  var a=document.createElement('a');
-  a.href=url; a.download=filename; a.className='save-link';
-  a.textContent='📥 '+label;
-  box.appendChild(a);
-  var open=document.createElement('a');
-  open.href=url; open.target='_blank'; open.rel='noopener'; open.className='save-link alt';
-  open.textContent='在新窗口打开整册（可直接打印）';
-  box.appendChild(open);
-  var note=document.createElement('p');
-  note.className='small'; note.style.margin='4px 0 0';
-  note.textContent='如果刚才没有自动开始下载，点第一个按钮保存文件；也可以点第二个按钮打开，再用浏览器菜单打印或另存。';
-  box.appendChild(note);
-}
-function setHint(msg){
-  var hint=document.getElementById('saveHint');
-  if(hint){ hint.textContent=msg; }
-}
-/* 文件还没准备好时点下载链接：拦下空跳转并提示稍等；
-   准备好后链接的 href 已换成真实文件地址，浏览器原生下载，不再拦截 */
-(function(){
-  var ids=['btnDownload','btnDownloadTop','btnOpenFull'];
-  for(var i=0;i<ids.length;i++){
-    (function(id){
-      var el=document.getElementById(id);
-      if(!el){ return; }
-      el.addEventListener('click',function(e){
-        if(!fullBlobUrl){
-          e.preventDefault();
-          setHint('正在把图片打包进全册文件，稍等几秒；按钮变成「⬇ 下载全册文件」后，再点一次即可保存。');
-          prepareFull();
-          if(id==='btnDownloadTop'){
-            var bar=document.querySelector('.savebar');
-            if(bar){ bar.scrollIntoView({behavior:'smooth',block:'start'}); }
-          }
-        }
-      });
-    })(ids[i]);
-  }
-})();
-async function downloadSheet(btn, sheetId, title){
-  var old=btn.textContent;
-  btn.disabled=true; btn.textContent='正在打包…';
-  try{
-    var html=await buildStandaloneHTML(sheetId);
-    var fname='幼小衔接练习册-'+title+'.html';
-    var blob=new Blob([html],{type:'text/html;charset=utf-8'});
-    triggerSave(blob,fname);
-    showReadyLink(blob,fname,'保存本页「'+title+'」文件');
-    setHint('本页文件已准备好：如未自动下载，点下面的绿色按钮保存；打开文件就能打印这一页，也可以直接发给别人。');
-    var bar=document.getElementById('printPanel');
-    if(bar){ bar.hidden=false; bar.scrollIntoView({behavior:'smooth',block:'start'}); }
-  }catch(e){
-    setHint('本页下载没有成功，请检查网络后重试一次。');
-  }
-  btn.disabled=false; btn.textContent=old;
-}
-/* 页面打开后先在后台把全册打包好，并把下载地址绑到真实链接上 */
-window.addEventListener('load',function(){
-  setTimeout(function(){ prepareFull(); },600);
-});
-
-/* 给每一页自动加「保存本页文件」按钮（只在屏幕上显示，打印时自动隐藏） */
-(function(){
-  var sheets=document.querySelectorAll('.sheet');
-  for(var i=0;i<sheets.length;i++){
-    (function(s,idx){
-      if(!s.id){ s.id='sheet-'+(idx+1); }
-      var t=s.querySelector('h2.title');
-      var title=t?t.textContent.split('：')[0].split(':')[0]:('第'+(idx+1)+'页');
-      var bar=document.createElement('div');
-      bar.className='sheet-tools';
-      var btn=document.createElement('button');
-      btn.type='button';
-      btn.textContent='⬇ 保存本页文件';
-      btn.addEventListener('click',function(){ downloadSheet(btn, s.id, title); });
-      bar.appendChild(btn);
-      s.insertBefore(bar, s.firstChild);
-    })(sheets[i], i);
-  }
-})();
-</script>
 <script>
 /* ===== 学习进度自动保存：存放在本机浏览器，刷新/重开不丢失 ===== */
 (function(){
