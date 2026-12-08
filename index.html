@@ -137,8 +137,8 @@ figure.guide figcaption b{color:var(--ink)}
 @media(max-width:700px){.story-grid{grid-template-columns:repeat(2,1fr)}}
 .ill-img{width:100%;height:auto;display:block;border-radius:16px;border:3px solid var(--line);margin:10px 0}
 .word-img{width:96px;height:96px;object-fit:cover;border-radius:14px;border:3px solid var(--line);display:block;margin:0 auto 6px}
-.scene-img{width:100%;height:auto;max-height:210px;object-fit:cover;display:block;border-radius:14px;border:3px solid var(--line);margin:0 0 10px}
-@media print{.scene-img{max-height:52mm}.word-img{width:24mm;height:24mm}}
+.scene-img{width:100%;height:auto;display:block;border-radius:14px;border:3px solid var(--line);margin:0 0 10px}
+@media print{.scene-img{max-height:52mm;object-fit:cover}.word-img{width:24mm;height:24mm}}
 .ill-cap{font-size:14.5px;color:var(--muted);line-height:1.65;margin:2px 0 8px}
 .shadow-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 4px}
 .shadow-grid figure{margin:0;min-width:0}
@@ -386,6 +386,7 @@ button,a,.tap-check,[data-editable]{touch-action:manipulation}
 @keyframes fpShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .fp-bubble{display:none;position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:var(--coral);color:#fff;font-weight:900;font-size:14.5px;padding:5px 13px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 0 var(--coral-dark);z-index:3;line-height:1.4}
 .fp.is-current .fp-bubble{display:block}
+.fp.is-current .fp-num{top:auto;bottom:-7px;z-index:4}
 .fp-label{display:block;margin-top:7px;font-size:14.5px;font-weight:900;color:var(--ink);line-height:1.35}
 .fp.is-locked .fp-label{color:#a29a89}
 .trail-finish{background:#fff;border:3px dashed #ffd97a;border-radius:24px;padding:18px 20px;margin:16px 0 6px;text-align:center;font-size:16.5px}
