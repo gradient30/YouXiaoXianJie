@@ -3774,7 +3774,16 @@ body.task-focus .focus-actions{display:flex}
     if(bossOverlay&&bossOverlay.hidden!==lastBossHidden){
       lastBossHidden=bossOverlay.hidden;
       if(speaking){ stopSpeak(); }
-      if(!lastBossHidden){ injectBossBtn(); }
+      if(!lastBossHidden){
+        injectBossBtn();
+        /* Boss 弹框打开自动读开场白：只读 #bossIntro 这一段已预生成的
+           boss-intro 音频，走现有云语音链 speakSeq（和结果框 __speakResult
+           同一路，按开场白文本哈希取预生成音频）；不带按钮、不弹无声提示，
+           换任务（bossPos 递增）时弹框不关闭、不重读。任务题的「听一听」
+           按钮不变，仍读任务内容，点它会先停掉开场白再读任务，不串音。 */
+        var bi=document.getElementById('bossIntro');
+        if(bi){ speak(bi.textContent,null,null); }
+      }
     }
     if(modal){
       var open=modal.classList.contains('open');
