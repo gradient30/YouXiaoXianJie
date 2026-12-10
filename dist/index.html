@@ -2593,6 +2593,9 @@ body.task-focus .focus-actions{display:flex}
     renderBossTask();
   }
   function closeBoss(){
+    /* 退出 Boss 前先同步停声并取消未读完的语音队列（朗读脚本的钩子）：
+       隐藏弹层后再等观察器异步停声，队列里的下一段会漏到退出后播出来 */
+    if(window.__stopSpeak){ window.__stopSpeak(); }
     if(bossOverlay){ bossOverlay.hidden=true; }
     bossMi=-1;
     if(window.__showView){ window.__showView('trail'); }
@@ -2682,6 +2685,8 @@ body.task-focus .focus-actions{display:flex}
   if(bossGoNext){
     bossGoNext.addEventListener('click',function(){
       var mi=bossMi, wasPreview=previewAll;
+      /* 同 closeBoss：离开 Boss 前同步停声，庆祝朗读别漏到下一个模块 */
+      if(window.__stopSpeak){ window.__stopSpeak(); }
       if(bossOverlay){ bossOverlay.hidden=true; }
       bossMi=-1;
       refreshTrail();
@@ -3397,7 +3402,7 @@ body.task-focus .focus-actions{display:flex}
   /* 多段顺序朗读：几段文字共用同一次朗读（同一个代际令牌），一段播完
      紧接下一段，每段各自按文本哈希走云语音链取预生成音频；中途点停、
      换题、换页都按整次朗读一起停。单段朗读就是它的一段特例。 */
-  function speakSeq(texts,btn,anchor){
+  function speakSeq(texts,btn,anchor,manualOverride){
     var list=[];
     for(var i=0;i<texts.length;i++){
       var t=cleanText(texts[i]);
@@ -3405,7 +3410,10 @@ body.task-focus .focus-actions{display:flex}
     }
     if(!list.length){ return; }
     if(btn&&curBtn===btn&&speaking){ stopSpeak(); return; }
-    var manual=!!btn;
+    /* manual 只决定「全链失败且无可用语音时要不要弹无声提示」；自动朗读可以
+       借按钮来同步播放状态（变成「⏹ 停止」），但仍传 manualOverride=false
+       保持不弹提示、不打扰做题 */
+    var manual=(typeof manualOverride==='boolean')?manualOverride:!!btn;
     haltEngine();
     resetSpeak();
     var gen=generation;
@@ -3442,6 +3450,13 @@ body.task-focus .focus-actions{display:flex}
      弹框打开时已读过的标题 + 正文不重复播。 */
   window.__speakHint=function(text){
     speakSeq([text],null,null);
+  };
+  /* 同步停声钩子：退出 Boss（足迹脚本的 closeBoss / 庆祝后离开）时在隐藏弹层
+     之前同步调用——立即递增代际令牌、暂停当前音频并取消系统语音，未读完的
+     队列段落会在各自的代际检查处收尾，不再漏到退出之后。不只靠 contextCheck
+     观察器异步发现 hidden 变化才停，那时下一段可能已经播出来了。 */
+  window.__stopSpeak=function(){
+    stopSpeak();
   };
 
   /* ---------- 按钮 ---------- */
@@ -3778,11 +3793,20 @@ body.task-focus .focus-actions{display:flex}
         injectBossBtn();
         /* Boss 弹框打开自动读开场白：只读 #bossIntro 这一段已预生成的
            boss-intro 音频，走现有云语音链 speakSeq（和结果框 __speakResult
-           同一路，按开场白文本哈希取预生成音频）；不带按钮、不弹无声提示，
+           同一路，按开场白文本哈希取预生成音频）；不弹无声提示，
            换任务（bossPos 递增）时弹框不关闭、不重读。任务题的「听一听」
-           按钮不变，仍读任务内容，点它会先停掉开场白再读任务，不串音。 */
+           按钮不变，仍读任务内容，点它会先停掉开场白再读任务，不串音。
+           自动读也要把 Boss 的「听一听」按钮作为本次朗读的按钮传进去：
+           按钮随之变成「⏹ 停止」（和手动点它朗读时一致），读完或被停掉后
+           由 resetSpeak 变回「🔊 听一听」；读的过程中点这个按钮就是停掉
+           开场白（speakSeq 的同按钮切换逻辑）。manualOverride=false 保持
+           自动读不弹无声提示的原有行为。 */
         var bi=document.getElementById('bossIntro');
-        if(bi){ speak(bi.textContent,null,null); }
+        if(bi){
+          var bb=document.querySelector('.tts-boss-bar .tts-btn');
+          if(bb){ speakSeq([bi.textContent],bb,null,false); }
+          else { speak(bi.textContent,null,null); }
+        }
       }
     }
     if(modal){
